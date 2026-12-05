@@ -856,6 +856,13 @@ imported. Neither counts against any allowance or cap, calls behave as on empty
 stores, and the log store kept under the old key is dropped. The host wipes
 nothing else on its own.
 
+A later revision is to ask the user, at the moment an identity is discarded
+or replaced (a new one created, a different phrase imported), what to do
+with the dapp data and the Files pool of the identity that is going, while
+its keys can still read them: keep, export or delete. This revision does
+not: the identity vault and its screens are the host's own, outside what
+this specification changes, so the old data is left on disk as said above.
+
 ### 6.12 The dapp activity log and the session log
 
 The user MUST be able to see everything a dapp did and everything that
