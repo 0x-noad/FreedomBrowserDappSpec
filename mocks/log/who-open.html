@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- docs/dapps-gallery: log/who-open. Dark as it stands; add data-theme="light" to <html> for light. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>log/who-open: The Who filter open: All, User, Agent, Browser</title>
+<meta name="dapps-gallery" content="{&quot;id&quot;:&quot;log/who-open&quot;,&quot;surface&quot;:&quot;log&quot;,&quot;state&quot;:&quot;who-open&quot;,&quot;title&quot;:&quot;The Who filter open: All, User, Agent, Browser&quot;,&quot;reach&quot;:&quot;Three days, Freedom quit and opened again between them. Day one: Field Notes added and used (two writes), Weather Log added and used. Day two: Field Notes’ name serves 1.5.0 with a release note, the update is reviewed and approved; Weather Log’s name serves a build with no manifest. Day three: Field Notes used (a file written, a Safe value written three times, a permission given up); both Agent switches turned on in the pane’s Settings; Freedom Agent, in a conversation, lists shared text files, reads one and adds one (called from the main process); it holds Field Notes’ tab while a write is approved (its hold set from the main process); Pause and Resume in the pane; the identity locks after 15 idle minutes and is unlocked (the vault’s state set from the main process). Then, on Field Notes’ details page, copy of a Safe value; on freedom://files, Add (one file), Copy to Shared on Field Notes’ private file may.md, and Delete on allotment-poster.pdf in the Swarm folder, a file the user had published (the system’s picker and clipboard, and both nodes, are stood in for). Open freedom://dapps/log. Click Who.&quot;,&quot;files&quot;:{&quot;dark&quot;:&quot;log/who-open.dark.png&quot;,&quot;light&quot;:&quot;log/who-open.light.png&quot;,&quot;html&quot;:&quot;log/who-open.html&quot;},&quot;size&quot;:[1185,838],&quot;spec&quot;:[&quot;SPEC §10.9&quot;,&quot;SPEC §6.12&quot;],&quot;rows&quot;:[],&quot;variantOf&quot;:&quot;log/sessions&quot;,&quot;order&quot;:&quot;70-log:02:009&quot;}">
+<link rel="stylesheet" href="../css/pages/styles/theme.css">
+<link rel="stylesheet" href="../css/pages/styles/dapps-pages.css">
+<style data-gallery>
+</style>
+</head>
+<body data-gallery-root="">
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    <main id="log" class="view dp-main dp-log" data-test="dapps-log-page">
+      <a href="#" class="dp-back" id="log-back" data-test="log-back">← All dApps</a>
+      <h1 class="dp-h1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+          <path d="m7 9 3 3-3 3"></path>
+          <path d="M13 15h4"></path>
+        </svg>
+        Activity Log
+      </h1>
+      <p class="dp-sub">Kept 90 days</p>
+      <div class="dp-toolbar">
+        
+        <input class="dp-search" id="log-search" type="search" placeholder="Search…" aria-label="Search the log" data-test="log-search" style="" value="">
+        <span class="dp-dd"><button class="dp-select" type="button" aria-haspopup="menu" aria-expanded="false" data-test="log-filter-type" data-value=""><span class="k">Type</span><span class="v">All</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></span>
+        <span class="dp-dd"><button class="dp-select" type="button" aria-haspopup="menu" aria-expanded="true" data-test="log-filter-who" data-value=""><span class="k">Who</span><span class="v">All</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="dp-menu" role="menu"><button class="dp-menu-i on" type="button" role="menuitemradio" aria-checked="true" data-value="" data-test="log-filter-who-option">All<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dp-menu-check"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></button><button class="dp-menu-i" type="button" role="menuitemradio" aria-checked="false" data-value="user" data-test="log-filter-who-option">User</button><button class="dp-menu-i" type="button" role="menuitemradio" aria-checked="false" data-value="agent" data-test="log-filter-who-option">Agent</button><button class="dp-menu-i" type="button" role="menuitemradio" aria-checked="false" data-value="browser" data-test="log-filter-who-option">Browser</button></div></span>
+        <div class="right">
+          <button type="button" class="dp-btn" id="log-export" data-test="log-export">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v12"></path>
+              <path d="m7 11 5 5 5-5"></path>
+              <path d="M4 20h16"></path>
+            </svg>
+            Export
+          </button>
+          <button type="button" class="dp-btn danger" id="log-clear" data-test="log-clear">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7h16"></path>
+              <path d="M10 11v6M14 11v6"></path>
+              <path d="M6 7l1 13h10l1-13"></path>
+              <path d="M9 7V4h6v3"></path>
+            </svg>
+            Clear all
+          </button>
+        </div>
+      </div>
+      
+      <div class="dp-term dp-logwin dlog" id="log-sessions" role="log" aria-label="Activity log" tabindex="0" data-test="log-sessions"><section class="dlog-session" data-test="dlog-session" data-session="1793611800000-000000" data-open="false"><button class="dlog-past" type="button" data-test="dlog-past-session" title="11/2/2026, 9:30:00 AM to 11/2/2026, 10:00:54 AM" aria-expanded="false"><span class="dlog-marker">▸</span> <b class="dlog-past-word">session</b>  <span class="dlog-past-time">2 Nov 2026 09:30 – 10:00</span></button></section><section class="dlog-session" data-test="dlog-session" data-session="1793703654000-000000" data-open="false"><button class="dlog-past" type="button" data-test="dlog-past-session" title="11/3/2026, 11:00:54 AM to 11/3/2026, 11:18:49 AM" aria-expanded="false"><span class="dlog-marker">▸</span> <b class="dlog-past-word">session</b>  <span class="dlog-past-time">3 Nov 2026 11:00 – 11:18</span></button></section><section class="dlog-session" data-test="dlog-session" data-session="1793783929000-000000"><div class="dlog-new" data-test="dlog-new-session"><span class="dlog-new-rule">──</span><b class="dlog-new-word">new session</b><span class="dlog-new-time" title="11/4/2026, 9:18:49 AM">4 Nov 2026 09:18</span></div><ol class="dlog-rows"><li class="dlog-row" data-type="dapp" data-kind="visit" data-actor="agent" data-test="dlog-row" data-dapp="fieldnotes.eth" data-visit="v1"><button class="dlog-row-head" data-test="dlog-row-head" type="button" aria-expanded="false"><span class="dlog-time" title="11/4/2026, 9:18:49 AM">09:18</span><span class="dlog-actor">Agent</span><span class="dlog-what"><span class="dlog-marker">▸</span> <span class="dlog-label dlog-name" title="fieldnotes.eth">Field Notes</span>: <span class="dlog-text">5 calls,</span> <span class="dlog-dim">09:18 to 09:21</span></span></button></li><li class="dlog-row" data-type="dapp" data-kind="change" data-actor="agent" data-test="dlog-row" data-dapp="fieldnotes.eth"><div class="dlog-row-head" data-test="dlog-row-head"><span class="dlog-time" title="11/4/2026, 9:19:23 AM">09:19</span><span class="dlog-actor">Agent</span><span class="dlog-what"><span class="dlog-label dlog-name" title="fieldnotes.eth">Field Notes</span>: <span class="dlog-text">Gave up swarm:messaging</span></span></div></li><li class="dlog-row" data-type="settings" data-kind="agent" data-actor="user" data-test="dlog-row"><div class="dlog-row-head" data-test="dlog-row-head"><span class="dlog-time" title="11/4/2026, 9:19:38 AM">09:19</span><span class="dlog-actor">User</span><span class="dlog-what"><span class="dlog-label">Settings</span>: <span class="dlog-text">"Agent can read shared files" turned on</span></span></div></li><li class="dlog-row" data-type="settings" data-kind="agent" data-actor="user" data-test="dlog-row"><div class="dlog-row-head" data-test="dlog-row-head"><span class="dlog-time" title="11/4/2026, 9:19:40 AM">09:19</span><span class="dlog-actor">User</span><span class="dlog-what"><span class="dlog-label">Settings</span>: <span class="dlog-text">"Agent can add shared files" turned on</span></span></div></li><li class="dlog-row" data-type="files" data-kind="agent-conversation" data-actor="agent" data-test="dlog-row"><button class="dlog-row-head" data-test="dlog-row-head" type="button" aria-expanded="false"><span class="dlog-time" title="11/4/2026, 9:20:10 AM">09:20</span><span class="dlog-actor">Agent</span><span class="dlog-what"><span class="dlog-marker">▸</span> <span class="dlog-label">Files</span>: <span class="dlog-text">Read 1 shared file, added 1 shared file, listed shared files</span></span></button></li><li class="dlog-row" data-type="dapp" data-kind="agent-custody" data-actor="agent" data-test="dlog-row" data-dapp="fieldnotes.eth"><button class="dlog-row-head" data-test="dlog-row-head" type="button" aria-expanded="false"><span class="dlog-time" title="11/4/2026, 9:20:40 AM">09:20</span><span class="dlog-actor">Agent</span><span class="dlog-what"><span class="dlog-marker">▸</span> <span class="dlog-label dlog-name" title="fieldnotes.eth">Field Notes</span>: <span class="dlog-text">Held the tab, 1 prompt answered</span></span></button></li><li class="dlog-row" data-type="settings" data-kind="change" data-actor="user" data-test="dlog-row" data-dapp="fieldnotes.eth"><div class="dlog-row-head" data-test="dlog-row-head"><span class="dlog-time" title="11/4/2026, 9:21:36 AM">09:21</span><span class="dlog-actor">User</span><span class="dlog-what"><span class="dlog-label">Settings</span>: <span class="dlog-text">Paused <span class="dlog-name" title="fieldnotes.eth">Field Notes</span></span></span></div></li><li class="dlog-row" data-type="settings" data-kind="change" data-actor="user" data-test="dlog-row" data-dapp="fieldnotes.eth"><div class="dlog-row-head" data-test="dlog-row-head"><span class="dlog-time" title="11/4/2026, 9:21:44 AM">09:21</span><span class="dlog-actor">User</span><span class="dlog-what"><span class="dlog-label">Settings</span>: <span class="dlog-text">Resumed <span class="dlog-name" title="fieldnotes.eth">Field Notes</span></span></span></div></li><li class="dlog-row" data-type="dapp" data-kind="visit" data-actor="user" data-test="dlog-row" data-dapp="fieldnotes.eth" data-visit="vf"><button class="dlog-row-head" data-test="dlog-row-head" type="button" aria-expanded="false"><span class="dlog-time" title="11/4/2026, 9:21:44 AM">09:21</span><span class="dlog-actor">User</span><span class="dlog-what"><span class="dlog-marker">▸</span> <span class="dlog-label dlog-name" title="fieldnotes.eth">Field Notes</span>: <span class="dlog-text">0 calls,</span> <span class="dlog-dim">09:21 to now</span></span></button></li><li class="dlog-row" data-type="session" data-kind="session" data-actor="browser" data-test="dlog-row"><div class="dlog-row-head" data-test="dlog-row-head"><span class="dlog-time" title="11/4/2026, 9:36:44 AM">09:36</span><span class="dlog-actor">Browser</span><span class="dlog-what"><span class="dlog-label">Session</span>: <span class="dlog-text">Identity locked (15 min idle)</span></span></div></li><li class="dlog-row" data-type="session" data-kind="session" data-actor="user" data-test="dlog-row"><div class="dlog-row-head" data-test="dlog-row-head"><span class="dlog-time" title="11/4/2026, 9:37:29 AM">09:37</span><span class="dlog-actor">User</span><span class="dlog-what"><span class="dlog-label">Session</span>: <span class="dlog-text">Identity unlocked</span></span></div></li><li class="dlog-row" data-type="safe" data-kind="change" data-actor="user" data-test="dlog-row" data-dapp="fieldnotes.eth"><div class="dlog-row-head" data-test="dlog-row-head"><span class="dlog-time" title="11/4/2026, 9:38:29 AM">09:38</span><span class="dlog-actor">User</span><span class="dlog-what"><span class="dlog-label">Safe</span>: <span class="dlog-text">Value copied from <span class="dlog-name" title="fieldnotes.eth">Field Notes'</span> safe (1.9 KB)</span></span></div></li><li class="dlog-row" data-type="files" data-kind="change" data-actor="user" data-test="dlog-row"><div class="dlog-row-head" data-test="dlog-row-head"><span class="dlog-time" title="11/4/2026, 9:39:09 AM">09:39</span><span class="dlog-actor">User</span><span class="dlog-what"><span class="dlog-label">Files</span>: <span class="dlog-text">Added 1 file</span></span></div></li><li class="dlog-row" data-type="files" data-kind="change" data-actor="user" data-test="dlog-row" data-dapp="fieldnotes.eth"><div class="dlog-row-head" data-test="dlog-row-head"><span class="dlog-time" title="11/4/2026, 9:39:29 AM">09:39</span><span class="dlog-actor">User</span><span class="dlog-what"><span class="dlog-label">Files</span>: <span class="dlog-text">Copied may.md from <span class="dlog-name" title="fieldnotes.eth">Field Notes</span> to Shared</span></span></div></li><li class="dlog-row" data-type="files" data-kind="change" data-actor="user" data-test="dlog-row"><div class="dlog-row-head" data-test="dlog-row-head"><span class="dlog-time" title="11/4/2026, 9:39:49 AM">09:39</span><span class="dlog-actor">User</span><span class="dlog-what"><span class="dlog-label">Files</span>: <span class="dlog-text">Deleted allotment-poster.pdf from the Swarm node</span></span></div></li></ol></section></div>
+    </main>
+
+    
+    
+    
+  
+
+</body>
+</html>

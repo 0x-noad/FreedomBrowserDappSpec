@@ -1,0 +1,2955 @@
+{
+  "about": "Every control of the dApps surfaces, by its data-test (a name ending in * stands for a family: one per permission, per row). unlock: whether it asks for the identity to be unlocked first. confirm: what it asks before acting. log: what it writes to the activity log.",
+  "controls": [
+    {
+      "test": "dapp-indicator",
+      "label": "dApp (the letter d alone on a narrow window); its tooltip and accessible name are the tab’s state",
+      "does": "Opens the sidebar on the dApps pane. When a prompt of this tab waits it shows that prompt; when a notice waits (an update, a build that cannot be read, a changed signing key) it opens the notice, unless the pane shows its create identity or unlock screen.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "on every tab that is not a dApp’s: no dapp scheme, no dev: address",
+      "surface": [
+        "indicator"
+      ],
+      "seenAs": [
+        "Not a dApp",
+        "Not connected",
+        "Action required",
+        "Connected",
+        "Paused",
+        "Agent in control",
+        "Provider unavailable",
+        "Update waiting"
+      ],
+      "states": [
+        "indicator/not-a-dapp",
+        "indicator/not-connected",
+        "indicator/action-required",
+        "indicator/connected",
+        "indicator/paused",
+        "indicator/agent"
+      ],
+      "statesMore": 9
+    },
+    {
+      "test": "sidebar-tab-dapps",
+      "label": "dApps",
+      "does": "Shows the dApps pane in the sidebar.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "pane",
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock",
+        "other"
+      ],
+      "seenAs": [
+        "dApps"
+      ],
+      "states": [
+        "pane/banner-not-a-dapp-web",
+        "pane/banner-not-a-dapp",
+        "pane/banner-not-connected",
+        "pane/banner-action-required",
+        "pane/banner-connected",
+        "pane/banner-paused"
+      ],
+      "statesMore": 147
+    },
+    {
+      "test": "dapps-identity-screen-btn",
+      "label": "Create identity",
+      "does": "Opens Freedom’s identity onboarding. Finishing it answers a dApp’s request that was waiting for an identity.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "once an identity exists (its screen stands in place of the pane only until then)",
+      "surface": [
+        "pane",
+        "unlock"
+      ],
+      "seenAs": [
+        "Create identity"
+      ],
+      "states": [
+        "pane/identity-screen",
+        "unlock/create-identity-step"
+      ]
+    },
+    {
+      "test": "dapps-identity-import",
+      "label": "Import a recovery phrase",
+      "does": "Opens the same onboarding at importing a recovery phrase.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "once an identity exists",
+      "surface": [
+        "pane",
+        "unlock"
+      ],
+      "seenAs": [
+        "Import a recovery phrase"
+      ],
+      "states": [
+        "pane/identity-screen",
+        "unlock/create-identity-step"
+      ]
+    },
+    {
+      "test": "dapps-unlock-screen-btn",
+      "label": "Unlock",
+      "does": "Shows the unlock prompt in the pane; a prompt already waiting for an answer is shown instead.",
+      "unlock": "it is the unlock",
+      "log": "nothing",
+      "hidden": "after the first unlock of a session, and while no identity exists",
+      "surface": [
+        "pane",
+        "unlock"
+      ],
+      "seenAs": [
+        "Unlock"
+      ],
+      "states": [
+        "pane/unlock-screen",
+        "unlock/for-pane-touch-id"
+      ]
+    },
+    {
+      "test": "dapps-banner-details",
+      "label": "Details (an icon)",
+      "does": "Opens the dApp’s details page, freedom://dapps/<key>, in a tab (the one that already shows it, if any).",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "on a tab that is not a dApp",
+      "disabled": "until the dApp is added",
+      "surface": [
+        "pane",
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "Details"
+      ],
+      "states": [
+        "pane/banner-not-connected",
+        "pane/banner-action-required",
+        "pane/banner-connected",
+        "pane/banner-paused",
+        "pane/banner-agent",
+        "pane/banner-provider-unavailable"
+      ],
+      "statesMore": 127
+    },
+    {
+      "test": "dapps-banner-pause",
+      "label": "Pause, or Resume while the dApp is paused (an icon: two bars, or a triangle)",
+      "does": "Pauses the dApp: its calls fail until it is resumed. On a paused dApp, resumes it.",
+      "unlock": "Resume asks while the identity is locked (“Resume the dApp”); Pause never does",
+      "log": "dapp-paused, dapp-resumed",
+      "hidden": "on a tab that is not a dApp",
+      "disabled": "until the dApp is added",
+      "surface": [
+        "pane",
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "Pause",
+        "Resume"
+      ],
+      "states": [
+        "pane/banner-not-connected",
+        "pane/banner-action-required",
+        "pane/banner-connected",
+        "pane/banner-paused",
+        "pane/banner-agent",
+        "pane/banner-provider-unavailable"
+      ],
+      "statesMore": 127
+    },
+    {
+      "test": "dapps-banner-files",
+      "label": "Files (an icon)",
+      "does": "Opens freedom://files filtered to this dApp’s files.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "on a tab that is not a dApp",
+      "disabled": "until the dApp is added",
+      "surface": [
+        "pane",
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "Files"
+      ],
+      "states": [
+        "pane/banner-not-connected",
+        "pane/banner-action-required",
+        "pane/banner-connected",
+        "pane/banner-paused",
+        "pane/banner-agent",
+        "pane/banner-provider-unavailable"
+      ],
+      "statesMore": 127
+    },
+    {
+      "test": "dapps-banner-go",
+      "label": "An arrow; its tooltip and accessible name are the state’s action: Add, Show, Review (Create identity and Unlock are never visible: the pane’s screens stand in place of the banner in those states)",
+      "does": "Add (Not connected): asks for the Add dApp sheet with every permission the manifest names. Show (Action required): shows the prompt that waits. Review (Update waiting, Signing key changed): opens the notice.",
+      "unlock": "Add asks before the sheet when the identity is locked; Show and Review do not",
+      "log": "nothing itself: the sheet’s answer is what is logged",
+      "hidden": "in the states with no action: Not a dApp, Connected, Paused, Agent in control, Provider unavailable, Update Freedom, Error reading this dApp",
+      "disabled": "while an Add it started is being answered",
+      "surface": [
+        "pane",
+        "sheet-consent",
+        "sheet-update",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "Add",
+        "Show",
+        "Review"
+      ],
+      "states": [
+        "pane/banner-not-connected",
+        "pane/banner-action-required",
+        "pane/banner-update-waiting",
+        "pane/banner-key-change",
+        "sheet-consent/first-all-nine",
+        "sheet-consent/first-all-nine-whole"
+      ],
+      "statesMore": 101
+    },
+    {
+      "test": "dapps-header-summary",
+      "label": "Summary",
+      "does": "Collapses or opens the section; kept per profile. Open at first.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "pane",
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "Summary"
+      ],
+      "states": [
+        "pane/banner-not-a-dapp-web",
+        "pane/banner-not-a-dapp",
+        "pane/banner-not-connected",
+        "pane/banner-action-required",
+        "pane/banner-connected",
+        "pane/banner-paused"
+      ],
+      "statesMore": 140
+    },
+    {
+      "test": "dapps-header-dapps",
+      "label": "dApps",
+      "does": "Collapses or opens the section; kept per profile. Open at first.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "pane",
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "dApps"
+      ],
+      "states": [
+        "pane/banner-not-a-dapp-web",
+        "pane/banner-not-a-dapp",
+        "pane/banner-not-connected",
+        "pane/banner-action-required",
+        "pane/banner-connected",
+        "pane/banner-paused"
+      ],
+      "statesMore": 140
+    },
+    {
+      "test": "dapps-header-log",
+      "label": "Session log",
+      "does": "Collapses or opens the section; kept per profile. Open at first.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "pane",
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "Session log"
+      ],
+      "states": [
+        "pane/banner-not-a-dapp-web",
+        "pane/banner-not-a-dapp",
+        "pane/banner-not-connected",
+        "pane/banner-action-required",
+        "pane/banner-connected",
+        "pane/banner-paused"
+      ],
+      "statesMore": 140
+    },
+    {
+      "test": "dapps-header-settings",
+      "label": "Settings",
+      "does": "Collapses or opens the section; kept per profile. Closed at first.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "pane",
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "Settings"
+      ],
+      "states": [
+        "pane/banner-not-a-dapp-web",
+        "pane/banner-not-a-dapp",
+        "pane/banner-not-connected",
+        "pane/banner-action-required",
+        "pane/banner-connected",
+        "pane/banner-paused"
+      ],
+      "statesMore": 140
+    },
+    {
+      "test": "dapps-dev-group",
+      "label": "Developer settings, with the tag DEV while the development realm is on",
+      "does": "Collapses or opens the section; kept per profile. Closed at first.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "pane",
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "Developer settings",
+        "Developer settings DEV"
+      ],
+      "states": [
+        "pane/banner-not-a-dapp-web",
+        "pane/banner-not-a-dapp",
+        "pane/banner-not-connected",
+        "pane/banner-action-required",
+        "pane/banner-connected",
+        "pane/banner-paused"
+      ],
+      "statesMore": 140
+    },
+    {
+      "test": "dapps-open-launcher",
+      "label": "Added dApps and its figure",
+      "does": "Opens freedom://dapps.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "pane",
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "Added dApps0",
+        "Added dApps1",
+        "Added dApps2",
+        "Added dApps3",
+        "Added dApps9",
+        "Added dApps4",
+        "Added dApps5",
+        "Added dApps6"
+      ],
+      "states": [
+        "pane/banner-not-a-dapp-web",
+        "pane/banner-not-a-dapp",
+        "pane/banner-not-connected",
+        "pane/banner-action-required",
+        "pane/banner-connected",
+        "pane/banner-paused"
+      ],
+      "statesMore": 125
+    },
+    {
+      "test": "dapps-open-files",
+      "label": "In the pane: Files storage, its figure and its bar. On freedom://dapps: Files, the second button at the right of the toolbar",
+      "does": "Opens freedom://files (from freedom://dapps, in a new tab).",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "pane",
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock",
+        "launcher"
+      ],
+      "seenAs": [
+        "Files storage0 B of 8 GB",
+        "Files storage398 KB of 8 GB",
+        "Files storage412 KB of 8 GB",
+        "Files storage350.04 KB of 8 GB",
+        "Files storage1014 MB of 16 GB",
+        "Files storage3.99 GB of 8 GB",
+        "Files"
+      ],
+      "states": [
+        "pane/banner-not-a-dapp-web",
+        "pane/banner-not-a-dapp",
+        "pane/banner-not-connected",
+        "pane/banner-action-required",
+        "pane/banner-connected",
+        "pane/banner-paused"
+      ],
+      "statesMore": 129
+    },
+    {
+      "test": "dapps-list-row",
+      "label": "The dApp’s icon and name, DEV for a dev: dApp; accessible name “<name>, <state>”",
+      "does": "Opens the dApp’s details page.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "no rows while no dApp is added (“No dApps added yet”)",
+      "surface": [
+        "pane",
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "Field Notes, Connected",
+        "Field Notes, Paused",
+        "Field Notes, Agent in control",
+        "Field Notes, Provider unavailable",
+        "Field Notes, Update waiting",
+        "Field Notes, Signing key changed",
+        "Weather Log, Error reading this dApp",
+        "Sketchbook, Connected"
+      ],
+      "states": [
+        "pane/banner-connected",
+        "pane/banner-paused",
+        "pane/banner-agent",
+        "pane/banner-provider-unavailable",
+        "pane/banner-update-waiting",
+        "pane/banner-key-change"
+      ],
+      "statesMore": 106
+    },
+    {
+      "test": "dapps-log-earlier",
+      "label": "› view previous session logs",
+      "does": "Opens freedom://dapps/log.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "while no earlier session is kept",
+      "surface": [
+        "pane",
+        "unlock"
+      ],
+      "seenAs": [
+        "› view previous session logs"
+      ],
+      "states": [
+        "pane/rest-locked",
+        "pane/log-earlier",
+        "unlock/for-control",
+        "unlock/for-add"
+      ]
+    },
+    {
+      "test": "dapps-info-agent",
+      "label": "i (About Freedom Agent and shared files)",
+      "does": "Shows or hides the note under the row.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "pane"
+      ],
+      "seenAs": [
+        "About Freedom Agent and shared files"
+      ],
+      "states": [
+        "pane/settings",
+        "pane/settings-info",
+        "pane/settings-on",
+        "pane/everything"
+      ]
+    },
+    {
+      "test": "dapps-toggle-agent-read",
+      "label": "Agent can read shared files (a switch)",
+      "does": "Lets Freedom Agent list and read every file marked shared, or stops it.",
+      "unlock": "turning it on asks while the identity is locked (“Freedom Agent shared access”); turning it off never does",
+      "log": "switch (an entry of Freedom Agent: which switch, on or off)",
+      "surface": [
+        "pane"
+      ],
+      "seenAs": [
+        "Agent can read shared files"
+      ],
+      "states": [
+        "pane/settings",
+        "pane/settings-info",
+        "pane/settings-on",
+        "pane/everything"
+      ]
+    },
+    {
+      "test": "dapps-info-agent-add",
+      "label": "i (About files Freedom Agent adds)",
+      "does": "Shows or hides the note under the row.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "pane"
+      ],
+      "seenAs": [
+        "About files Freedom Agent adds"
+      ],
+      "states": [
+        "pane/settings",
+        "pane/settings-info",
+        "pane/settings-on",
+        "pane/everything"
+      ]
+    },
+    {
+      "test": "dapps-toggle-agent-add",
+      "label": "Agent can add shared files (a switch)",
+      "does": "Lets Freedom Agent add shared files, or stops it.",
+      "unlock": "turning it on asks while the identity is locked (“Freedom Agent shared access”); turning it off never does",
+      "log": "switch (an entry of Freedom Agent: which switch, on or off)",
+      "surface": [
+        "pane"
+      ],
+      "seenAs": [
+        "Agent can add shared files"
+      ],
+      "states": [
+        "pane/settings",
+        "pane/settings-info",
+        "pane/settings-on",
+        "pane/everything"
+      ]
+    },
+    {
+      "test": "dapps-note-files-link",
+      "label": "freedom://files",
+      "does": "Opens freedom://files.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "until the (i) of Agent can add shared files is clicked",
+      "surface": [
+        "pane"
+      ],
+      "seenAs": [
+        "freedom://files"
+      ],
+      "states": [
+        "pane/settings-info"
+      ]
+    },
+    {
+      "test": "dapps-pool-cap",
+      "label": "Total dApp storage (a list: 4 GB, 8 GB, 16 GB, 32 GB, and the figure in force when it is none of them, marked “(custom)”)",
+      "does": "Sets the storage all dApps’ files share.",
+      "unlock": "a larger figure asks while the identity is locked (“Raise total dApp storage”); a smaller one never does",
+      "log": "pool-cap-changed (from, to)",
+      "surface": [
+        "pane"
+      ],
+      "seenAs": [
+        "4 GB8 GB16 GB32 GB"
+      ],
+      "states": [
+        "pane/settings",
+        "pane/settings-info",
+        "pane/settings-on",
+        "pane/everything"
+      ]
+    },
+    {
+      "test": "dapps-restore-notes",
+      "label": "Restore; “Restored” for 1.2 seconds after a click",
+      "does": "Brings back every standing note that was dismissed.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "pane"
+      ],
+      "seenAs": [
+        "Restore"
+      ],
+      "states": [
+        "pane/settings",
+        "pane/settings-info",
+        "pane/settings-on",
+        "pane/everything"
+      ]
+    },
+    {
+      "test": "dapps-info-dev",
+      "label": "i (About the development realm)",
+      "does": "Shows or hides the note under the row.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "pane",
+        "unlock"
+      ],
+      "seenAs": [
+        "About the development realm"
+      ],
+      "states": [
+        "pane/developer-off",
+        "pane/developer-info",
+        "pane/developer-on",
+        "pane/everything",
+        "unlock/for-control",
+        "unlock/for-add"
+      ]
+    },
+    {
+      "test": "dapps-toggle-dev",
+      "label": "Development realm (a switch)",
+      "does": "Admits http://<label>.localhost:<port> pages as dApps, or stops admitting them.",
+      "unlock": "turning it on asks while the identity is locked (“Turn on the developer setting”), and stays off while no identity exists; turning it off never does",
+      "log": "developer-setting (on or off)",
+      "surface": [
+        "pane",
+        "unlock"
+      ],
+      "seenAs": [
+        "Development realm"
+      ],
+      "states": [
+        "pane/developer-off",
+        "pane/developer-info",
+        "pane/developer-on",
+        "pane/everything",
+        "unlock/for-control",
+        "unlock/for-add"
+      ]
+    },
+    {
+      "test": "dapps-wipe-dev",
+      "label": "Wipe dev data",
+      "does": "Removes every dev: dApp with its grants, its Safe and its files, and their entries from the log.",
+      "unlock": "no",
+      "confirm": "the system’s dialog: “Wipe every development-realm dApp, its grants and its files?”",
+      "log": "dev-wiped (how many dApps)",
+      "hidden": "while the development realm is off",
+      "surface": [
+        "pane"
+      ],
+      "seenAs": [
+        "Wipe dev data"
+      ],
+      "states": [
+        "pane/developer-on",
+        "pane/everything"
+      ]
+    },
+    {
+      "test": "dapp-sheet-back",
+      "label": "Back",
+      "does": "Hides the sheet. A request keeps waiting and the label in the address bar, or Show in the banner, brings it back; a notice stays unanswered. On the unlock prompt and on Remove dApp it is Cancel.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "Back"
+      ],
+      "states": [
+        "sheet-consent/first-all-nine",
+        "sheet-consent/first-all-nine-whole",
+        "sheet-consent/first-info-open",
+        "sheet-consent/first-info-open-whole",
+        "sheet-consent/first-note-dismissed",
+        "sheet-consent/first-note-dismissed-whole"
+      ],
+      "statesMore": 109
+    },
+    {
+      "test": "dapp-sheet-copy",
+      "label": "Copy key (an icon; tooltip “Copy the full key”, “Copied” for a second after a click)",
+      "does": "Copies the dApp’s whole key.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "on the unlock prompt, which has no header",
+      "surface": [
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage"
+      ],
+      "seenAs": [
+        "Copy key"
+      ],
+      "states": [
+        "sheet-consent/first-all-nine",
+        "sheet-consent/first-all-nine-whole",
+        "sheet-consent/first-info-open",
+        "sheet-consent/first-info-open-whole",
+        "sheet-consent/first-note-dismissed",
+        "sheet-consent/first-note-dismissed-whole"
+      ],
+      "statesMore": 103
+    },
+    {
+      "test": "dapp-sheet-reject",
+      "label": "The left button; each sheet names it",
+      "disabled": "for half a second after the sheet appears, so a click meant for the page cannot answer it",
+      "on": [
+        {
+          "sheet": "Add dApp, Permissions update",
+          "label": "Decline",
+          "does": "Refuses the request: nothing is granted, and the call that asked fails as rejected by the user.",
+          "unlock": "no",
+          "log": "sheet-declined (the permissions asked for)"
+        },
+        {
+          "sheet": "Update",
+          "label": "Decline",
+          "does": "Closes the notice unanswered: the dApp stays in Update waiting on the build it was added with.",
+          "unlock": "no",
+          "log": "notice-declined (the kind, the two versions)"
+        },
+        {
+          "sheet": "Update failed",
+          "label": "Settings (with an arrow)",
+          "does": "Opens the dApp’s details page in a tab; the notice stays.",
+          "unlock": "no",
+          "log": "nothing"
+        },
+        {
+          "sheet": "Signing key changed",
+          "label": "Remove… (red)",
+          "does": "Closes the notice and shows Remove dApp.",
+          "unlock": "no",
+          "log": "nothing itself"
+        },
+        {
+          "sheet": "Remove dApp",
+          "label": "Cancel",
+          "does": "Closes the sheet; nothing is removed.",
+          "unlock": "no",
+          "log": "nothing"
+        },
+        {
+          "sheet": "A per-call prompt",
+          "label": "Reject",
+          "does": "Refuses this one call: it fails as rejected by the user.",
+          "unlock": "no",
+          "log": "the call’s own entry, as refused"
+        },
+        {
+          "sheet": "A prompt on a tab Freedom Agent holds",
+          "label": "Reject",
+          "does": "Refuses this one call.",
+          "unlock": "no",
+          "log": "the call’s own entry, as refused; counted among the prompts answered of the hold"
+        },
+        {
+          "sheet": "The storage prompt",
+          "label": "Reject",
+          "does": "Leaves the allowance as it is: the write fails for want of space. Closing the sidebar does the same.",
+          "unlock": "no",
+          "log": "the write’s own entry, as failed"
+        },
+        {
+          "sheet": "Unlock",
+          "label": "Cancel",
+          "does": "Dismisses the prompt: the identity stays locked and what asked for it does not happen.",
+          "unlock": "no",
+          "log": "nothing"
+        }
+      ],
+      "surface": [
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "Decline",
+        "Settings",
+        "Remove…",
+        "Cancel",
+        "Reject"
+      ],
+      "states": [
+        "sheet-consent/first-all-nine",
+        "sheet-consent/first-all-nine-whole",
+        "sheet-consent/first-info-open",
+        "sheet-consent/first-info-open-whole",
+        "sheet-consent/first-note-dismissed",
+        "sheet-consent/first-note-dismissed-whole"
+      ],
+      "statesMore": 109
+    },
+    {
+      "test": "dapp-sheet-approve",
+      "label": "The right button; each sheet names it",
+      "disabled": "for half a second after the sheet appears, so a click meant for the page cannot answer it; on the storage prompt, also while the slider rests on the current allowance",
+      "on": [
+        {
+          "sheet": "Add dApp",
+          "label": "Add",
+          "does": "Adds the dApp with the permissions whose switches are on.",
+          "unlock": "asked before the sheet is shown, never by the button",
+          "log": "dapp-added, capability-granted (and always-allow for a permission whose Auto-approve changes)"
+        },
+        {
+          "sheet": "Permissions update",
+          "label": "Add",
+          "does": "Grants the requested permissions whose switches are on, and withdraws a held one whose switch was turned off.",
+          "unlock": "asked before the sheet is shown",
+          "log": "capability-granted, capability-revoked"
+        },
+        {
+          "sheet": "Update",
+          "label": "OK",
+          "does": "Accepts the new build: its manifest replaces the one added, with the requested permissions whose switches are on.",
+          "unlock": "asks while the identity is locked (“Approve the update”)",
+          "log": "update-approved (the two versions, what was added and removed, the release note shown); rotation-accepted when the key was rotated"
+        },
+        {
+          "sheet": "Update failed",
+          "label": "OK",
+          "does": "Acknowledges the notice. Nothing else changes: the dApp stays blocked until a valid build arrives.",
+          "unlock": "asks while the identity is locked (“Approve the update”)",
+          "log": "notice-acknowledged (the kind)"
+        },
+        {
+          "sheet": "Signing key changed",
+          "label": "Re-add…",
+          "does": "Sets the previous build’s data aside, drops every grant, and asks for the new build’s Add dApp sheet. When the data cannot be set aside it does nothing and a red box says so.",
+          "unlock": "asks while the identity is locked (“Approve the update”)",
+          "log": "dapp-readded (the two versions)"
+        },
+        {
+          "sheet": "Remove dApp",
+          "label": "Remove (red)",
+          "does": "Removes the dApp with its Safe and its private files, and with what else is ticked.",
+          "unlock": "no",
+          "confirm": "the sheet is the confirmation",
+          "log": "dapp-removed (shared files removed or kept)"
+        },
+        {
+          "sheet": "A per-call prompt",
+          "label": "Allow",
+          "does": "Lets this one call through. With Auto-approve on, the same permission is not asked for again.",
+          "unlock": "asked before the prompt is shown",
+          "log": "the call’s own entry; always-allow when Auto-approve was on"
+        },
+        {
+          "sheet": "A prompt on a tab Freedom Agent holds",
+          "label": "Allow",
+          "does": "Lets this one call through. With Auto-approve on, writes (or copies) of this dApp are not asked about again while Freedom Agent holds a tab.",
+          "unlock": "asked before the prompt is shown",
+          "log": "the call’s own entry; agent-auto-approve when Auto-approve was on"
+        },
+        {
+          "sheet": "The storage prompt",
+          "label": "Allow",
+          "does": "Sets the dApp’s storage allowance to the figure chosen; the write goes on.",
+          "unlock": "no",
+          "log": "allowance-changed (from, to)"
+        },
+        {
+          "sheet": "Unlock",
+          "label": "Unlock",
+          "does": "Unlocks the identity with the password typed. A wrong one shows a red line under the field.",
+          "unlock": "it is the unlock",
+          "log": "nothing"
+        }
+      ],
+      "surface": [
+        "sheet-consent",
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change",
+        "sheet-remove",
+        "prompt-per-call",
+        "prompt-custody",
+        "prompt-storage",
+        "unlock"
+      ],
+      "seenAs": [
+        "Add",
+        "OK",
+        "Re-add…",
+        "Remove",
+        "Allow",
+        "Unlock"
+      ],
+      "states": [
+        "sheet-consent/first-all-nine",
+        "sheet-consent/first-all-nine-whole",
+        "sheet-consent/first-info-open",
+        "sheet-consent/first-info-open-whole",
+        "sheet-consent/first-note-dismissed",
+        "sheet-consent/first-note-dismissed-whole"
+      ],
+      "statesMore": 109
+    },
+    {
+      "test": "dapp-sheet-info-*",
+      "label": "i (About this permission), after the last word of a permission row",
+      "does": "Shows or hides the note under the row: what the permission allows.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "on a row that is struck through (relinquished or revoked)",
+      "surface": [
+        "sheet-consent",
+        "sheet-update"
+      ],
+      "seenAs": [
+        "About this permission"
+      ],
+      "states": [
+        "sheet-consent/first-all-nine",
+        "sheet-consent/first-all-nine-whole",
+        "sheet-consent/first-info-open",
+        "sheet-consent/first-info-open-whole",
+        "sheet-consent/first-note-dismissed",
+        "sheet-consent/first-note-dismissed-whole"
+      ],
+      "statesMore": 22
+    },
+    {
+      "test": "dapp-sheet-toggle-*",
+      "label": "Grant: <the permission> (a switch, on at first)",
+      "does": "Chooses whether the sheet’s right button grants this permission. Nothing happens until that button is pressed.",
+      "unlock": "no",
+      "log": "nothing itself",
+      "hidden": "on a row that is struck through",
+      "surface": [
+        "sheet-consent",
+        "sheet-update"
+      ],
+      "seenAs": [
+        "Grant: Store private data for this dApp",
+        "Grant: Store files on this device",
+        "Grant: Read files other dApps shared",
+        "Grant: Publish from your node",
+        "Grant: Create and update Feeds",
+        "Grant: Sign chunks with an identity for this dApp",
+        "Grant: Send and receive messages",
+        "Grant: Seed and sync repositories on your node"
+      ],
+      "states": [
+        "sheet-consent/first-all-nine",
+        "sheet-consent/first-all-nine-whole",
+        "sheet-consent/first-info-open",
+        "sheet-consent/first-info-open-whole",
+        "sheet-consent/first-note-dismissed",
+        "sheet-consent/first-note-dismissed-whole"
+      ],
+      "statesMore": 22
+    },
+    {
+      "test": "dapps-note-dismiss",
+      "label": "Dismiss this message (an X; tooltip “Dismiss”)",
+      "does": "Hides the standing note it sits on, here and wherever else the same note is drawn, for this profile. Dismissed messages, Restore in the pane’s Settings brings it back.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "sheet-consent",
+        "sheet-update",
+        "prompt-custody"
+      ],
+      "seenAs": [
+        "Dismiss this message"
+      ],
+      "states": [
+        "sheet-consent/first-all-nine",
+        "sheet-consent/first-all-nine-whole",
+        "sheet-consent/first-info-open",
+        "sheet-consent/first-info-open-whole",
+        "sheet-consent/first-rows-off",
+        "sheet-consent/first-rows-off-whole"
+      ],
+      "statesMore": 34
+    },
+    {
+      "test": "dapp-release-note-url",
+      "label": "On an update notice: More from the author, with an arrow (tooltip: the note’s address). On the details page, under Release note: the address itself, whole",
+      "does": "Opens the note’s address in a new tab. A notice stays unanswered on the dApp’s tab.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "for a release note with no address",
+      "surface": [
+        "sheet-update",
+        "details"
+      ],
+      "seenAs": [
+        "More from the author",
+        "https://fieldnotes.example/releases/1.4.0"
+      ],
+      "states": [
+        "sheet-update/release-note",
+        "sheet-update/release-note-long",
+        "sheet-update/release-note-long-whole",
+        "details/full",
+        "details/permissions-off",
+        "details/about-paused"
+      ]
+    },
+    {
+      "test": "dapp-notice-build-info",
+      "label": "i (About the build)",
+      "does": "Shows or hides the previous build’s reference under the Build row.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "when the previous build has no reference",
+      "surface": [
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change"
+      ],
+      "seenAs": [
+        "About the build"
+      ],
+      "states": [
+        "sheet-update/version-only",
+        "sheet-update/build-info-open",
+        "sheet-update/release-note",
+        "sheet-update/release-note-long",
+        "sheet-update/release-note-long-whole",
+        "sheet-update/release-note-lines"
+      ],
+      "statesMore": 21
+    },
+    {
+      "test": "dapp-notice-build-copy",
+      "label": "Copy build (an icon)",
+      "does": "Copies the new build’s whole reference.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "when the new build has no reference",
+      "surface": [
+        "sheet-update",
+        "sheet-update-failed",
+        "sheet-key-change"
+      ],
+      "seenAs": [
+        "Copy build"
+      ],
+      "states": [
+        "sheet-update/version-only",
+        "sheet-update/build-info-open",
+        "sheet-update/release-note",
+        "sheet-update/release-note-long",
+        "sheet-update/release-note-long-whole",
+        "sheet-update/release-note-lines"
+      ],
+      "statesMore": 21
+    },
+    {
+      "test": "dapp-notice-build-was-copy",
+      "label": "Copy previous build (an icon)",
+      "does": "Copies the previous build’s whole reference.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "until the (i) of the Build row is clicked",
+      "surface": [
+        "sheet-update"
+      ],
+      "seenAs": [
+        "Copy previous build"
+      ],
+      "states": [
+        "sheet-update/build-info-open"
+      ]
+    },
+    {
+      "test": "dapp-remove-info",
+      "label": "i (About this action)",
+      "does": "Shows or hides the note under the Action of Remove dApp.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "sheet-remove"
+      ],
+      "seenAs": [
+        "About this action"
+      ],
+      "states": [
+        "sheet-remove/from-key-change",
+        "sheet-remove/nothing-optional",
+        "sheet-remove/choices",
+        "sheet-remove/choices-ticked",
+        "sheet-remove/previous-build",
+        "sheet-remove/previous-identity"
+      ]
+    },
+    {
+      "test": "dapp-remove-*",
+      "label": "A checkbox at the end of each row of Remove dApp: safe, private, previous-build, previous-identity (ticked and locked; tooltip “Always deleted with the dApp”), shared and seeds (unticked)",
+      "does": "shared: also delete the dApp’s shared files. seeds: also stop seeding the repositories the dApp seeded. Nothing happens until Remove is pressed.",
+      "unlock": "no",
+      "log": "nothing itself",
+      "hidden": "shared, seeds, previous-build and previous-identity: when the dApp has none",
+      "disabled": "safe, private, previous-build and previous-identity: always",
+      "surface": [
+        "sheet-remove"
+      ],
+      "seenAs": [
+        "Always deleted with the dApp"
+      ],
+      "states": [
+        "sheet-remove/from-key-change",
+        "sheet-remove/nothing-optional",
+        "sheet-remove/choices",
+        "sheet-remove/choices-ticked",
+        "sheet-remove/previous-build",
+        "sheet-remove/previous-identity"
+      ]
+    },
+    {
+      "test": "dapp-percall-action-info",
+      "label": "i (About this action)",
+      "does": "Shows or hides the note under the Action: what this call does.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "on a prompt whose registry entry has no info",
+      "surface": [
+        "prompt-per-call"
+      ],
+      "seenAs": [
+        "About this action"
+      ],
+      "states": [
+        "prompt-per-call/swarm-publish-file",
+        "prompt-per-call/swarm-publish-file-info",
+        "prompt-per-call/swarm-publish-file-auto-info",
+        "prompt-per-call/swarm-publish-file-auto-on",
+        "prompt-per-call/swarm-publish-data",
+        "prompt-per-call/swarm-publish-data-no-type"
+      ],
+      "statesMore": 20
+    },
+    {
+      "test": "dapp-percall-auto-info",
+      "label": "i (About auto-approve)",
+      "does": "Shows or hides the note under Auto-approve.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "on a prompt that does not offer Auto-approve",
+      "surface": [
+        "prompt-per-call"
+      ],
+      "seenAs": [
+        "About auto-approve"
+      ],
+      "states": [
+        "prompt-per-call/swarm-publish-file",
+        "prompt-per-call/swarm-publish-file-info",
+        "prompt-per-call/swarm-publish-file-auto-info",
+        "prompt-per-call/swarm-publish-file-auto-on",
+        "prompt-per-call/swarm-publish-data",
+        "prompt-per-call/swarm-publish-data-no-type"
+      ],
+      "statesMore": 18
+    },
+    {
+      "test": "dapp-percall-auto",
+      "label": "Auto-approve (a switch, off at first)",
+      "does": "With it on, Allow also sets Auto-approve for this permission of this dApp. Nothing happens until Allow is pressed.",
+      "unlock": "no",
+      "log": "nothing itself",
+      "hidden": "on a prompt whose permission cannot be auto-approved, on a tab Freedom Agent holds, and for unseeding a repository the user seeded by hand",
+      "surface": [
+        "prompt-per-call"
+      ],
+      "seenAs": [
+        "Auto-approve"
+      ],
+      "states": [
+        "prompt-per-call/swarm-publish-file",
+        "prompt-per-call/swarm-publish-file-info",
+        "prompt-per-call/swarm-publish-file-auto-info",
+        "prompt-per-call/swarm-publish-file-auto-on",
+        "prompt-per-call/swarm-publish-data",
+        "prompt-per-call/swarm-publish-data-no-type"
+      ],
+      "statesMore": 18
+    },
+    {
+      "test": "dapp-percall-copy",
+      "label": "Copy the <row’s label> (an icon)",
+      "does": "Copies the whole value of a row that shows a long hexadecimal value shortened.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "prompt-per-call"
+      ],
+      "seenAs": [
+        "Copy the reference",
+        "Copy the identifier",
+        "Copy the recipient",
+        "Copy the issue",
+        "Copy the in reply to",
+        "Copy the patch",
+        "Copy the revision"
+      ],
+      "states": [
+        "prompt-per-call/swarm-feed-update",
+        "prompt-per-call/swarm-sign-chunk",
+        "prompt-per-call/swarm-send-private",
+        "prompt-per-call/radicle-issue-comment",
+        "prompt-per-call/radicle-issue-state",
+        "prompt-per-call/radicle-patch-comment"
+      ]
+    },
+    {
+      "test": "dapp-custody-action-info",
+      "label": "i (What this prompt shows; on the Safe read prompt, How long the answer holds)",
+      "does": "Shows or hides the note under the Action.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "prompt-custody"
+      ],
+      "seenAs": [
+        "What this prompt shows",
+        "How long the answer holds"
+      ],
+      "states": [
+        "prompt-custody/safe-write",
+        "prompt-custody/safe-write-info",
+        "prompt-custody/safe-delete",
+        "prompt-custody/safe-read"
+      ]
+    },
+    {
+      "test": "dapp-custody-auto-info",
+      "label": "i (About auto-approve)",
+      "does": "Shows or hides the note under Auto-approve.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "on a prompt that does not offer Auto-approve",
+      "surface": [
+        "prompt-custody"
+      ],
+      "seenAs": [
+        "About auto-approve"
+      ],
+      "states": [
+        "prompt-custody/file-write",
+        "prompt-custody/file-write-auto-info",
+        "prompt-custody/file-write-auto-info-whole",
+        "prompt-custody/file-write-auto-on",
+        "prompt-custody/file-write-replaces",
+        "prompt-custody/file-write-cut"
+      ],
+      "statesMore": 7
+    },
+    {
+      "test": "dapp-custody-auto",
+      "label": "Auto-approve (a switch, off at first)",
+      "does": "With it on, Allow also turns on the dApp’s setting that lets its file writes (or copies) through while Freedom Agent holds a tab.",
+      "unlock": "no",
+      "log": "nothing itself",
+      "hidden": "on every prompt but a file write and a file copy",
+      "surface": [
+        "prompt-custody"
+      ],
+      "seenAs": [
+        "Auto-approve"
+      ],
+      "states": [
+        "prompt-custody/file-write",
+        "prompt-custody/file-write-auto-info",
+        "prompt-custody/file-write-auto-info-whole",
+        "prompt-custody/file-write-auto-on",
+        "prompt-custody/file-write-replaces",
+        "prompt-custody/file-write-cut"
+      ],
+      "statesMore": 7
+    },
+    {
+      "test": "dapp-storage-info",
+      "label": "i (About total storage)",
+      "does": "Shows or hides the note under the heading.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "prompt-storage"
+      ],
+      "seenAs": [
+        "About total storage"
+      ],
+      "states": [
+        "prompt-storage/several",
+        "prompt-storage/at-current",
+        "prompt-storage/info-open",
+        "prompt-storage/cap-16",
+        "prompt-storage/one"
+      ]
+    },
+    {
+      "test": "dapp-storage-range",
+      "label": "Storage allowance (a slider: the current allowance, then each figure offered up to the total dApp storage)",
+      "does": "Chooses the allowance Allow will set. It starts on the smallest figure that lets the write through.",
+      "unlock": "no",
+      "log": "nothing itself",
+      "surface": [
+        "prompt-storage"
+      ],
+      "seenAs": [
+        "Storage allowance"
+      ],
+      "states": [
+        "prompt-storage/several",
+        "prompt-storage/at-current",
+        "prompt-storage/info-open",
+        "prompt-storage/cap-16",
+        "prompt-storage/one"
+      ]
+    },
+    {
+      "test": "dapp-unlock-touchid",
+      "label": "Unlock with Touch ID",
+      "does": "Asks the system for Touch ID and unlocks the identity. A failure shows a red line under the field; a cancelled one shows nothing.",
+      "unlock": "it is the unlock",
+      "log": "nothing",
+      "hidden": "where the device has no Touch ID, or it is not set up for the vault",
+      "surface": [
+        "unlock"
+      ],
+      "seenAs": [
+        "Unlock with Touch ID"
+      ],
+      "states": [
+        "unlock/for-call-touch-id",
+        "unlock/for-pane-touch-id"
+      ]
+    },
+    {
+      "test": "dapp-unlock-password",
+      "label": "Password (a field)",
+      "does": "Takes the password; Enter unlocks, like the Unlock button.",
+      "unlock": "it is the unlock",
+      "log": "nothing",
+      "surface": [
+        "unlock"
+      ],
+      "seenAs": [
+        "Password"
+      ],
+      "states": [
+        "unlock/for-call",
+        "unlock/for-call-error",
+        "unlock/for-call-touch-id",
+        "unlock/for-pane-touch-id",
+        "unlock/for-control",
+        "unlock/for-add"
+      ]
+    },
+    {
+      "test": "dlog-row-head",
+      "label": "A line of the log that opens: its time, who acted, ▸ (▾ while open), its label and what was done",
+      "does": "Opens the line in place to its entries, or closes it: a visit’s calls, what Freedom Agent did in a conversation, the prompts answered on a tab it held. A line with nothing to open is no button.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "pane",
+        "details",
+        "log"
+      ],
+      "seenAs": [
+        "09:30User▸ Field Notes: 0 calls, 09:30 to now",
+        "09:30User▸ Field Notes: 0 calls, 09:30 to 09:30",
+        "09:30User▸ Field Notes: 0 calls, 09:30 to 09:31",
+        "09:31User▸ Field Notes: 0 calls, 09:31",
+        "09:32User▸ Weather Log: 0 calls, 09:32 to 09:33",
+        "09:33User▸ Weather Log: 0 calls, 09:33",
+        "09:30User▸ Sketchbook (DEV): 0 calls, 09:30 to now",
+        "09:30User▸ Weather Log: 0 calls, 09:30 to now"
+      ],
+      "states": [
+        "pane/banner-connected",
+        "pane/banner-paused",
+        "pane/banner-agent",
+        "pane/banner-provider-unavailable",
+        "pane/banner-update-waiting",
+        "pane/banner-key-change"
+      ],
+      "statesMore": 27
+    },
+    {
+      "test": "dlog-past-session",
+      "label": "▸ session, and when it ran (“2 Nov 2026 09:30 – 10:00”)",
+      "does": "Opens an earlier session in place to its lines, or closes it. Under a filter or a search every session with a matching line is open and the others are left out.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "the latest session, which is always open under its “new session” line",
+      "surface": [
+        "log"
+      ],
+      "seenAs": [
+        "▸ session 2 Nov 2026 09:30 – 10:00",
+        "▸ session 3 Nov 2026 11:00 – 11:18",
+        "▾ session 3 Nov 2026 11:00 – 11:18",
+        "▾ session 2 Nov 2026 09:30 – 10:00"
+      ],
+      "states": [
+        "log/sessions",
+        "log/earlier-open",
+        "log/rows-open",
+        "log/type-open",
+        "log/type-settings",
+        "log/type-dapp"
+      ],
+      "statesMore": 4
+    },
+    {
+      "test": "dapps-page-unlock-btn",
+      "label": "Unlock",
+      "does": "Asks the window for the unlock prompt, which the dApps pane draws (“dApps” under its heading). Once unlocked the page shows what its address names.",
+      "unlock": "it is the unlock",
+      "log": "identity unlocked",
+      "hidden": "after the first unlock of a session, and while no identity exists",
+      "surface": [
+        "launcher"
+      ],
+      "seenAs": [
+        "Unlock"
+      ],
+      "states": [
+        "launcher/locked"
+      ]
+    },
+    {
+      "test": "dapps-page-identity-btn",
+      "label": "Create identity",
+      "does": "Asks the window to open Freedom’s identity onboarding.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "once an identity exists",
+      "surface": [
+        "launcher"
+      ],
+      "seenAs": [
+        "Create identity"
+      ],
+      "states": [
+        "launcher/identity-needed"
+      ]
+    },
+    {
+      "test": "dapps-search",
+      "label": "Search dApps (a field; “Search dApps…” while empty)",
+      "does": "Shows the tiles whose name or key holds what is typed, as it is typed; “No dApp matches” when none does. The count under the heading does not change.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "launcher"
+      ],
+      "seenAs": [
+        "Search dApps"
+      ],
+      "states": [
+        "launcher/empty",
+        "launcher/tiles",
+        "launcher/search",
+        "launcher/search-none"
+      ]
+    },
+    {
+      "test": "dapps-open-log",
+      "label": "Log (accessible name: Session log)",
+      "does": "Shows freedom://dapps/log in this tab.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "launcher"
+      ],
+      "seenAs": [
+        "Session log"
+      ],
+      "states": [
+        "launcher/empty",
+        "launcher/tiles",
+        "launcher/search",
+        "launcher/search-none"
+      ]
+    },
+    {
+      "test": "dapp-tile",
+      "label": "The dApp’s icon with its state’s dot, its name, its key, its version as a tag and DEV for a dev: dApp",
+      "does": "Shows the dApp’s details page in this tab.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "no tiles while no dApp is added (“No dApps yet”)",
+      "surface": [
+        "launcher"
+      ],
+      "seenAs": [
+        "Choruschorus.ethv1.1.0",
+        "Field Notesfieldnotes.ethv1.4.0",
+        "Reading Roomreadingroom.ethv3.2.1",
+        "SSeed Swapseedswap.ethv1.0.3",
+        "Small Presssmallpress.ethv2.1.0",
+        "Tide Tablestidetables.ethv0.9.2",
+        "Weather Logweatherlog.ethv0.4.0",
+        "Loomdev:loom:8790v0.3.0DEV"
+      ],
+      "states": [
+        "launcher/tiles",
+        "launcher/search"
+      ]
+    },
+    {
+      "test": "dapp-back",
+      "label": "← All dApps",
+      "does": "Shows freedom://dapps in this tab.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "← All dApps"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/no-data",
+        "details/one-permission",
+        "details/missing",
+        "details/blocked"
+      ],
+      "statesMore": 1
+    },
+    {
+      "test": "dp-copy",
+      "label": "Two sheets (an icon); tooltip and accessible name say what it copies: Copy the key, Copy the build reference, Copy the signing key, Copy the feed identity, Copy the account",
+      "does": "Puts the whole value on the clipboard and shows a check for 1.2 seconds.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Copy the key",
+        "Copy the build reference",
+        "Copy the signing key",
+        "Copy the feed identity",
+        "Copy the account"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/about-paused",
+        "details/no-data",
+        "details/one-permission",
+        "details/about-needs-newer"
+      ],
+      "statesMore": 4
+    },
+    {
+      "test": "dapp-pause",
+      "label": "Pause; Resume while the dApp is paused",
+      "does": "Pauses the dApp: its calls fail until it is resumed, its wallet is disconnected, nothing is deleted. On a paused dApp, resumes it.",
+      "unlock": "Resume asks while the identity is locked (“Resume the dApp”); Pause never does",
+      "log": "dapp-paused, dapp-resumed",
+      "disabled": "while the dApp is blocked (its latest build has no valid manifest)",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Pause",
+        "Resume"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/about-paused",
+        "details/no-data",
+        "details/one-permission",
+        "details/about-needs-newer"
+      ],
+      "statesMore": 4
+    },
+    {
+      "test": "dapp-launch",
+      "label": "Launch",
+      "does": "Opens the dApp in a new tab, at the address it was added from.",
+      "unlock": "no",
+      "log": "nothing itself; the new tab starts a visit",
+      "disabled": "while the dApp is blocked",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Launch"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/about-paused",
+        "details/no-data",
+        "details/one-permission",
+        "details/about-needs-newer"
+      ],
+      "statesMore": 4
+    },
+    {
+      "test": "dapp-homepage",
+      "label": "The manifest’s homepage without its scheme, cut after 28 characters; the address whole in the tooltip",
+      "does": "Opens the homepage in a new tab. Nothing is fetched from it before the click.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "when the manifest gives no homepage",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "fieldnotes.example"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/about-paused"
+      ]
+    },
+    {
+      "test": "dapp-source",
+      "label": "The manifest’s source without its scheme, cut after 28 characters (a rad: id after 16)",
+      "does": "Opens the source in a new tab; a rad: source opens the repository’s page.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "when the manifest gives no source",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "fieldnotes.example/source"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/about-paused"
+      ]
+    },
+    {
+      "test": "dapp-author-link",
+      "label": "The author’s name (the author’s address, when the manifest gives no name)",
+      "does": "Opens the author’s address in a new tab.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "when the manifest gives the author no address: the name is then plain text",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Field Notes Collective"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/about-paused"
+      ]
+    },
+    {
+      "test": "safe-unlock",
+      "label": "Unlock",
+      "does": "Asks for the unlock prompt (“Open a safe”); once unlocked the tile lists the Safe’s keys.",
+      "unlock": "it is the unlock",
+      "log": "identity unlocked",
+      "hidden": "while the identity is unlocked",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Unlock"
+      ],
+      "states": [
+        "details/tile-safe-locked"
+      ]
+    },
+    {
+      "test": "safe-export",
+      "label": "Export",
+      "does": "Writes the Safe’s values to a folder the user chooses. The folder is chosen in the system’s own box, which the gallery stands in for (unreached.js).",
+      "unlock": "yes, while the identity is locked (“Export a safe”); the button is drawn only while unlocked",
+      "log": "data-exported (safe)",
+      "hidden": "while the identity is locked, and while the Safe holds no key",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Export"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/blocked",
+        "details/dev"
+      ]
+    },
+    {
+      "test": "safe-delete-all",
+      "label": "Delete (a bin; tooltip and accessible name: Delete all)",
+      "does": "Deletes every key of the dApp’s Safe.",
+      "unlock": "no",
+      "confirm": "the system’s box: “Delete everything <name> keeps in its safe? This cannot be undone.”",
+      "log": "safe-deleted (all)",
+      "hidden": "while the identity is locked, and while the Safe holds no key",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Delete all"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/blocked",
+        "details/dev"
+      ]
+    },
+    {
+      "test": "safe-copy",
+      "label": "copy (accessible name: Copy the value of <key>)",
+      "does": "Has Freedom put the value on the clipboard (the value never comes to the page) and reads “copied” for 1.2 seconds.",
+      "unlock": "yes, while the identity is locked (“Copy a safe value”)",
+      "log": "safe-copied (the value’s kind and size, never its key)",
+      "hidden": "while the identity is locked: the keys are not listed",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Copy the value of cover",
+        "Copy the value of draft",
+        "Copy the value of settings",
+        "Copy the value of station",
+        "Copy the value of page"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/blocked",
+        "details/dev"
+      ]
+    },
+    {
+      "test": "safe-delete",
+      "label": "delete (accessible name: Delete <key>)",
+      "does": "Deletes that key and its value at once.",
+      "unlock": "no",
+      "confirm": "none",
+      "log": "safe-deleted (value)",
+      "hidden": "while the identity is locked",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Delete cover",
+        "Delete draft",
+        "Delete settings",
+        "Delete station",
+        "Delete page"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/blocked",
+        "details/dev"
+      ]
+    },
+    {
+      "test": "safe-held-export",
+      "label": "Export",
+      "does": "Writes the Safe a previous build left to a folder the user chooses. The folder is chosen in the system’s own box, which the gallery stands in for (unreached.js).",
+      "unlock": "yes, while the identity is locked (“Export a safe”)",
+      "log": "data-exported (held-safe)",
+      "hidden": "unless the dApp was re-added after a signing-key change and the build before it left a Safe",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Export"
+      ],
+      "states": [
+        "details/tile-safe-previous-build"
+      ]
+    },
+    {
+      "test": "safe-held-delete",
+      "label": "Delete",
+      "does": "Deletes the Safe a previous build left.",
+      "unlock": "no",
+      "confirm": "the system’s box: “Delete the safe of the previous build? This cannot be undone.”",
+      "log": "safe-deleted (previous-build)",
+      "hidden": "unless a previous build left a Safe",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Delete"
+      ],
+      "states": [
+        "details/tile-safe-previous-build"
+      ]
+    },
+    {
+      "test": "safe-previous-delete",
+      "label": "Delete",
+      "does": "Deletes what the dApp’s Safe holds that another recovery phrase encrypted.",
+      "unlock": "no",
+      "confirm": "the system’s box: “Delete what a previous identity left of this safe? This cannot be undone.”",
+      "log": "safe-deleted (previous-identity)",
+      "hidden": "unless the Safe holds values of a previous identity",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Delete"
+      ],
+      "states": [
+        "details/tile-safe-previous-identity"
+      ]
+    },
+    {
+      "test": "dapp-allowance-up",
+      "label": "An arrow up (accessible name: Raise the allowance to <size>)",
+      "does": "Sets the dApp’s storage allowance to the next larger of 1, 2, 4 and 8 GB.",
+      "unlock": "yes, while the identity is locked (“Raise the storage allowance”)",
+      "log": "allowance-changed",
+      "disabled": "when no larger figure fits under Total dApp storage",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Raise the allowance to 2 GB"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/no-data",
+        "details/one-permission",
+        "details/blocked",
+        "details/tile-files-previous-build"
+      ],
+      "statesMore": 1
+    },
+    {
+      "test": "dapp-allowance-down",
+      "label": "An arrow down (accessible name: Lower the allowance to <size>)",
+      "does": "Sets the allowance to the next smaller of those figures. Nothing is deleted: a dApp over its allowance cannot write until it is under again.",
+      "unlock": "no",
+      "log": "allowance-changed",
+      "disabled": "at the smallest figure",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Lower the allowance"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/no-data",
+        "details/one-permission",
+        "details/blocked",
+        "details/tile-files-previous-build"
+      ],
+      "statesMore": 1
+    },
+    {
+      "test": "files-open-explorer",
+      "label": "How many files the dApp has (“4 files”)",
+      "does": "Opens freedom://files in a new tab, filtered to this dApp’s files.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "4 files",
+        "0 files",
+        "1 file"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/no-data",
+        "details/one-permission",
+        "details/blocked",
+        "details/tile-files-previous-build"
+      ],
+      "statesMore": 1
+    },
+    {
+      "test": "swarm-published",
+      "label": "How many publishes the dApp made",
+      "does": "Opens freedom://publish in a new tab.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "2",
+        "0"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/dev"
+      ]
+    },
+    {
+      "test": "swarm-copy",
+      "label": "copy (accessible name: Copy the feed’s address, or Copy the reference)",
+      "does": "Puts the reference on the clipboard and reads “copied” for 1.2 seconds.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Copy the feed’s address",
+        "Copy the reference"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off"
+      ]
+    },
+    {
+      "test": "swarm-view",
+      "label": "view",
+      "does": "Opens bzz://<reference>/ in a new tab: what a feed points at now, or what was published.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "view"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off"
+      ]
+    },
+    {
+      "test": "radicle-seed-copy",
+      "label": "copy (accessible name: Copy the repository id)",
+      "does": "Puts the repository’s rad: id on the clipboard and reads “copied” for 1.2 seconds.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Copy the repository id"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off"
+      ]
+    },
+    {
+      "test": "radicle-seed-unseed",
+      "label": "unseed (accessible name: Unseed <rad: id>)",
+      "does": "Has the Radicle node stop seeding the repository, at once; its line goes when the node did.",
+      "unlock": "no",
+      "confirm": "none",
+      "log": "provider-control (radicle, unseed)",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Unseed rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5",
+        "Unseed rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off"
+      ]
+    },
+    {
+      "test": "wallet-disconnect",
+      "label": "Disconnect",
+      "does": "Ends the wallet’s connection to the dApp; the Wallet tile goes.",
+      "unlock": "no",
+      "confirm": "none",
+      "log": "wallet-disconnected",
+      "hidden": "no Wallet tile while no wallet is connected to the dApp",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Disconnect"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off"
+      ]
+    },
+    {
+      "test": "cap-info",
+      "label": "i (accessible name: About this permission)",
+      "does": "Shows or hides the permission’s note under its row.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "on a permission that has no note",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "About this permission"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-info-open",
+        "details/permissions-off",
+        "details/no-data",
+        "details/one-permission",
+        "details/blocked"
+      ],
+      "statesMore": 1
+    },
+    {
+      "test": "cap-auto",
+      "label": "Auto-approve (a checkbox)",
+      "does": "Ticked, the permission’s calls run without their prompt; cleared, each asks again.",
+      "unlock": "ticking asks while the identity is locked (“Turn on Auto-approve”); clearing never does",
+      "log": "always-allow",
+      "hidden": "on a permission that cannot be auto-approved",
+      "disabled": "while the permission is switched off, and while the dApp is blocked",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Auto-approve"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-info-open",
+        "details/permissions-off",
+        "details/dev"
+      ]
+    },
+    {
+      "test": "cap-switch",
+      "label": "A switch (accessible name: <the permission’s consent string>: allowed)",
+      "does": "Off revokes the permission: the row stays, muted, and what the provider holds for it is disconnected. On grants it again (or resumes it, if it was only paused).",
+      "unlock": "on asks while the identity is locked (“Turn on a permission”); off never does",
+      "log": "capability-revoked; capability-granted, or capability-resumed",
+      "disabled": "an off permission the governing manifest no longer names cannot be switched on; every switch while the dApp is blocked",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Store private data for this dApp: allowed",
+        "Store files on this device: allowed",
+        "Read files other dApps shared: allowed",
+        "Publish from your node: allowed",
+        "Create and update Feeds: allowed",
+        "Sign chunks with an identity for this dApp: allowed",
+        "Send and receive messages: allowed",
+        "Seed and sync repositories on your node: allowed"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-info-open",
+        "details/permissions-off",
+        "details/no-data",
+        "details/one-permission",
+        "details/blocked"
+      ],
+      "statesMore": 1
+    },
+    {
+      "test": "dapp-open-log",
+      "label": "History ↗",
+      "does": "Opens freedom://dapps/log in a new tab.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "History"
+      ],
+      "states": [
+        "details/full",
+        "details/activity-open",
+        "details/permissions-off",
+        "details/no-data",
+        "details/one-permission",
+        "details/activity-empty"
+      ],
+      "statesMore": 2
+    },
+    {
+      "test": "dapp-agent-control",
+      "label": "A switch (accessible name: Allow Freedom Agent control)",
+      "does": "Off: on a tab Freedom Agent holds, every call of this dApp that would raise a prompt is refused at once and no prompt is drawn; the two boxes under the row go and are cleared. On: such calls prompt again.",
+      "unlock": "on asks while the identity is locked (“Allow Freedom Agent control”); off never does",
+      "log": "agent-control",
+      "disabled": "while the dApp is blocked",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Allow Freedom Agent control"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/settings-agent-auto",
+        "details/settings-agent-off",
+        "details/no-data",
+        "details/one-permission"
+      ],
+      "statesMore": 2
+    },
+    {
+      "test": "dapp-agent-auto-add",
+      "label": "The checkbox of the first line under Allow Freedom Agent control (the registry’s words)",
+      "does": "Ticked, files this dApp adds on a tab Freedom Agent holds are written without their prompt.",
+      "unlock": "ticking asks while the identity is locked (“Turn on Auto-approve”); clearing never does",
+      "log": "agent-auto-approve",
+      "hidden": "while Allow Freedom Agent control is off",
+      "disabled": "for a dApp that does not hold Store files on this device",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Auto-approve adding files"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/settings-agent-auto",
+        "details/no-data",
+        "details/one-permission",
+        "details/blocked"
+      ],
+      "statesMore": 1
+    },
+    {
+      "test": "dapp-agent-auto-copy",
+      "label": "The checkbox of the second line under Allow Freedom Agent control (the registry’s words)",
+      "does": "Ticked, copies of shared files this dApp makes on a tab Freedom Agent holds are written without their prompt.",
+      "unlock": "ticking asks while the identity is locked (“Turn on Auto-approve”); clearing never does",
+      "log": "agent-auto-approve",
+      "hidden": "while Allow Freedom Agent control is off",
+      "disabled": "for a dApp that does not hold Store files on this device",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Auto-approve copying files"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/settings-agent-auto",
+        "details/no-data",
+        "details/one-permission",
+        "details/blocked"
+      ],
+      "statesMore": 1
+    },
+    {
+      "test": "dapp-export",
+      "label": "Export",
+      "does": "Writes the dApp’s Safe and its files, private and shared, to a folder the user chooses. The folder is chosen in the system’s own box, which the gallery stands in for (unreached.js).",
+      "unlock": "yes, while the identity is locked and the dApp’s Safe holds anything (“Export dApp data”)",
+      "log": "data-exported (dapp)",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Export"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/settings-agent-auto",
+        "details/settings-agent-off",
+        "details/no-data",
+        "details/one-permission"
+      ],
+      "statesMore": 2
+    },
+    {
+      "test": "dapp-remove",
+      "label": "Remove",
+      "does": "Asks the window for the Remove dApp sheet, which the dApps pane draws; on Remove there the page goes back to freedom://dapps.",
+      "unlock": "no",
+      "confirm": "the Remove dApp sheet",
+      "log": "nothing itself; the sheet’s Remove writes dapp-removed",
+      "surface": [
+        "details"
+      ],
+      "seenAs": [
+        "Remove"
+      ],
+      "states": [
+        "details/full",
+        "details/permissions-off",
+        "details/settings-agent-auto",
+        "details/settings-agent-off",
+        "details/no-data",
+        "details/one-permission"
+      ],
+      "statesMore": 2
+    },
+    {
+      "test": "files-unlock",
+      "label": "Unlock",
+      "does": "Asks the window for the unlock prompt (“Open your dApp files”). Once unlocked the page shows the list.",
+      "unlock": "it is the unlock",
+      "log": "identity unlocked",
+      "hidden": "after the first unlock of a session, and while no identity exists",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Unlock"
+      ],
+      "states": [
+        "files/locked"
+      ]
+    },
+    {
+      "test": "files-page-identity-btn",
+      "label": "Create identity",
+      "does": "Asks the window to open Freedom’s identity onboarding.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "once an identity exists",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Create identity"
+      ],
+      "states": [
+        "files/identity-needed"
+      ]
+    },
+    {
+      "test": "files-search",
+      "label": "Search files (a field; “Search files…” while empty)",
+      "does": "While anything is typed the folders give way to one flat list: the entries whose name, Swarm address, repository id or author (the dApp’s name, or the word in the Author column) holds what is typed, as it is typed; “No file matches” when none does. Emptied, the folders are back as they were.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Search files"
+      ],
+      "states": [
+        "files/empty",
+        "files/empty-open",
+        "files/folders",
+        "files/folders-open",
+        "files/filter-open",
+        "files/filtered"
+      ],
+      "statesMore": 14
+    },
+    {
+      "test": "files-filter",
+      "label": "Filter, then what is chosen: All, an author, a location, or both with “ · ” between",
+      "does": "Opens the filter’s menu: All; under Author, every author that has an entry (each dApp by name, with “(removed)” or “(not added)” where that applies, then Agent and User); under Location, Files (shared), Files (private), Swarm and Radicle.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "FilterAll",
+        "FilterField Notes · Swarm"
+      ],
+      "states": [
+        "files/empty",
+        "files/empty-open",
+        "files/folders",
+        "files/folders-open",
+        "files/filter-open",
+        "files/filtered"
+      ],
+      "statesMore": 14
+    },
+    {
+      "test": "files-filter-option",
+      "label": "A line of the filter’s menu, with a check when chosen",
+      "does": "All clears both choices and the folders are back. An author shows that author’s entries; a location shows what is there; either puts one flat list in place of the folders. One of each may be chosen, and choosing a chosen line clears it.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "All",
+        "Field Notes",
+        "https://seedswap.example (not added)",
+        "Small Press (removed)",
+        "Agent",
+        "User",
+        "Files (shared)",
+        "Files (private)"
+      ],
+      "states": [
+        "files/filter-open"
+      ]
+    },
+    {
+      "test": "files-add",
+      "label": "Add",
+      "does": "Opens the system’s file picker (“Add files to your shared folder”, stood in for by the gallery) and adds the files chosen as the user’s, shared. A file that cannot be added is named in the system’s alert box with the reason.",
+      "unlock": "no: before the first unlock of a session the page shows its locked screen and nothing else",
+      "log": "files-added",
+      "disabled": "while the files store is damaged",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Add"
+      ],
+      "states": [
+        "files/empty",
+        "files/empty-open",
+        "files/folders",
+        "files/folders-open",
+        "files/filter-open",
+        "files/filtered"
+      ],
+      "statesMore": 14
+    },
+    {
+      "test": "files-export",
+      "label": "Export",
+      "does": "Opens a menu: All <n> files and, when the filter or the search shows fewer, The <n> files shown. Nothing happens while there is no file.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Export"
+      ],
+      "states": [
+        "files/empty",
+        "files/empty-open",
+        "files/folders",
+        "files/folders-open",
+        "files/filter-open",
+        "files/filtered"
+      ],
+      "statesMore": 14
+    },
+    {
+      "test": "files-export-choice",
+      "label": "All <n> files; The <n> files shown",
+      "does": "Writes those files to a folder the user chooses, each under its author. What a node holds (a Swarm entry, a repository) is not exported. The folder is chosen in the system’s own box, which the gallery stands in for (unreached.js).",
+      "unlock": "no: before the first unlock of a session the page shows its locked screen and nothing else",
+      "log": "data-exported (files)",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "All 7 files",
+        "The 1 file shown"
+      ],
+      "states": [
+        "files/export-choices"
+      ]
+    },
+    {
+      "test": "files-sort",
+      "label": "Name, Author, Location, Added, Size (the list’s headings), with ↑ or ↓ after the one the list is sorted by",
+      "does": "Sorts by that column: ascending on the first click, descending on the second, and on the third the list’s own order again (repositories and folders of files, then files, the newest first). In the folders the entries are sorted inside each folder and the folders keep their order.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Name",
+        "Author",
+        "Location",
+        "Added",
+        "Size",
+        "Size ↑"
+      ],
+      "states": [
+        "files/empty",
+        "files/empty-open",
+        "files/folders",
+        "files/folders-open",
+        "files/filter-open",
+        "files/filtered"
+      ],
+      "statesMore": 16
+    },
+    {
+      "test": "files-folder-twist",
+      "label": "The arrow at the start of a folder’s row (accessible name: Open <name>, or Close <name> while it is open)",
+      "does": "Opens the folder in place to what it holds, or closes it; a click anywhere on the folder’s row does the same. Every folder is closed when the page opens. A dApp’s folder closed, the previous build’s folder inside it closes too.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "in the flat list of a search or the filter",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Open Shared",
+        "Open Swarm",
+        "Open Radicle",
+        "Close Shared",
+        "Close Swarm",
+        "Close Radicle",
+        "Open Field Notes",
+        "Close Field Notes"
+      ],
+      "states": [
+        "files/empty",
+        "files/empty-open",
+        "files/folders",
+        "files/folders-open",
+        "files/filter-open",
+        "files/sorted"
+      ],
+      "statesMore": 10
+    },
+    {
+      "test": "files-author-link",
+      "label": "The dApp’s icon and the word dApp, with an arrow on hover and on focus; tooltip and accessible name are the dApp’s name, with (DEV) for a dev: dApp",
+      "does": "Opens the dApp’s details page in a new tab. On a folder’s row it leaves the folder as it is.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "on an entry of the user’s or of Freedom Agent’s; on one of a dApp the user removed (a grey bin, “<name> (removed)”) and of a site that was never added (a grey question mark, “<address> (not added)”): icon and word are then no link",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Field Notes",
+        "Weather Log",
+        "Sketchbook (DEV)"
+      ],
+      "states": [
+        "files/folders",
+        "files/folders-open",
+        "files/filter-open",
+        "files/filtered",
+        "files/search-results",
+        "files/sorted"
+      ],
+      "statesMore": 11
+    },
+    {
+      "test": "files-more",
+      "label": "Three dots (tooltip: Actions; accessible name: Actions for <name>)",
+      "does": "Opens the entry’s menu. For 1.2 seconds after Copy it shows a check (tooltip: Copied). A folder’s row has none.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Actions for allotment-rota.txt",
+        "Actions for planting-plan.md",
+        "Actions for colophon.txt",
+        "Actions for map.png",
+        "Actions for zine.pdf",
+        "Actions for march.md",
+        "Actions for seed-swap",
+        "Actions for 17c5a3e9f0b2d6841c75a3e9f0b2d68417c5a39ef0b2d68417c5a3e9f0b2d684"
+      ],
+      "states": [
+        "files/folders-open",
+        "files/filtered",
+        "files/search-results",
+        "files/search-author",
+        "files/sorted",
+        "files/menu-shared-file"
+      ],
+      "statesMore": 12
+    },
+    {
+      "test": "files-row-publish",
+      "label": "Publish to Swarm",
+      "does": "Has Freedom stage a copy of the file and opens freedom://publish in a new tab with the file chosen. Nothing is uploaded until Publish is pressed there. In a private window the system’s alert box says publishing is unavailable.",
+      "unlock": "no: before the first unlock of a session the page shows its locked screen and nothing else",
+      "log": "nothing here; file-published once the publish page published it",
+      "hidden": "except in the menu of a file in Shared, and there while the Swarm node does not run, while Swarm is switched off, and on a file the node already holds",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Publish to Swarm"
+      ],
+      "states": [
+        "files/menu-shared-file"
+      ]
+    },
+    {
+      "test": "files-row-to-shared",
+      "label": "Copy to Shared",
+      "does": "Adds a copy to Shared as the user’s file, as Add would; the original stays where it is and its dApp is told nothing. A name taken in Shared gains a number. A copy of the one file a Swarm entry is, is read from the user’s node and is tied to that entry (it has the Swarm icon in Location).",
+      "unlock": "yes, for a dApp’s private file and a previous build’s file while the identity is locked (“Copy a file to Shared”); not for a Swarm entry",
+      "log": "file-copied-to-shared",
+      "hidden": "in the menu of a file in Shared, of a repository, of a Swarm entry that is a folder of files or already has its copy in Shared, and of anything of a dev: dApp",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Copy to Shared"
+      ],
+      "states": [
+        "files/menu-private-file",
+        "files/menu-swarm-file",
+        "files/menu-held-file"
+      ]
+    },
+    {
+      "test": "files-row-copy",
+      "label": "Copy",
+      "does": "A file: puts the file itself on the system’s clipboard, to paste into a file manager. A Swarm entry: puts its bzz:// address on the clipboard as text. A repository: its rad: id, as text. The row’s button then shows a check for 1.2 seconds.",
+      "unlock": "no: before the first unlock of a session the page shows its locked screen and nothing else",
+      "log": "file-copied (a file); nothing (an address or an id)",
+      "hidden": "in the menu of a previous build’s file",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Copy"
+      ],
+      "states": [
+        "files/menu-shared-file",
+        "files/menu-shared-published",
+        "files/menu-private-file",
+        "files/menu-swarm-file",
+        "files/menu-swarm-folder",
+        "files/menu-repository"
+      ]
+    },
+    {
+      "test": "files-row-open",
+      "label": "Open",
+      "does": "A Swarm entry: opens its bzz:// address in a new tab. A repository: opens its page in a new tab.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "in the menu of a file of Files",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Open"
+      ],
+      "states": [
+        "files/menu-swarm-file",
+        "files/menu-swarm-folder",
+        "files/menu-repository"
+      ]
+    },
+    {
+      "test": "files-row-export",
+      "label": "Export",
+      "does": "Writes that file of a previous build to a folder the user chooses. The folder is chosen in the system’s own box, which the gallery stands in for (unreached.js).",
+      "unlock": "no: before the first unlock of a session the page shows its locked screen and nothing else",
+      "log": "data-exported (files)",
+      "hidden": "except in the menu of a previous build’s file",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Export"
+      ],
+      "states": [
+        "files/menu-held-file"
+      ]
+    },
+    {
+      "test": "files-row-delete",
+      "label": "Delete",
+      "does": "A file: deletes it from Files and from nowhere else (a copy the Swarm node holds stays in the Swarm folder). A Swarm entry: has the node unpin it; a file of it in Files stays and loses its Location icon. A repository: has the Radicle node stop seeding it, as unseed on the details page does. When the node does not do it, the system’s alert box says so.",
+      "unlock": "no",
+      "confirm": "the system’s box. A file: “Delete <name>? This cannot be undone.”, with “ dApps reading a shared file will see it disappear.” for a shared file and then “ The copy on your Swarm node stays.” for one the node holds. A previous build’s file: “Delete <name> of the previous build? This cannot be undone.” A Swarm entry: “Delete <name>? This removes it from your Swarm node. It stays on the Swarm network until its postage runs out.” A repository: “Delete <name>? This unseeds the repository on this node.”",
+      "log": "files-deleted (a file); node-entry-deleted (a Swarm entry, a repository)",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Delete"
+      ],
+      "states": [
+        "files/menu-shared-file",
+        "files/menu-shared-published",
+        "files/menu-private-file",
+        "files/menu-swarm-file",
+        "files/menu-swarm-folder",
+        "files/menu-repository"
+      ],
+      "statesMore": 1
+    },
+    {
+      "test": "publish-staged-submit",
+      "label": "Publish",
+      "does": "On freedom://publish, with a file sent from freedom://files: uploads the file through the user’s Swarm node and shows the reference. While the node is not ready the page shows its own message and the file waits.",
+      "unlock": "no",
+      "log": "file-published",
+      "hidden": "unless the page was opened by Publish to Swarm on freedom://files",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Publish"
+      ],
+      "states": [
+        "files/publish-staged"
+      ]
+    },
+    {
+      "test": "publish-staged-cancel",
+      "label": "Cancel",
+      "does": "Discards the staged copy and shows the page’s three cards again.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "unless the page was opened by Publish to Swarm on freedom://files",
+      "surface": [
+        "files"
+      ],
+      "seenAs": [
+        "Cancel"
+      ],
+      "states": [
+        "files/publish-staged"
+      ]
+    },
+    {
+      "test": "log-back",
+      "label": "← All dApps",
+      "does": "Shows freedom://dapps in this tab.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "log"
+      ],
+      "seenAs": [
+        "← All dApps"
+      ],
+      "states": [
+        "log/empty",
+        "log/sessions",
+        "log/type-open",
+        "log/type-settings",
+        "log/who-open",
+        "log/search"
+      ],
+      "statesMore": 2
+    },
+    {
+      "test": "log-search",
+      "label": "Search the log (a field; “Search…” while empty)",
+      "does": "Keeps the lines that hold every word typed, as it is typed: in who acted, the line’s own words, its dApp’s name and key, or its entries. The sessions with such a line are open and the others left out.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "log"
+      ],
+      "seenAs": [
+        "Search the log"
+      ],
+      "states": [
+        "log/empty",
+        "log/sessions",
+        "log/type-open",
+        "log/type-settings",
+        "log/who-open",
+        "log/search"
+      ],
+      "statesMore": 2
+    },
+    {
+      "test": "log-filter-type",
+      "label": "Type, then what is chosen: All, Session, Settings, Files, Safe, dApp",
+      "does": "Opens the menu of the kinds of line.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "log"
+      ],
+      "seenAs": [
+        "TypeAll",
+        "TypeSettings"
+      ],
+      "states": [
+        "log/empty",
+        "log/sessions",
+        "log/type-open",
+        "log/type-settings",
+        "log/who-open",
+        "log/search"
+      ],
+      "statesMore": 2
+    },
+    {
+      "test": "log-filter-type-option",
+      "label": "A line of the Type menu, with its colour’s dot and a check when chosen",
+      "does": "Keeps the lines of that kind; All keeps every line.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "log"
+      ],
+      "seenAs": [
+        "All",
+        "Session",
+        "Settings",
+        "Files",
+        "Safe",
+        "dApp"
+      ],
+      "states": [
+        "log/type-open"
+      ]
+    },
+    {
+      "test": "log-filter-who",
+      "label": "Who, then what is chosen: All, User, Agent, Browser",
+      "does": "Opens the menu of who acted.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "log"
+      ],
+      "seenAs": [
+        "WhoAll"
+      ],
+      "states": [
+        "log/empty",
+        "log/sessions",
+        "log/type-open",
+        "log/type-settings",
+        "log/who-open",
+        "log/search"
+      ],
+      "statesMore": 2
+    },
+    {
+      "test": "log-filter-who-option",
+      "label": "A line of the Who menu, with a check when chosen",
+      "does": "Keeps the lines of that actor; All keeps every line.",
+      "unlock": "no",
+      "log": "nothing",
+      "surface": [
+        "log"
+      ],
+      "seenAs": [
+        "All",
+        "User",
+        "Agent",
+        "Browser"
+      ],
+      "states": [
+        "log/who-open"
+      ]
+    },
+    {
+      "test": "log-export",
+      "label": "Export",
+      "does": "Writes the whole log as JSON lines to a file the user names in the system’s own box (“Export the session log”, stood in for by the gallery; a sample of the file is log/export-sample.jsonl).",
+      "unlock": "no",
+      "log": "data-exported (log)",
+      "surface": [
+        "log"
+      ],
+      "seenAs": [
+        "Export"
+      ],
+      "states": [
+        "log/empty",
+        "log/sessions",
+        "log/type-open",
+        "log/type-settings",
+        "log/who-open",
+        "log/search"
+      ],
+      "statesMore": 2
+    },
+    {
+      "test": "log-clear",
+      "label": "Clear all",
+      "does": "Deletes every session and every dApp’s activity. The log then holds one session with the line “Cleared the log”.",
+      "unlock": "no",
+      "confirm": "the system’s box: “Clear the whole log? Every session and every dApp’s activity is deleted. This cannot be undone.”",
+      "log": "log-cleared",
+      "surface": [
+        "log"
+      ],
+      "seenAs": [
+        "Clear all"
+      ],
+      "states": [
+        "log/empty",
+        "log/sessions",
+        "log/type-open",
+        "log/type-settings",
+        "log/who-open",
+        "log/search"
+      ],
+      "statesMore": 2
+    },
+    {
+      "test": "swarm-perms-dapp-open",
+      "label": "Open dApp details",
+      "does": "On the Wallet tab’s Swarm Permissions screen for an added dApp: opens the dApp’s details page in a tab.",
+      "unlock": "no",
+      "log": "nothing",
+      "hidden": "for a site that is no added dApp: the screen then has upstream’s switches, identity and Disconnect",
+      "surface": [
+        "other"
+      ],
+      "seenAs": [
+        "Open dApp details"
+      ],
+      "states": [
+        "other/swarm-permissions-added"
+      ]
+    },
+    {
+      "test": "agent-approval-approve",
+      "label": "Add file; Replace file when a file of that name by the Agent is already there",
+      "does": "On Freedom Agent’s approval card: lets the Agent write the file to the shared folder as author “agent”.",
+      "unlock": "not asked on the card",
+      "log": "an entry of Freedom Agent’s (added), under its conversation’s line",
+      "hidden": "the button is upstream’s (Approve) on every other approval; the card shows only while an action of the Agent waits",
+      "surface": [
+        "other"
+      ],
+      "seenAs": [
+        "Add file",
+        "Replace file"
+      ],
+      "states": [
+        "other/agent-add-file",
+        "other/agent-replace-file"
+      ]
+    }
+  ]
+}

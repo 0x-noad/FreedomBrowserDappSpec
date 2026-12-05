@@ -1,0 +1,719 @@
+<!doctype html>
+<!-- docs/dapps-gallery: indicator/hidden. Dark as it stands; add data-theme="light" to <html> for light. -->
+<html lang="en" data-platform="darwin">
+<head>
+<meta charset="utf-8">
+<title>indicator/hidden: Indicator: no label on a site that is on no dapp scheme</title>
+<meta name="dapps-gallery" content="{&quot;id&quot;:&quot;indicator/hidden&quot;,&quot;surface&quot;:&quot;indicator&quot;,&quot;state&quot;:&quot;hidden&quot;,&quot;title&quot;:&quot;Indicator: no label on a site that is on no dapp scheme&quot;,&quot;reach&quot;:&quot;Open http://localhost:8790/ (an ordinary web page).&quot;,&quot;files&quot;:{&quot;dark&quot;:&quot;indicator/hidden.dark.png&quot;,&quot;light&quot;:&quot;indicator/hidden.light.png&quot;,&quot;html&quot;:&quot;indicator/hidden.html&quot;},&quot;size&quot;:[1200,48],&quot;spec&quot;:[&quot;SPEC §10.1&quot;],&quot;rows&quot;:[],&quot;order&quot;:&quot;10-states:01:000&quot;}">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/styles/sidebar.css">
+<style data-gallery>
+html, body { margin: 0 !important; padding: 0 !important; }
+body { display: block !important; position: static !important; width: auto !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+body { background: rgb(60, 60, 60) !important; }
+html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
+[data-gallery-ancestor] { display: contents !important; }
+[data-gallery-container] { display: block !important; position: static !important; float: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; width: var(--gallery-width) !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important; background: none !important; box-shadow: none !important; transform: none !important; }
+[data-gallery-root] { box-sizing: border-box !important; position: relative !important; inset: auto !important; float: none !important; flex: none !important; margin: 0 !important; transform: none !important; width: 1200px !important; height: 48px !important; min-width: 0 !important; max-width: none !important; min-height: 0 !important; max-height: none !important; }
+</style>
+</head>
+<body class="platform-mac" style="--agent-floating-panel-height: 692px; --download-shelf-height: 0px;"><header class="toolbar" data-gallery-root="">
+      <div class="nav-buttons">
+        <button id="back-btn" class="icon-btn" aria-label="Back">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 20-8-8 8-8"></path>
+          </svg>
+        </button>
+        <button id="forward-btn" class="icon-btn" aria-label="Forward" disabled="">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 4 8 8-8 8"></path>
+          </svg>
+        </button>
+        <button id="reload-btn" class="icon-btn" aria-label="Reload" data-state="reload">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-reload">
+            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+            <path d="M21 3v5h-5"></path>
+            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+            <path d="M8 16H3v5"></path>
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-stop">
+            <path d="M20 4 4 20"></path>
+            <path d="M4 4 20 20"></path>
+          </svg>
+        </button>
+        <button id="home-btn" class="icon-btn" aria-label="Home">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </button>
+        
+        <span id="private-badge" class="private-badge" data-test="private-badge" hidden="">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="7" cy="15" r="3.5"></circle>
+            <circle cx="17" cy="15" r="3.5"></circle>
+            <path d="M10.5 15h3"></path>
+            <path d="M3 11l1.8-5.4A2 2 0 0 1 6.7 4h10.6a2 2 0 0 1 1.9 1.6L21 11"></path>
+          </svg>
+          Private
+        </span>
+      </div>
+      <form id="nav-form" autocomplete="off">
+        
+      <div class="address-bar-container">
+          <div class="address-wrapper">
+            <button id="trust-shield" class="trust-shield" type="button" aria-label="Site provenance status" aria-haspopup="dialog" aria-expanded="false" aria-controls="trust-popover" hidden="">
+              
+              <svg class="icon-verified" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 L4 6 L4 12 C4 17 7.5 21 12 22 C16.5 21 20 17 20 12 L20 6 Z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              
+              <svg class="icon-user-configured" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 L4 6 L4 12 C4 17 7.5 21 12 22 C16.5 21 20 17 20 12 L20 6 Z"></path>
+                <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"></circle>
+              </svg>
+              
+              <svg class="icon-unverified" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 L4 6 L4 12 C4 17 7.5 21 12 22 C16.5 21 20 17 20 12 L20 6 Z"></path>
+                <line x1="12" y1="8" x2="12" y2="13"></line>
+                <circle cx="12" cy="17" r="0.5" fill="currentColor"></circle>
+              </svg>
+              
+              <svg class="icon-conflict" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 L4 6 L4 12 C4 17 7.5 21 12 22 C16.5 21 20 17 20 12 L20 6 Z"></path>
+                <line x1="7" y1="8" x2="17" y2="16"></line>
+              </svg>
+            </button>
+            <div id="trust-popover" class="trust-popover chrome-popover" role="dialog" aria-label="Site provenance details" hidden="">
+              <div class="trust-popover-title" id="trust-popover-title"></div>
+              <div class="trust-popover-info">
+                <div class="trust-popover-status" id="trust-popover-status"></div>
+                <div class="trust-popover-fields" id="trust-popover-trust-fields"></div>
+                <div class="trust-popover-content" id="trust-popover-content">
+                  <div class="trust-popover-section-title" id="trust-popover-content-title">Resolves to</div>
+                  <div class="trust-popover-fields" id="trust-popover-content-fields"></div>
+                </div>
+              </div>
+              
+              <label class="trust-popover-gateway" id="trust-popover-gateway" hidden="">
+                <input type="checkbox" id="trust-popover-gateway-toggle" data-test="trust-popover-gateway-toggle">
+                Always open without gateway
+              </label>
+              <div class="trust-popover-tooltip" id="trust-popover-tooltip" hidden="">Copy</div>
+            </div>
+            
+            <div id="permission-prompt" class="permission-prompt chrome-popover" role="dialog" aria-label="Site permission request" data-test="permission-prompt" hidden="">
+              <div class="permission-prompt-text">
+                <span id="permission-prompt-origin" data-test="permission-prompt-origin"></span>
+                <span id="permission-prompt-action"></span>
+              </div>
+              <div class="permission-prompt-note hidden" id="permission-prompt-note"></div>
+              <label class="permission-prompt-remember" id="permission-prompt-remember-label">
+                <input type="checkbox" id="permission-prompt-remember" data-test="permission-remember" checked="">
+                Remember for this site
+              </label>
+              <div class="permission-prompt-actions">
+                <button id="permission-prompt-block" class="permission-btn" type="button" data-test="permission-block">
+                  Block
+                </button>
+                <button id="permission-prompt-allow" class="permission-btn primary" type="button" data-test="permission-allow">
+                  Allow
+                </button>
+              </div>
+            </div>
+            
+            <div id="permission-popover" class="permission-popover chrome-popover" role="dialog" aria-label="Site permissions" hidden="">
+              <div class="permission-popover-title" id="permission-popover-title"></div>
+              <div class="permission-popover-list" id="permission-popover-list"></div>
+            </div>
+            
+            <div id="popup-blocked-popover" class="permission-popover popup-blocked-popover chrome-popover" role="dialog" aria-labelledby="popup-blocked-title" data-test="popup-blocked-popover" hidden="">
+              <div class="permission-popover-title" id="popup-blocked-title">Pop-ups blocked</div>
+              <div class="popup-blocked-origin" id="popup-blocked-origin"></div>
+              <div class="popup-blocked-list" id="popup-blocked-list"></div>
+              <div class="popup-blocked-more hidden" id="popup-blocked-more"></div>
+              <div class="popup-blocked-actions">
+                <button id="popup-blocked-allow" class="permission-btn" type="button" data-test="popup-blocked-allow">
+                  Always allow pop-ups on this site
+                </button>
+                <div class="popup-blocked-allowed hidden" id="popup-blocked-allowed" data-test="popup-blocked-allowed">
+                  Pop-ups are allowed on this site. Remove it in Settings &gt; Privacy and security &gt; Site Permissions.
+                </div>
+              </div>
+            </div>
+            
+            <div id="gateway-offer-popover" class="permission-popover gateway-offer-popover chrome-popover" role="dialog" aria-labelledby="gateway-offer-title" data-test="gateway-offer-popover" hidden="">
+              <div class="gateway-offer-heading">
+                <span class="gateway-offer-icon" id="gateway-offer-popover-icon" aria-hidden="true"></span>
+                <span class="permission-popover-title" id="gateway-offer-title">Decentralized version available</span>
+              </div>
+              <div class="gateway-offer-destination" id="gateway-offer-destination" data-test="gateway-offer-destination"></div>
+              <div class="gateway-offer-explanation" id="gateway-offer-explanation"></div>
+              <label class="permission-prompt-remember">
+                <input type="checkbox" id="gateway-offer-always" data-test="gateway-offer-always">
+                Always open without gateway
+              </label>
+              <div class="permission-prompt-actions">
+                <button id="gateway-offer-cancel" class="permission-btn" type="button" data-test="gateway-offer-cancel">
+                  Cancel
+                </button>
+                <button id="gateway-offer-open" class="permission-btn primary" type="button" data-test="gateway-offer-open">
+                  Open without gateway
+                </button>
+              </div>
+            </div>
+            <span id="protocol-icon" class="protocol-icon visible" aria-hidden="true" data-protocol="http">
+              
+              <svg class="icon-swarm" viewBox="18 34 44 45" fill="currentColor">
+                
+                <polygon points="20.3 71.7 29.6 76.8 38.8 71.7 38.8 61.3 29.6 56.1 20.3 61.3"></polygon>
+                
+                <polygon points="50.8 36.6 46 39.4 46 44.9 50.8 47.6 55.8 44.9 55.8 39.4"></polygon>
+                
+                <polygon points="59.9 61.3 50.7 56.1 41.5 61.3 41.5 71.7 50.7 76.8 59.9 71.7"></polygon>
+                
+                <polygon points="40.1 38.1 30.8 43.3 30.8 53.6 40.1 58.8 49.3 53.6 49.3 49.5 44.8 47 43.6 46.3 43.6 44.9 43.6 40.2"></polygon>
+              </svg>
+              
+              <svg class="icon-ipfs" viewBox="0 0 169 196">
+                
+                <path d="m.3 146 84 48.5 84-48.5v-97l-84-48.5-84 48.5z" fill="#469ea2"></path>
+                
+                <path d="m75.7 12.1-61 35.2c.1 1.1.1 2.2 0 3.3l60.9 35.2c5.1-3.8 12.2-3.8 17.3 0l60.9-35.2c-.1-1.1-.1-2.2 0-3.3l-60.8-35.2c-5.1 3.8-12.2 3.8-17.3 0zm84 48.2-61 35.6c.7 6.3-2.8 12.4-8.6 15l.1 70c1 .4 1.9 1 2.8 1.6l60.9-35.2c-.7-6.3 2.8-12.4 8.6-15v-70.4c-1-.5-1.9-1-2.8-1.6zm-150.8.4c-.9.6-1.8 1.2-2.8 1.6v70.4c5.9 2.5 9.4 8.6 8.6 15l60.9 35.2c.9-.6 1.8-1.2 2.8-1.6v-70.4c-5.9-2.5-9.4-8.6-8.6-15z" fill="#6acad1"></path>
+                
+                <path d="m84.3 11 75.1 43.4v86.7l-75.1 43.4-75.1-43.4v-86.8zm0-10.3-84 48.5v97l84 48.5 84-48.5v-97z" fill="#469ea2"></path>
+              </svg>
+              
+              <svg class="icon-onchain" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1.8 5.8 12 12 15.7 18.2 12 12 1.8Z"></path>
+                <path d="m5.8 13.3 6.2 8.9 6.2-8.9-6.2 3.6-6.2-3.6Z"></path>
+              </svg>
+              
+              <svg class="icon-http" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M2 12h20"></path>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              
+              <svg class="icon-radicle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22V8"></path>
+                <path d="M12 8c0-4-3-6-7-6 0 4 2 7 7 6"></path>
+                <path d="M12 14c0-4 3-6 7-6 0 4-2 7-7 6"></path>
+              </svg>
+            </span>
+            <input id="address-input" class="address-input" type="text" placeholder="Enter hash, ID or URL" spellcheck="false" data-test="address-input" aria-readonly="false" title="" value="http://localhost:8790/">
+            <button id="gateway-offer-pill" class="gateway-offer-pill hidden" type="button" aria-label="Open without gateway" aria-haspopup="dialog" aria-expanded="false" aria-controls="gateway-offer-popover" data-test="gateway-offer-pill">
+              <span class="gateway-offer-icon" id="gateway-offer-pill-icon" aria-hidden="true"></span>
+              <span class="gateway-offer-pill-label">Open without gateway</span>
+            </button>
+            <button id="dapp-indicator" class="icon-btn input-action-btn dapp-indicator hidden" type="button" aria-label="Not a dApp" title="Not a dApp" data-state="not-a-dapp" data-colour="grey" data-test="dapp-indicator">
+              
+              <span class="dapp-indicator-letter" aria-hidden="true"><span class="dapp-indicator-d">d</span><span class="dapp-indicator-rest">App</span></span>
+            </button>
+            <button id="permission-indicator" class="icon-btn input-action-btn permission-indicator hidden" type="button" aria-label="Site permissions" aria-haspopup="dialog" aria-expanded="false" aria-controls="permission-popover" data-test="permission-indicator">
+              
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+              </svg>
+            </button>
+            <button id="popup-blocked-indicator" class="icon-btn input-action-btn popup-blocked-indicator hidden" type="button" aria-label="Pop-up blocked" title="Pop-up blocked" aria-haspopup="dialog" aria-expanded="false" aria-controls="popup-blocked-popover" data-test="popup-blocked-indicator">
+              
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9.5" y1="12.5" x2="14.5" y2="17.5"></line>
+                <line x1="14.5" y1="12.5" x2="9.5" y2="17.5"></line>
+              </svg>
+            </button>
+            <button id="github-bridge-btn" class="icon-btn input-action-btn github-bridge-btn hidden" type="button" aria-label="Seed to Radicle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22V8"></path>
+                <path d="M12 8c0-4-3-6-7-6 0 4 2 7 7 6"></path>
+                <path d="M12 14c0-4 3-6 7-6 0 4-2 7-7 6"></path>
+              </svg>
+            </button>
+            <button id="add-bookmark-btn" class="icon-btn input-action-btn" type="button" aria-label="Bookmark this page" data-test="add-bookmark-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </button>
+          </div>
+          
+          <div id="github-bridge-panel" class="github-bridge-panel chrome-popover hidden">
+            <div class="ghb-header">
+              <span class="ghb-title">Seed to Radicle</span>
+              <button id="ghb-close" class="icon-btn ghb-close" type="button" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            
+            <div id="ghb-prereq-error" class="ghb-state hidden">
+              <div class="ghb-prereq-message">
+                <svg class="ghb-warn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span id="ghb-prereq-text"></span>
+              </div>
+            </div>
+            
+            <div id="ghb-ready" class="ghb-state hidden">
+              <div class="ghb-repo-info">
+                <span class="ghb-repo-label">Repository</span>
+                <span id="ghb-repo-name" class="ghb-repo-name"></span>
+              </div>
+              <button id="ghb-import-btn" class="ghb-import-btn" type="button">
+                Seed to Radicle
+              </button>
+            </div>
+            
+            <div id="ghb-importing" class="ghb-state hidden">
+              <div class="ghb-steps">
+                <div class="ghb-step" data-step="cloning">
+                  <span class="ghb-step-indicator"></span>
+                  <span class="ghb-step-label">Cloning repository</span>
+                </div>
+                <div class="ghb-step" data-step="initializing">
+                  <span class="ghb-step-indicator"></span>
+                  <span class="ghb-step-label">Initializing Radicle project</span>
+                </div>
+                <div class="ghb-step" data-step="pushing">
+                  <span class="ghb-step-indicator"></span>
+                  <span class="ghb-step-label">Pushing to network</span>
+                </div>
+              </div>
+            </div>
+            
+            <div id="ghb-success" class="ghb-state hidden">
+              <div class="ghb-success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div class="ghb-success-text">Seeded successfully</div>
+              <div class="ghb-rid-row">
+                <code id="ghb-rid"></code>
+                <button id="ghb-copy-rid" class="ghb-copy-btn" type="button" title="Copy RID">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+              <button id="ghb-browse-btn" class="ghb-import-btn" type="button">
+                Browse on Radicle
+              </button>
+            </div>
+            
+            <div id="ghb-error" class="ghb-state hidden">
+              <div class="ghb-error-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </div>
+              <div class="ghb-error-text">Seeding failed</div>
+              <div id="ghb-error-detail" class="ghb-error-detail"></div>
+              <button id="ghb-retry-btn" class="ghb-import-btn" type="button">Try Again</button>
+            </div>
+          </div>
+          <div id="autocomplete-dropdown" class="autocomplete-dropdown chrome-popover hidden" role="listbox"></div>
+        </div></form>
+      <div class="bee-menu" data-bee-menu="">
+        <button id="bee-menu-button" class="menu-button bee-menu-button" type="button" aria-label="Nodes Menu" aria-haspopup="true" aria-expanded="false">
+          <svg width="200" height="200" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+            <defs>
+              <style>
+                .net-line {
+                  stroke: currentColor;
+                  stroke-width: 1.25;
+                  stroke-linecap: round;
+                  vector-effect: non-scaling-stroke;
+                }
+                .net-node {
+                  fill: none;
+                  stroke: currentColor;
+                  stroke-width: 1.25;
+                  vector-effect: non-scaling-stroke;
+                }
+              </style>
+            </defs>
+            
+            <line x1="44.5" y1="33.5" x2="25.5" y2="66.5" class="net-line"></line>
+            <line x1="55.5" y1="33.5" x2="74.5" y2="66.5" class="net-line"></line>
+            <line x1="31" y1="76" x2="69" y2="76" class="net-line"></line>
+            
+            <circle cx="50" cy="24" r="11" class="net-node"></circle>
+            <circle cx="20" cy="76" r="11" class="net-node"></circle>
+            <circle cx="80" cy="76" r="11" class="net-node"></circle>
+          </svg>
+        </button>
+        <div id="bee-menu-dropdown" class="bee-dropdown chrome-popover" role="menu">
+          
+          <button id="bee-toggle-btn" class="menu-item bee-toggle" type="button">
+            <span class="bee-toggle-label">
+              Swarm
+              <span class="bee-toggle-switch running" id="bee-toggle-switch">
+                <span class="bee-toggle-knob"></span>
+              </span>
+            </span>
+          </button>
+          <div class="bee-info">
+            <div class="bee-info-row node-status-row visible" id="bee-status-row">
+              <span class="bee-info-label" id="bee-status-label">Test mode (Swarm stub)</span>
+              <span id="bee-status-value"></span>
+            </div>
+            <div class="bee-info-row">
+              <span class="bee-info-label">Connected Peers:</span>
+              <span id="bee-peers-count">0</span>
+            </div>
+            <div class="bee-info-row">
+              <span class="bee-info-label">Visible Peers:</span>
+              <span id="bee-network-peers">0</span>
+            </div>
+            <div class="bee-info-row">
+              <span class="bee-info-label">Version:</span>
+              <span id="bee-version-text">Unknown</span>
+            </div>
+          </div>
+
+          
+          <div class="nodes-divider"></div>
+
+          
+          <button id="ipfs-toggle-btn" class="menu-item ipfs-toggle" type="button">
+            <span class="ipfs-toggle-label">
+              IPFS
+              <span class="ipfs-toggle-switch running" id="ipfs-toggle-switch">
+                <span class="ipfs-toggle-knob"></span>
+              </span>
+            </span>
+          </button>
+          <div class="ipfs-info">
+            
+            <div class="ipfs-info-row ipfs-managed-stat">
+              <span class="ipfs-info-label">Active Requests:</span>
+              <span id="ipfs-active-requests-count">0</span>
+            </div>
+            <div class="ipfs-info-row ipfs-managed-stat">
+              <span class="ipfs-info-label">Session Download:</span>
+              <span id="ipfs-data-read"></span>
+            </div>
+            
+            <div class="ipfs-info-row ipfs-external-stat">
+              <span class="ipfs-info-label">Connected Peers:</span>
+              <span id="ipfs-peers-count">0</span>
+            </div>
+            <div class="ipfs-info-row ipfs-external-stat">
+              <span class="ipfs-info-label">Bandwidth:</span>
+              <span id="ipfs-bandwidth"></span>
+            </div>
+            <div class="ipfs-info-row">
+              <span class="ipfs-info-label">Version:</span>
+              <span id="ipfs-version-text">Unknown</span>
+            </div>
+          </div>
+
+          
+          <div class="nodes-divider" id="myotis-divider"></div>
+
+          
+          <button id="myotis-toggle-btn" class="menu-item ipfs-toggle" type="button">
+            <span class="ipfs-toggle-label">
+              Ethereum
+              <span class="ipfs-toggle-switch running" id="myotis-toggle-switch">
+                <span class="ipfs-toggle-knob"></span>
+              </span>
+            </span>
+          </button>
+          <div class="ipfs-info" id="myotis-info">
+            <p id="myotis-upgrade-message" class="myotis-recovery-message myotis-upgrade-message warning" role="status" hidden="" data-phase="">
+              <span id="myotis-upgrade-text"></span>
+              <span id="myotis-upgrade-detail" class="myotis-upgrade-detail"></span>
+            </p>
+            <p id="myotis-recovery-message" class="myotis-recovery-message" role="status" hidden=""></p>
+            <button id="myotis-retry-checkpoint" class="myotis-checkpoint-retry" type="button" hidden="">Retry sync</button>
+            <button id="myotis-recovery-help" class="myotis-checkpoint-retry" type="button" hidden="">
+              Get help
+            </button>
+            <div class="ipfs-info-row">
+              <span class="ipfs-info-label">State:</span>
+              <span id="myotis-state-text">Ready</span>
+            </div>
+            <div class="ipfs-info-row">
+              <span class="ipfs-info-label">Connected Peers:</span>
+              <span id="myotis-peers-count">2</span>
+            </div>
+            <div class="ipfs-info-row">
+              <span class="ipfs-info-label">Finalized Block:</span>
+              <span id="myotis-finalized-block">25684159</span>
+            </div>
+            <div class="ipfs-info-row">
+              <span class="ipfs-info-label">Version:</span>
+              <span id="myotis-version-text">Myotis 0.1.7</span>
+            </div>
+          </div>
+
+          <div class="nodes-divider" id="myotis-gnosis-divider"></div>
+
+          <button id="myotis-gnosis-toggle-btn" class="menu-item ipfs-toggle" type="button">
+            <span class="ipfs-toggle-label">
+              Gnosis
+              <span class="ipfs-toggle-switch" id="myotis-gnosis-toggle-switch">
+                <span class="ipfs-toggle-knob"></span>
+              </span>
+            </span>
+          </button>
+          <div class="ipfs-info" id="myotis-gnosis-info">
+            <p id="myotis-gnosis-upgrade-message" class="myotis-recovery-message myotis-upgrade-message warning" role="status" hidden="" data-phase="">
+              <span id="myotis-gnosis-upgrade-text"></span>
+              <span id="myotis-gnosis-upgrade-detail" class="myotis-upgrade-detail"></span>
+            </p>
+            <p id="myotis-gnosis-recovery-message" class="myotis-recovery-message" role="status" hidden=""></p>
+            <button id="myotis-gnosis-retry-checkpoint" class="myotis-checkpoint-retry" type="button" hidden="">Retry sync</button>
+            <button id="myotis-gnosis-recovery-help" class="myotis-checkpoint-retry" type="button" hidden="">
+              Get help
+            </button>
+            <div class="ipfs-info-row">
+              <span class="ipfs-info-label">State:</span>
+              <span id="myotis-gnosis-state-text">Off</span>
+            </div>
+            <div class="ipfs-info-row">
+              <span class="ipfs-info-label">Connected Peers:</span>
+              <span id="myotis-gnosis-peers-count">0</span>
+            </div>
+            <div class="ipfs-info-row">
+              <span class="ipfs-info-label">Finalized Block:</span>
+              <span id="myotis-gnosis-finalized-block">0</span>
+            </div>
+            <div class="ipfs-info-row">
+              <span class="ipfs-info-label">Version:</span>
+              <span id="myotis-gnosis-version-text">Myotis 0.1.7</span>
+            </div>
+          </div>
+
+          <div id="radicle-nodes-section">
+            
+            <div class="nodes-divider"></div>
+
+            
+            <button id="radicle-toggle-btn" class="menu-item radicle-toggle" type="button">
+              <span class="radicle-toggle-label">
+                Radicle
+                <span class="radicle-toggle-switch running" id="radicle-toggle-switch">
+                  <span class="radicle-toggle-knob"></span>
+                </span>
+              </span>
+            </button>
+            <div class="radicle-info">
+              <div class="radicle-info-row node-status-row" id="radicle-status-row">
+                <span class="radicle-info-label" id="radicle-status-label"></span>
+                <span id="radicle-status-value"></span>
+              </div>
+              <div class="radicle-info-row">
+                <span class="radicle-info-label">Connected Peers:</span>
+                <span id="radicle-peers-count">0</span>
+              </div>
+              <div class="radicle-info-row">
+                <span class="radicle-info-label">Seeded Repositories:</span>
+                <span id="radicle-repos-count">0</span>
+              </div>
+              <div class="radicle-info-row">
+                <span class="radicle-info-label">Version:</span>
+                <span id="radicle-version-text">Unknown</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="tor-nodes-section" class="hidden">
+            
+            <div class="nodes-divider"></div>
+
+            
+            <button id="tor-toggle-btn" class="menu-item tor-toggle disabled" type="button" disabled="true" title="Tor (arti) binary not found">
+              <span class="tor-toggle-label">
+                Tor
+                <span class="tor-toggle-switch" id="tor-toggle-switch">
+                  <span class="tor-toggle-knob"></span>
+                </span>
+              </span>
+            </button>
+            <div class="tor-info">
+              <div class="tor-info-row node-status-row" id="tor-status-row">
+                <span class="tor-info-label" id="tor-status-label"></span>
+                <span id="tor-status-value"></span>
+              </div>
+              <div class="tor-info-row" hidden="">
+                <span class="tor-info-label">Version:</span>
+                <span id="tor-version-text"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button id="agent-toggle-btn" class="agent-toggle-btn" type="button" aria-label="Open Agent" aria-controls="agent-sidebar" aria-expanded="false" data-test="agent-toggle-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 3 1.2 3.8L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2L12 3Z"></path>
+          <path d="m18.5 13 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"></path>
+          <path d="m5.5 13 .7 2.3 2.3.7-2.3.7L5.5 19l-.7-2.3-2.3-.7 2.3-.7.7-2.3Z"></path>
+        </svg>
+      </button>
+      <div id="agent-page-actions-hint" class="agent-page-actions-hint chrome-popover" role="region" aria-label="Page automations" hidden="">
+        <div class="agent-page-actions-hint-heading">
+          <strong>This page offers automations</strong>
+          <button type="button" data-page-actions-dismiss="" aria-label="Dismiss automation hint">×</button>
+        </div>
+        <p>Explore what you can do with Freedom Agent.</p>
+        <button type="button" class="agent-page-actions-explore" data-page-actions-explore="">Explore actions</button>
+      </div>
+      <button id="wallet-toggle-btn" class="wallet-toggle-btn active" type="button" aria-label="Toggle Identity &amp; Wallet" aria-expanded="true" title="">
+        <svg viewBox="-4 -1 81 80" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2.5 23.277C2.5 22.7247 2.94772 22.277 3.5 22.277H65.5C68.2614 22.277 70.5 24.5156 70.5 27.277V64.277C70.5 67.0384 68.2614 69.277 65.5 69.277H3.5C2.94772 69.277 2.5 68.8293 2.5 68.277V23.277Z" vector-effect="non-scaling-stroke"></path>
+          <path d="M52.7354 2.82857L2.96783 21.6005C2.68632 21.7067 2.5 21.9761 2.5 22.277H59.5V7.50684C59.5 4.01172 56.0056 1.59507 52.7354 2.82857Z" vector-effect="non-scaling-stroke"></path>
+          <path d="M70.5 52.277C70.5 52.8293 70.0523 53.277 69.5 53.277H45.5C42.7386 53.277 40.5 51.0384 40.5 48.277V43.277C40.5 40.5156 42.7386 38.277 45.5 38.277H69.5C70.0523 38.277 70.5 38.7247 70.5 39.277V52.277Z" vector-effect="non-scaling-stroke"></path>
+        </svg>
+      </button>
+      <div class="menu" data-menu="" id="main-menu">
+        <button id="menu-button" class="menu-button" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="1.5 1.5 21 21" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12" vector-effect="non-scaling-stroke"></line>
+            <line x1="4" x2="20" y1="6" y2="6" vector-effect="non-scaling-stroke"></line>
+            <line x1="4" x2="20" y1="18" y2="18" vector-effect="non-scaling-stroke"></line>
+          </svg>
+          <span class="menu-button-badge" id="menu-update-badge" hidden=""></span>
+        </button>
+        <div id="menu-dropdown" class="menu-dropdown chrome-popover" role="menu">
+          
+          <div class="menu-item-has-flyout" id="profile-menu-wrap">
+            <button id="profile-menu-btn" class="menu-item" type="button" aria-haspopup="menu" aria-expanded="false" title="Test (dev)">
+              <span class="menu-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21a8 8 0 0 0-16 0"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <span class="menu-item-label" id="profile-current-name">Test</span>
+              <span class="menu-item-chevron" aria-hidden="true">›</span>
+            </button>
+            <div id="profile-menu" class="menu-dropdown menu-flyout chrome-popover" role="menu" hidden="">
+              <div id="profile-menu-list" class="menu-flyout-list">
+                <div class="menu-flyout-empty">Loading…</div>
+              </div>
+              <div class="menu-divider"></div>
+              <button id="profile-create-btn" class="menu-item" type="button" role="menuitem">
+                <span class="menu-item-label">Create Profile…</span>
+              </button>
+              <button id="profile-manage-btn" class="menu-item" type="button" role="menuitem">
+                <span class="menu-item-label">Manage Profiles…</span>
+              </button>
+              <div id="profile-menu-status" class="menu-flyout-status" aria-live="polite" hidden=""></div>
+            </div>
+          </div>
+
+          <div class="menu-divider"></div>
+
+          
+          <button id="new-tab-menu-btn" class="menu-item" type="button">
+            <span class="menu-item-label">New Tab</span>
+            <span class="menu-item-shortcut" data-shortcut="CmdOrCtrl+T">⌘T</span>
+          </button>
+          <button id="new-window-menu-btn" class="menu-item" type="button">
+            <span class="menu-item-label">New Window</span>
+            <span class="menu-item-shortcut" data-shortcut="CmdOrCtrl+N">⌘N</span>
+          </button>
+          <button id="new-private-window-menu-btn" class="menu-item" type="button">
+            <span class="menu-item-label">New Private Window</span>
+            <span class="menu-item-shortcut" data-shortcut="CmdOrCtrl+Shift+N">⇧⌘N</span>
+          </button>
+
+          <div class="menu-divider"></div>
+
+          
+          <button id="history-btn" class="menu-item" type="button">
+            <span class="menu-item-label">History</span>
+            <span class="menu-item-shortcut" data-shortcut="Cmd+Y" data-shortcut-other="Ctrl+H">⌘Y</span>
+          </button>
+          
+          <button id="downloads-btn" class="menu-item" type="button">
+            <span class="menu-item-label">Downloads</span>
+            <span class="menu-item-shortcut" data-shortcut="CmdOrCtrl+Shift+J">⇧⌘J</span>
+          </button>
+
+          <div class="menu-divider"></div>
+
+          
+          <div class="menu-zoom-row">
+            <span class="menu-zoom-label">Zoom</span>
+            <div class="menu-zoom-controls">
+              <button id="zoom-out-btn" class="zoom-btn" type="button" aria-label="Zoom out">
+                −
+              </button>
+              <span id="zoom-level" class="zoom-level">100%</span>
+              <button id="zoom-in-btn" class="zoom-btn" type="button" aria-label="Zoom in">
+                +
+              </button>
+              <button id="fullscreen-btn" class="zoom-btn fullscreen-btn" type="button" aria-label="Toggle fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+                  <path d="M21 8V5a2 2 0 0 0-2-2h-3"></path>
+                  <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
+                  <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-divider"></div>
+
+          
+          
+          <button id="print-btn" class="menu-item" type="button">
+            <span class="menu-item-label">Print…</span>
+          </button>
+
+          <div class="menu-divider"></div>
+
+          
+          <button id="devtools-btn" class="menu-item" type="button">
+            <span class="menu-item-label">Developer Tools</span>
+            <span class="menu-item-shortcut" data-shortcut="CmdOrCtrl+Alt+I">⌥⌘I</span>
+          </button>
+
+          <div class="menu-divider"></div>
+
+          
+          <button id="settings-btn" class="menu-item" type="button">
+            <span class="menu-item-label">Settings</span>
+          </button>
+
+          <div class="menu-divider"></div>
+
+          
+          <button id="about-btn" class="menu-item" type="button">
+            <span class="menu-item-label">About Freedom</span>
+          </button>
+          
+          <button id="check-updates-btn" class="menu-item update-menu-item" type="button" data-update-status="unsupported" data-update-action="settings" title="Updates aren't checked in this session.">
+            <span class="menu-item-label" id="update-menu-label">Check for Updates…</span>
+            <span class="menu-item-shortcut update-menu-status" id="update-menu-status">Unavailable</span>
+            <span class="update-menu-progress" id="update-menu-progress" hidden="">
+              <span class="update-menu-progress-bar" id="update-menu-progress-bar"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header></body>
+</html>

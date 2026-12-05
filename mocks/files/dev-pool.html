@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- docs/dapps-gallery: files/dev-pool. Dark as it stands; add data-theme="light" to <html> for light. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>files/dev-pool: The development pool: its own usage beside the pool’s, and the DEV tag on each of its files and on the folder of a dev: dApp</title>
+<meta name="dapps-gallery" content="{&quot;id&quot;:&quot;files/dev-pool&quot;,&quot;surface&quot;:&quot;files&quot;,&quot;state&quot;:&quot;dev-pool&quot;,&quot;title&quot;:&quot;The development pool: its own usage beside the pool’s, and the DEV tag on each of its files and on the folder of a dev: dApp&quot;,&quot;reach&quot;:&quot;Developer mode on (Settings). Weather Log, added, wrote june.csv; Sketchbook, a dev: dApp, added, wrote study.svg (shared) and palette.json (private). Both nodes run and hold nothing (stood in for). Open freedom://files and click each folder.&quot;,&quot;files&quot;:{&quot;dark&quot;:&quot;files/dev-pool.dark.png&quot;,&quot;light&quot;:&quot;files/dev-pool.light.png&quot;,&quot;html&quot;:&quot;files/dev-pool.html&quot;},&quot;size&quot;:[1200,712],&quot;spec&quot;:[&quot;SPEC §10.5&quot;,&quot;SPEC §10.8&quot;],&quot;rows&quot;:[],&quot;order&quot;:&quot;60-files:04:000&quot;}">
+<link rel="stylesheet" href="../css/pages/styles/theme.css">
+<link rel="stylesheet" href="../css/pages/styles/dapps-pages.css">
+<style data-gallery>
+</style>
+</head>
+<body data-gallery-root="">
+    
+    
+
+    
+    
+
+    
+    <main id="explorer" class="view dp-main" data-test="files-page">
+      <h1 class="dp-h1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        </svg>
+        Files
+      </h1>
+      
+      <p class="dp-sub dp-usage">
+        <span id="pool-usage" data-test="files-usage">1 file · 18 KB of 8 GB</span>
+        <span id="dev-usage" class="dp-dev-usage" data-test="files-dev-usage"><span class="dapps-dev-tag">DEV</span><span class="dp-dev-figures">2 files · 6.9 KB</span></span>
+      </p>
+      
+      
+
+      <div class="dp-toolbar" id="files-toolbar">
+        <input class="dp-search" id="files-search" type="search" placeholder="Search files…" aria-label="Search files" data-test="files-search" value="">
+        <span class="dp-dd"><button class="dp-select" type="button" aria-haspopup="menu" aria-expanded="false" data-test="files-filter" data-author="" data-place=""><span class="k">Filter</span><span class="v">All</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></span>
+        <div class="right">
+          <button type="button" class="dp-btn" id="add-files" data-test="files-add">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 16V4"></path>
+              <path d="m7 9 5-5 5 5"></path>
+              <path d="M4 20h16"></path>
+            </svg>
+            Add
+          </button>
+          <span class="dp-dd" id="export-root">
+            <button type="button" class="dp-btn" id="export-files" aria-haspopup="menu" data-test="files-export">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v12"></path>
+                <path d="m7 11 5 5 5-5"></path>
+                <path d="M4 20h16"></path>
+              </svg>
+              Export
+            </button>
+          </span>
+        </div>
+      </div>
+      <table class="dp-table dp-tree" id="files-table" data-test="files-list" data-view="folders">
+        <thead><tr><th class="kind" aria-label="Type"></th><th><button class="dp-th" type="button" data-sort="name" data-test="files-sort">Name</button></th><th><button class="dp-th" type="button" data-sort="author" data-test="files-sort">Author</button></th><th class="where"><button class="dp-th" type="button" data-sort="location" data-test="files-sort">Location</button></th><th><button class="dp-th" type="button" data-sort="date" data-test="files-sort">Added</button></th><th class="num"><button class="dp-th" type="button" data-sort="size" data-test="files-sort">Size</button></th><th class="more" aria-label="Actions"></th></tr></thead>
+        <tbody><tr class="dp-folder" data-test="files-folder" data-folder="shared" data-variant="shared" data-name="Shared" data-open="true"><td class="kind"><button class="dp-twist" type="button" data-test="files-folder-twist" aria-expanded="true" aria-label="Close Shared"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><span class="dp-ficon" data-kind="folder" role="img" aria-label="Shared" title="Shared"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span></td><td class="name"><span class="dp-name"><span class="dp-fname dp-name-text">Shared</span></span></td><td></td><td class="where"></td><td class="dim"></td><td class="dim num" data-test="files-folder-size">24 KB</td><td class="more"></td></tr><tr class="dp-child" data-test="files-row" data-kind="file" data-name="june.csv" data-author="weatherlog.eth" data-realm="web" data-visibility="shared" data-location=""><td class="kind"><span class="dp-ficon" data-kind="sheet" role="img" aria-label="Spreadsheet" title="Spreadsheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9.5h18M3 14.5h18M9.5 4v16"></path></svg></span></td><td class="name"><span class="dp-name"><span class="mono dp-name-text" title="text/csv
+CID bafkreiboteyrbuiqn7p5hgesgfptyyauyfqlqh7w46645tdgnsbaelbwsa
+Added 11/2/2026, 9:30:00 AM
+Modified 11/2/2026, 9:30:00 AM">june.csv</span></span></td><td data-test="files-author-cell" data-who="dapp" data-state="dapp"><a class="dp-who" title="Weather Log" href="#" aria-label="Weather Log" data-test="files-author-link"><span class="dp-mini" aria-hidden="true"><img src="img/6232168b44c8.png" alt=""></span><span class="dp-who-word">dApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dp-who-go"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></td><td class="where" data-test="files-location-cell"></td><td class="dim" title="11/2/2026, 9:30:00 AM">2 Nov</td><td class="dim num">18 KB</td><td class="more"><span class="dp-dd"><button class="dp-morebtn" type="button" data-test="files-more" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for june.csv" title="Actions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button></span></td></tr><tr class="dp-child" data-test="files-row" data-kind="file" data-name="study.svg" data-author="dev:sketch:8790" data-realm="dev" data-visibility="shared" data-location=""><td class="kind"><span class="dp-ficon" data-kind="text" role="img" aria-label="Document" title="Document"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h6"></path></svg></span></td><td class="name"><span class="dp-name"><span class="mono dp-name-text" title="text/plain
+CID bafkreiezszivssa4tvlmjtswknfjqtyps5qh2razp66by7m4j5ezkzuztm
+Added 11/2/2026, 9:30:00 AM
+Modified 11/2/2026, 9:30:00 AM">study.svg</span><span class="dapps-dev-tag" data-test="files-row-dev">DEV</span></span></td><td data-test="files-author-cell" data-who="dapp" data-state="dapp"><a class="dp-who" title="Sketchbook (DEV)" href="#" aria-label="Sketchbook (DEV)" data-test="files-author-link"><span class="dp-mini" aria-hidden="true"><img src="img/86b8fd49f165.png" alt=""></span><span class="dp-who-word">dApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dp-who-go"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></td><td class="where" data-test="files-location-cell"></td><td class="dim" title="11/2/2026, 9:30:00 AM">2 Nov</td><td class="dim num">6 KB</td><td class="more"><span class="dp-dd"><button class="dp-morebtn" type="button" data-test="files-more" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for study.svg" title="Actions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button></span></td></tr><tr class="dp-folder" data-test="files-folder" data-folder="swarm" data-variant="swarm" data-name="Swarm" data-open="true"><td class="kind"><button class="dp-twist" type="button" data-test="files-folder-twist" aria-expanded="true" aria-label="Close Swarm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><span class="dp-ficon dp-pfolder" data-kind="folder" role="img" aria-label="Swarm" title="Swarm" data-folder="swarm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span class="dp-fbadge"><img class="dp-spec-icon" data-icon="swarm" src="img/3bfb55f7cf3a.svg" alt="" draggable="false"></span></span></td><td class="name"><span class="dp-name"><span class="dp-fname dp-name-text">Swarm</span></span></td><td></td><td class="where"></td><td class="dim"></td><td class="dim num" data-test="files-folder-size"></td><td class="more"></td></tr><tr class="dp-child dp-foldernote" data-test="files-folder-note"><td class="kind"></td><td class="dim" colspan="6">Empty</td></tr><tr class="dp-folder" data-test="files-folder" data-folder="radicle" data-variant="radicle" data-name="Radicle" data-open="true"><td class="kind"><button class="dp-twist" type="button" data-test="files-folder-twist" aria-expanded="true" aria-label="Close Radicle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><span class="dp-ficon dp-pfolder" data-kind="folder" role="img" aria-label="Radicle" title="Radicle" data-folder="radicle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span class="dp-fbadge"><img class="dp-spec-icon" data-icon="radicle" src="img/37da67a6da45.svg" alt="" draggable="false"></span></span></td><td class="name"><span class="dp-name"><span class="dp-fname dp-name-text">Radicle</span></span></td><td></td><td class="where"></td><td class="dim"></td><td class="dim num" data-test="files-folder-size"></td><td class="more"></td></tr><tr class="dp-child dp-foldernote" data-test="files-folder-note"><td class="kind"></td><td class="dim" colspan="6">Empty</td></tr><tr class="dp-folder" data-test="files-folder" data-folder="dapp:dev:sketch:8790" data-variant="private" data-name="Sketchbook" data-open="true"><td class="kind"><button class="dp-twist" type="button" data-test="files-folder-twist" aria-expanded="true" aria-label="Close Sketchbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><span class="dp-ficon dp-pfolder" data-kind="folder" role="img" aria-label="Files (private)" title="Files (private)" data-folder="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span class="dp-fbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dp-flock"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span></span></td><td class="name"><span class="dp-name"><span class="dp-fname dp-name-text">Sketchbook</span><span class="dapps-dev-tag" data-test="files-row-dev">DEV</span></span></td><td data-test="files-author-cell" data-who="dapp" data-state="dapp"><a class="dp-who" title="Sketchbook (DEV)" href="#" aria-label="Sketchbook (DEV)" data-test="files-author-link"><span class="dp-mini" aria-hidden="true"><img src="img/86b8fd49f165.png" alt=""></span><span class="dp-who-word">dApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dp-who-go"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></td><td class="where"></td><td class="dim"></td><td class="dim num" data-test="files-folder-size">900 B</td><td class="more"></td></tr><tr class="dp-child" data-test="files-row" data-kind="file" data-name="palette.json" data-author="dev:sketch:8790" data-realm="dev" data-visibility="private" data-location=""><td class="kind"><span class="dp-ficon" data-kind="code" role="img" aria-label="Code" title="Code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"></path><path d="m16 8 4 4-4 4"></path><path d="m13.5 6-3 12"></path></svg></span></td><td class="name"><span class="dp-name"><span class="mono dp-name-text" title="application/json
+CID bafkreibdbhwn2mwel45wu5cm7gohnuqdqi5fvaedmyllgtecrval6yrwku
+Added 11/2/2026, 9:30:00 AM
+Modified 11/2/2026, 9:30:00 AM">palette.json</span><span class="dapps-dev-tag" data-test="files-row-dev">DEV</span></span></td><td data-test="files-author-cell" data-who="dapp" data-state="dapp"><a class="dp-who" title="Sketchbook (DEV)" href="#" aria-label="Sketchbook (DEV)" data-test="files-author-link"><span class="dp-mini" aria-hidden="true"><img src="img/86b8fd49f165.png" alt=""></span><span class="dp-who-word">dApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dp-who-go"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></td><td class="where" data-test="files-location-cell"></td><td class="dim" title="11/2/2026, 9:30:00 AM">2 Nov</td><td class="dim num">900 B</td><td class="more"><span class="dp-dd"><button class="dp-morebtn" type="button" data-test="files-more" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for palette.json" title="Actions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button></span></td></tr></tbody>
+      </table>
+      
+    </main>
+    
+    
+    
+  
+
+</body>
+</html>

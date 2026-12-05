@@ -252,15 +252,16 @@ state.
 
 ### 9.2 Details page
 
-The **Swarm** section (`SPEC.md` §10.4) MUST show:
+The **Swarm** tile (`SPEC.md` §10.4) MUST show:
 
-- the dapp's **publisher identity** (mode and address, or "none yet");
-- its **feeds** (name, topic, last index, last update, with the `bzz://`
-  manifest link);
-- its **publish history** (reference, size, time);
-- the capability rows the dapp declares, each with its consent string
-  and (i) line (§3), enabled, **Auto-approve** (the row's always-allow)
-  with the (i) line of §9.6, and revoke.
+- the dapp's **publisher identity** (its address, with its mode at least
+  in a tooltip, or a mark that there is none yet);
+- its **feeds** (name, with the `bzz://` manifest link);
+- its **publish history** (reference, size).
+
+The capability rows the dapp holds, each with its consent string and (i)
+line (§3), its switch and **Auto-approve** (the row's always-allow), are
+in the page's Permissions (`SPEC.md` §10.4).
 
 Nothing new is stored for this; the index reads the three Swarm stores.
 
@@ -268,8 +269,10 @@ Nothing new is stored for this; the index reads the three Swarm stores.
 
 The Wallet tab's Swarm status row is unchanged for an added dapp; the dApps
 pane's connection banner (`SPEC.md` §10.2) shows the dapp's Swarm
-capabilities beside it. Nothing in the wallet UI depends on the dapp
-record.
+capabilities beside it. Nothing else in the wallet UI depends on the dapp
+record, the Swarm permission screen that row opens apart: for an added dapp
+it shows **Managed in dApps** and **Open dApp details** in place of its
+controls (`SPEC.md` §10.6, `surfaces/elsewhere.md` §3.2).
 
 ### 9.4 `freedom://files`
 
@@ -374,7 +377,8 @@ user publishes there, with that page's own postage and identity choices. When
 the publish succeeds and the file's CID has not changed since, the host writes
 the file's `publications.swarm` with `verified: true`, on the user's authority
 (`providers/files.md` §8.6). The pin's author is User, whoever authored the
-file. The verb is unavailable in a private window.
+file. In a private window the host stages nothing and the page says so in an
+alert ("Publishing is unavailable in private windows.").
 
 ### 9.5 Activity log
 

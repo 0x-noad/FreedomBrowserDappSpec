@@ -437,9 +437,10 @@ directory, `dapp-files/` (`SPEC.md` Appendix A).
 
 ### 8.8 Accounting
 
-The details page shows the dapp's usage of its allowance, split by mark,
-and sets the allowance (§9.2); the dApps pane shows the pool's usage of
-its cap and sets the cap. The host offers each as a preset chooser
+The details page shows the dapp's usage of its allowance, shared and
+private together, and sets the allowance (§9.2); the dApps pane shows
+the pool's usage of its cap and sets the cap. The host offers each as a
+preset chooser
 (allowance: 1 GB, 2 GB, 4 GB, 8 GB; cap: 4 GB, 8 GB, 16 GB, 32 GB) and MAY
 accept a custom figure. Lowering a figure below current usage is allowed
 and deletes nothing: writes fail `4300` until usage falls under it. An
@@ -459,10 +460,11 @@ figure under the cap is enough there is no prompt, just `4300 dapp_quota`.
 **Allow** sets the allowance to the figure picked and the write proceeds,
 returning its normal result; the call waits as any prompting call does
 (`SPEC.md` §7.11, 300 s). The prompt is bound to its tab like a sheet
-(`SPEC.md` §6.7): raised from a background tab, or while the sidebar is
-closed, it waits, recallable from the address-bar indicator, until its tab is
-fronted and the sidebar open or the wait ends. **Reject**, the end of the
-wait, or closing the sidebar while the prompt is on screen rejects the write
+(`SPEC.md` §6.7): raised from a background tab it waits, recallable from
+the address-bar indicator, until its tab is fronted or the wait ends, and
+the sidebar opens when it arrives (`SPEC.md` §10.10). **Reject**, the end
+of the wait, or closing the sidebar while the prompt is on screen rejects
+the write
 `4300 dapp_quota` exactly as if nothing had been asked, and the decline is
 cached for the document like a consent decline (`SPEC.md` §6.6): further
 over-allowance writes reject at once until reload. No prompt when the write
@@ -485,15 +487,15 @@ to other dapps.
 ### 8.10 On remove
 
 `SPEC.md` §8.4 applies. The confirm names the dapp's files by mark, with count
-and bytes, and offers an **export** first (a decrypted copy to a user-chosen
-location, in the format of §9.3). Its **private** files are deleted with the
-dapp: no other dapp could ever read them. For its **shared** files the confirm
-asks whether to remove them too, **keep** being the default because other
-dapps may be reading them. Shared files that are kept stay attributed to the
-removed dapp key and remain deletable in `freedom://files`; files that are
-removed raise `files:changed` deletions for their readers. Private files held
-from a previous build (§8.11) are deleted with the dapp, after the same export
-offer.
+and bytes, and sends the user to the details page to **export** first (a
+decrypted copy to a user-chosen location, in the format of §9.3). Its
+**private** files are deleted with the dapp: no other dapp could ever read
+them. For its **shared** files the confirm asks whether to remove them too,
+**keep** being the default because other dapps may be reading them. Shared
+files that are kept stay attributed to the removed dapp key and remain
+deletable in `freedom://files`; files that are removed raise `files:changed`
+deletions for their readers. Private files held from a previous build (§8.11)
+are deleted with the dapp.
 
 ### 8.11 After a signing-key change
 
@@ -528,14 +530,16 @@ always.
 
 ### 9.2 Details page
 
-The **Files** section (`SPEC.md` §10.4) MUST show:
+The **Files** tile (`SPEC.md` §10.4) MUST show:
 
-- the dapp's usage of its allowance, split into shared and private, with
-  the file count of each;
+- the dapp's usage of its allowance and the count of its files, shared
+  and private together, and apart from both the size of what a previous
+  build left (`SPEC.md` §5.7);
 - the **allowance** control (1 GB, 2 GB, 4 GB, 8 GB, §8.8);
-- a link into `freedom://files` filtered to this dapp's files;
-- the capability rows the dapp declares, each with its consent string
-  and (i) line (§3), enabled and revoke.
+- a link into `freedom://files` filtered to this dapp's files.
+
+The capability rows the dapp holds, each with its consent string and (i)
+line (§3) and its switch, are in the page's Permissions (`SPEC.md` §10.4).
 
 ### 9.3 `freedom://files`
 

@@ -1,0 +1,241 @@
+<!doctype html>
+<!-- docs/dapps-gallery: other/agent-add-file. Dark as it stands; add data-theme="light" to <html> for light. -->
+<html lang="en" data-platform="darwin">
+<head>
+<meta charset="utf-8">
+<title>other/agent-add-file: Freedom Agent’s approval card: Add “from-agent.txt” to the dApp shared folder?</title>
+<meta name="dapps-gallery" content="{&quot;id&quot;:&quot;other/agent-add-file&quot;,&quot;surface&quot;:&quot;other&quot;,&quot;state&quot;:&quot;agent-add-file&quot;,&quot;title&quot;:&quot;Freedom Agent’s approval card: Add “from-agent.txt” to the dApp shared folder?&quot;,&quot;reach&quot;:&quot;Both Agent switches on in the pane’s Settings. A model is connected: the guide’s script (test-dapps/_tools/guide/model.js), which answers “add a file” with the Agent’s dapp_files_add tool call for from-agent.txt (text/plain, 57 bytes). In Freedom Agent’s panel send “add a file”.&quot;,&quot;files&quot;:{&quot;dark&quot;:&quot;other/agent-add-file.dark.png&quot;,&quot;light&quot;:&quot;other/agent-add-file.light.png&quot;,&quot;html&quot;:&quot;other/agent-add-file.html&quot;},&quot;size&quot;:[408,222],&quot;spec&quot;:[&quot;SPEC §9.3&quot;,&quot;providers/files.md §8.10&quot;],&quot;rows&quot;:[],&quot;note&quot;:&quot;The card, its heading, Stop task and Don’t allow are upstream’s. The dApps work’s are the question, the line under it and the label of the button that approves.&quot;,&quot;tolerance&quot;:0.008,&quot;own&quot;:[&quot;agent-approval-action&quot;,&quot;agent-approval-origin&quot;,&quot;agent-approval-approve&quot;],&quot;order&quot;:&quot;90-other:03:000&quot;}">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/styles/sidebar.css">
+<style data-gallery>
+html, body { margin: 0 !important; padding: 0 !important; }
+body { display: block !important; position: static !important; width: auto !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+body { background: rgb(40, 41, 46) !important; }
+html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
+[data-gallery-ancestor] { display: contents !important; }
+[data-gallery-container] { display: block !important; position: static !important; float: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; width: var(--gallery-width) !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important; background: none !important; box-shadow: none !important; transform: none !important; }
+[data-gallery-root] { box-sizing: border-box !important; position: relative !important; inset: auto !important; float: none !important; flex: none !important; margin: 0 !important; transform: none !important; width: 408px !important; height: 222px !important; min-width: 0 !important; max-width: none !important; min-height: 0 !important; max-height: none !important; }
+</style>
+</head>
+<body class="platform-mac agent-floating-open agent-floating-column agent-workspace-sidebar-closed agent-workspace-page-empty" style="--agent-floating-panel-height: 655px; --download-shelf-height: 0px; --agent-floating-composer-height: 222.40625px;"><section class="app-body" data-gallery-ancestor><aside id="agent-sidebar" class="agent-sidebar agent-floating" aria-label="Freedom Agent" data-presentation="column" data-agent-view="workspace" data-gallery-ancestor><div class="agent-sidebar-inner" data-gallery-ancestor><div id="agent-workspace-view" class="agent-view agent-workspace-view" style="--agent-composer-height: 222.40625px;; --gallery-width: 408px" data-gallery-ancestor data-gallery-container><div id="agent-composer-wrap" class="agent-composer-wrap" data-gallery-root="">
+              <section id="agent-page-actions" class="agent-page-actions" aria-label="Actions offered by this page" hidden=""></section>
+              
+              <div id="agent-attachment-menu" class="agent-attachment-menu" role="menu" aria-label="Add context" hidden="">
+                <div class="agent-attachment-menu-label">Add</div>
+                <button id="agent-attach-files" type="button" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"></path>
+                    <path d="M14 3v6h6"></path>
+                  </svg>
+                  <span><strong>Attach files…</strong><small>Text or images</small></span>
+                </button>
+                <button id="agent-attach-folder" type="button" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+                  </svg>
+                  <span><strong>Add folder…</strong><small>Read-only for this conversation</small></span>
+                </button>
+                <button id="agent-open-project" type="button" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+                    <path d="m10 11-2 2.5 2 2.5"></path>
+                    <path d="m14 11 2 2.5-2 2.5"></path>
+                  </svg>
+                  <span><strong>Open project…</strong><small>Start a chat with an existing project</small></span>
+                </button>
+                <button id="agent-mcp-open" type="button" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                  </svg>
+                  <span><strong>Connected services…</strong><small>Manage tools and integrations</small></span>
+                </button>
+              </div>
+              <div id="agent-composer" class="agent-composer approval-pending">
+                <div class="agent-file-drop-hint" aria-hidden="true">Drop files to attach</div>
+                <div id="agent-page-contexts" class="agent-composer-contexts" hidden="">
+                  <button id="agent-page-context" class="agent-page-context" type="button" aria-label="Remove current page from this conversation" title="Remove current page" hidden="">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M3 12h18"></path>
+                      <path d="M12 3a15 15 0 0 1 0 18"></path>
+                      <path d="M12 3a15 15 0 0 0 0 18"></path>
+                    </svg>
+                    <span id="agent-page-context-label"></span>
+                    <span class="agent-page-context-remove" aria-hidden="true">×</span>
+                  </button>
+                  <div id="agent-attachment-contexts" class="agent-attachment-contexts"></div>
+                </div>
+                <dialog id="agent-dictation-panel" class="agent-dictation-panel" aria-label="Set up voice dictation" hidden=""><strong>Voice dictation</strong><p class="agent-dictation-help">Words appear while you speak. Choose where your speech becomes text. Your chat model stays the same.</p><label>Transcription<select aria-label="Dictation service"></select></label><label>Language<select aria-label="Dictation language"></select></label><p class="agent-dictation-help">Connect an API-key provider in Settings → AI, or choose local dictation.</p><p class="agent-dictation-help"></p><a class="agent-dictation-help" href="#">Voice dictation settings…</a><p class="agent-dictation-help" role="status" aria-live="polite"></p><progress class="voice-download-progress" aria-label="Local dictation download" hidden=""></progress><div class="agent-dictation-actions"><button class="agent-button primary" type="button" disabled="">Use for dictation</button><button class="agent-text-button" type="button">Cancel</button></div><a href="#" class="agent-dictation-help">Connect another provider in Settings → AI</a></dialog>
+                <p id="agent-dictation-feedback" class="agent-dictation-feedback" role="status" aria-live="polite" hidden=""></p>
+                <div id="agent-dictation-spectrum" class="agent-dictation-spectrum" aria-hidden="true" hidden="" data-state="idle">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <label class="agent-composer-input">
+                  <span class="sr-only">Task for the agent</span>
+                  <textarea id="agent-prompt" rows="2" maxlength="32000" placeholder="Guide Agent…" disabled=""></textarea>
+                </label>
+                <div class="agent-composer-footer">
+                  <div class="agent-composer-tools">
+                    <button id="agent-attachment-button" class="agent-composer-icon-button" type="button" aria-label="Add context" title="Add files or a folder" aria-haspopup="menu" aria-expanded="false" aria-controls="agent-attachment-menu" data-test="agent-attachment" disabled="">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </button>
+                    <button id="agent-approval-mode-button" class="agent-composer-chip agent-approval-chip" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="agent-approval-mode-popover" disabled="">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3 5 6.5v5.2c0 4.3 2.8 7.7 7 9.3 4.2-1.6 7-5 7-9.3V6.5L12 3Z"></path>
+                        <circle cx="12" cy="12" r="2.2"></circle>
+                      </svg>
+                      <span id="agent-active-approval-mode-label">Ask when needed</span>
+                    </button>
+                  </div>
+                  <div class="agent-composer-actions">
+                    <button id="agent-model-menu-button" class="agent-composer-chip" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="agent-model-menu" title="Ollama · guide-script. This conversation keeps its model; start a new chat to use another." disabled="">
+                      <span id="agent-active-model-label">guide-script</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="agent-dictation-controls">
+                    <button id="agent-dictation" class="agent-composer-icon-button" type="button" aria-label="Set up voice dictation" aria-pressed="false" title="Set up voice dictation" data-test="agent-dictation" data-recording="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="3" width="6" height="12" rx="3"></rect>
+                        <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"></path>
+                        <path d="M12 18v3"></path>
+                      </svg>
+                    </button>
+                    <button id="agent-dictation-options" class="agent-composer-icon-button agent-dictation-options" type="button" aria-label="Dictation options" aria-haspopup="menu" aria-expanded="false" aria-controls="agent-dictation-menu" title="Dictation options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+                    </div>
+                    <button id="agent-run" class="agent-send-button" type="button" aria-label="Stop Agent" data-action="stop" title="Stop Agent">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <g class="agent-run-icon-send">
+                          <path d="m12 19V5"></path>
+                          <path d="m5 12 7-7 7 7"></path>
+                        </g>
+                        <rect class="agent-run-icon-stop" x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" stroke="none"></rect>
+                        <path class="agent-run-icon-resume" d="m8.5 6.5 9 5.5-9 5.5Z" fill="currentColor" stroke="none"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="agent-approval" class="agent-approval" role="alert">
+                  <div class="agent-approval-content">
+                    <span class="agent-approval-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3 5 6.5v5.2c0 4.3 2.8 7.7 7 9.3 4.2-1.6 7-5 7-9.3V6.5L12 3Z"></path>
+                        <path d="m9.2 12 1.8 1.8 3.8-4"></path>
+                      </svg>
+                    </span>
+                    <div class="agent-approval-copy">
+                      <h4>Approval needed</h4>
+                      <p id="agent-approval-action" class="agent-approval-action" data-test="agent-approval-action">Add “from-agent.txt” to the dApp shared folder?</p>
+                      <p id="agent-approval-origin" class="agent-approval-origin" data-test="agent-approval-origin">text/plain · 57 B. Added as author “agent” to the shared folder in freedom://files; every dApp you granted shared read can see it.</p>
+                      <details id="agent-page-tool-details" class="agent-approval-details" hidden="">
+                        <summary>Tool arguments</summary>
+                        <pre id="agent-page-tool-arguments"></pre>
+                      </details>
+                      <details id="agent-workspace-permission-details" class="agent-approval-details agent-workspace-permission-details" hidden="">
+                        <summary>More details</summary>
+                        <p id="agent-workspace-permission-summary"></p>
+                      </details>
+                      <div id="agent-wallet-approval-details" class="agent-wallet-approval-details" hidden="">
+                        <dl id="agent-wallet-approval-summary"></dl>
+                        <label id="agent-wallet-account-field" class="agent-wallet-account-field" hidden="">
+                          <span>Account</span>
+                          <select id="agent-wallet-account"></select>
+                        </label>
+                        <div id="agent-wallet-unlock" class="agent-wallet-unlock" hidden="">
+                          <p>Unlock your wallet to approve. Your password is never sent to Agent.</p>
+                          <div class="agent-wallet-unlock-row">
+                            <input id="agent-wallet-password" type="password" autocomplete="current-password" placeholder="Wallet password" value="">
+                            <button id="agent-wallet-unlock-submit" type="button">Unlock</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div id="agent-node-request-details" class="agent-approval-details" hidden="">
+                        <dl id="agent-node-request-summary"></dl>
+                      </div>
+                      <div id="agent-publication-details" class="agent-approval-details" hidden="">
+                        
+                        <p id="agent-publication-permanent" class="agent-publication-permanent">
+                          This will be public. Anyone with the link can read it, and it can’t be deleted or taken back.
+                        </p>
+                        <p id="agent-publication-draft-notice" class="agent-publication-permanent" hidden="">
+                          Private draft link. The content is encrypted, but anyone who gets the link can read it, so share it deliberately. The encrypted data is still stored on the public network and can’t be deleted or taken back.
+                        </p>
+                        <p id="agent-publication-stable-notice" class="agent-publication-permanent agent-publication-stable-notice" hidden="">
+                          Stable address. Later fixes can update this address, but they don’t remove this version: anyone holding its own reference can still retrieve it while its postage is valid.
+                        </p>
+                        <p id="agent-publication-postage-warning" class="agent-publication-postage-warning" role="note" hidden=""></p>
+                        <div id="agent-publication-findings" class="agent-publication-findings" hidden=""></div>
+                        <dl id="agent-publication-summary"></dl>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="agent-approval-footer">
+                    <div class="agent-approval-status">
+                      <span class="agent-approval-status-dot" aria-hidden="true"></span>
+                      <p id="agent-approval-message" class="agent-message" aria-live="polite">Agent is waiting</p>
+                      <button id="agent-approval-stop" class="agent-approval-stop" type="button">
+                        Stop task
+                      </button>
+                    </div>
+                    <div class="agent-approval-actions">
+                      <button id="agent-approval-decline" class="agent-approval-button secondary" type="button">
+                        Don’t allow
+                      </button>
+                      <button id="agent-approval-approve" class="agent-approval-button primary" type="button" data-test="agent-approval-approve">Add file</button>
+                      <button id="agent-approval-allow-conversation" class="agent-approval-button agent-approval-allow-conversation primary" type="button" hidden="">
+                        Allow for conversation
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="agent-model-menu" class="agent-popover agent-model-menu" role="menu" hidden="">
+                <input id="agent-model-menu-search" class="agent-model-menu-search" type="search" placeholder="Search all connected models…" aria-label="Search connected models" autocomplete="off" value="">
+                <div id="agent-model-menu-list"><button type="button" class="agent-model-group-label" aria-expanded="false" data-provider-id="ollama"><span>Ollama</span><span class="agent-model-group-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></span></button><div class="agent-model-row"><button type="button" class="agent-model-option active" role="menuitemradio" aria-checked="true" title="Requests go to this device. Freedom cannot verify whether the model server forwards data elsewhere." aria-label="guide-script. On this device. Requests go to this device. Freedom cannot verify whether the model server forwards data elsewhere."><span class="agent-model-check" aria-hidden="true">✓</span><span class="agent-model-name">guide-script</span><span class="agent-model-privacy"><span class="agent-model-privacy-symbol" data-privacy="device" title="On this device. Requests go to this device. The model server could still forward data elsewhere." role="img" aria-label="On this device. Requests go to this device. The model server could still forward data elsewhere."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="12" rx="2"></rect><path d="M2 20h20M9 15v5m6-5v5"></path></svg></span></span></button><button type="button" class="agent-model-star" aria-label="Unfavorite guide-script" aria-pressed="true">★</button></div></div>
+                <div class="agent-popover-divider"></div>
+                <button id="agent-manage-providers" class="agent-popover-action" type="button">
+                  Manage models…
+                </button>
+              </div>
+
+              <div id="agent-approval-mode-popover" class="agent-popover agent-approval-mode-popover" role="dialog" aria-label="Agent approvals" hidden="">
+                <div class="agent-approval-mode-options" role="group" aria-label="Agent approval mode">
+                  <button id="agent-approval-mode-every" class="agent-approval-mode-option" type="button" aria-pressed="false">
+                    <span>
+                      <strong>Ask every time</strong>
+                      <small>Review each page interaction. Project work continues within permissions you have granted.</small>
+                    </span>
+                    <span class="agent-approval-mode-check" aria-hidden="true"></span>
+                  </button>
+                  <button id="agent-approval-mode-sensitive" class="agent-approval-mode-option active" type="button" aria-pressed="true">
+                    <span>
+                      <strong>Ask when needed</strong>
+                      <small>Let routine browsing and reviewed command access proceed. Ask when a decision needs you.</small>
+                    </span>
+                    <span class="agent-approval-mode-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button id="agent-approval-mode-allow" class="agent-approval-mode-option" type="button" aria-pressed="false">
+                    <span>
+                      <strong>Fewer interruptions</strong>
+                      <small>Let page interactions proceed without review, including form submissions.</small>
+                    </span>
+                    <span class="agent-approval-mode-check" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </div></div></div></aside></section></body>
+</html>

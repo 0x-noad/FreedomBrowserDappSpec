@@ -1,0 +1,24 @@
+{"type":"session","event":"new","session":"1793611800000-000000","time":1793611800000,"end":1793613654000}
+{"type":"session","event":"new","session":"1793703654000-000000","time":1793703654000,"end":1793704729000}
+{"type":"session","event":"new","session":"1793783929000-000000","time":1793783929000,"end":null}
+{"type":"visit","session":"1793783929000-000000","id":"v1","time":1793783929000,"end":1793784096000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
+{"session":"1793783929000-000000","id":"e2","type":"dapp","time":1793783949000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"visit":"v1","provider":"files","action":"files_write","outcome":"ok","via":"grant","target":"april.md","size":3100,"detail":{"mark":"shared","overwritten":false}}
+{"session":"1793783929000-000000","id":"e3","type":"dapp","time":1793783953000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"visit":"v1","provider":"safe","action":"safe_set","outcome":"ok","via":"grant","size":5709,"count":3,"until":1793783953000}
+{"session":"1793783929000-000000","id":"e4","time":1793783963000,"type":"change","event":"capability-relinquished","by":"dapp","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"detail":{"capabilities":["swarm:messaging"]},"visit":"v1"}
+{"session":"1793783929000-000000","id":"e5","time":1793783978000,"type":"agent","event":"switch","detail":{"switch":"read","on":true}}
+{"session":"1793783929000-000000","id":"e6","time":1793783980000,"type":"agent","event":"switch","detail":{"switch":"add","on":true}}
+{"type":"group","session":"1793783929000-000000","id":"g7","kind":"conversation","time":1793784010000,"end":1793784010000}
+{"session":"1793783929000-000000","id":"e8","time":1793784010000,"type":"agent","event":"listed","group":"g7","detail":{"patterns":["text/*"],"files":2}}
+{"session":"1793783929000-000000","id":"e9","type":"agent","time":1793784010000,"event":"read","group":"g7","author":"fieldnotes.eth","name":"march.md","fileType":"text/markdown","size":2048}
+{"session":"1793783929000-000000","id":"ea","type":"agent","time":1793784010000,"event":"added","group":"g7","author":"agent","name":"summary.txt","fileType":"text/plain","size":19}
+{"type":"group","session":"1793783929000-000000","id":"gb","kind":"custody","time":1793784040000,"end":1793784046000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
+{"session":"1793783929000-000000","id":"ec","type":"dapp","time":1793784046000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"visit":"v1","provider":"files","action":"files_write","outcome":"ok","via":"custody","target":"may.md","size":900,"detail":{"mark":"private","overwritten":false},"group":"gb"}
+{"session":"1793783929000-000000","id":"ed","time":1793784096000,"type":"change","event":"dapp-paused","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
+{"type":"visit","session":"1793783929000-000000","id":"vf","time":1793784104000,"end":null,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
+{"session":"1793783929000-000000","id":"ee","time":1793784104000,"type":"change","event":"dapp-resumed","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
+{"session":"1793783929000-000000","id":"eg","time":1793785004000,"type":"session","event":"locked","by":"host","reason":"idle","idleMs":900000}
+{"session":"1793783929000-000000","id":"eh","time":1793785049000,"type":"session","event":"unlocked","by":"user"}
+{"session":"1793783929000-000000","id":"ei","time":1793785109000,"type":"change","event":"safe-copied","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"detail":{"kind":"json","size":1904}}
+{"session":"1793783929000-000000","id":"ej","time":1793785149000,"type":"change","event":"files-added","by":"user","detail":{"files":1,"bytes":1480}}
+{"session":"1793783929000-000000","id":"ek","time":1793785169000,"type":"change","event":"file-copied-to-shared","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"detail":{"name":"may.md","size":900,"from":"private"}}
+{"session":"1793783929000-000000","id":"el","time":1793785189000,"type":"change","event":"node-entry-deleted","by":"user","detail":{"provider":"swarm","name":"allotment-poster.pdf"}}

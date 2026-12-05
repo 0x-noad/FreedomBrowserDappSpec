@@ -224,9 +224,9 @@ exception: the limit is new and uses the core `-32005`.
   changed: a revoked dapp's repos stay seeded until the user unseeds them.
   The seed record is kept so the details page can still offer **Unseed**.
 - **On remove** (`SPEC.md` §8.4): connection, grants and auto-approves are
-  removed as above. The remove confirm lists the repos the dapp seeded and
-  offers to **unseed them all**, default **keep** (the user may have come
-  to rely on them). Repos kept lose their dapp attribution and become
+  removed as above. The remove confirm counts the repos seeded for the dapp
+  and offers to **unseed them all**, default **keep** (the user may have
+  come to rely on them). Repos kept lose their dapp attribution and become
   user-seeded.
 
 ## 9. Surfaces
@@ -239,18 +239,19 @@ Up to two rows, each tagged **Radicle**, with the consent strings and the
 
 ### 9.2 Details page
 
-The **Radicle** section (`SPEC.md` §10.4) MUST show:
+The **Radicle** tile (`SPEC.md` §10.4) MUST show:
 
-- **Seeded repositories**: the repos this dapp seeded (RID, name,
-  replication state from `radicle_getSeedStatus`), each with **Unseed**;
-- the capability rows the dapp declares, each with its consent string
-  and (i) line (§3), enabled, **Auto-approve** (the row's always-allow)
-  with the (i) line of §9.5, and revoke.
+- **Seeded repositories**: the repos this dapp seeded, each by its RID
+  with **Unseed**.
+
+The capability rows the dapp holds, each with its consent string and (i)
+line (§3), its switch and **Auto-approve** (the row's always-allow), are
+in the page's Permissions (`SPEC.md` §10.4).
 
 The user's Radicle identity is not shown here: it is the user's, not the
 dapp's. When the manifest's `source` is a Radicle RID (`rad:z…`), the
-`source` row of the page's **dApp** section opens the host's own
-repository page (`SPEC.md` §10.4).
+Source line of the page's **About** tile opens the host's own repository
+page (`SPEC.md` §10.4).
 
 ### 9.3 `freedom://files`
 

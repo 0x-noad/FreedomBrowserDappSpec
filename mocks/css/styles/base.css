@@ -1,0 +1,104 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Utility class for hiding elements */
+.hidden {
+  display: none !important;
+}
+
+body,
+html {
+  height: 100%;
+  margin: 0;
+  /* The browser chrome is a fixed frame, not a scrollable page: the toolbar,
+     tab strip and sidebar are always where the user left them. Anything that
+     outgrows the window — a menu with every node enabled — scrolls inside
+     itself instead (see styles/popovers.css). #324. */
+  overflow: hidden;
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The user-agent sheet gives these the bare generic `monospace`, which
+   Electron on macOS renders in Times (#616). Any rule with a class still
+   wins over this one; it only replaces the browser default. */
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Webview container */
+.webview-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.webview-container webview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.webview-container webview.hidden {
+  visibility: hidden;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* The backdrop behind a guest that has not painted yet. It was a hard-coded
+   near-black, so a light-theme window flashed dark on every navigation (and a
+   private window flashed neutral rather than its own purple); the palette's
+   own page background is what belongs here. */
+#bzz-webview {
+  flex: 1;
+  border: none;
+  background: var(--bg);
+}
+
+#bzz-webview.hidden {
+  visibility: hidden;
+}
+
+.bookmarks.hidden {
+  display: none;
+}

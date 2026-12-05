@@ -1,0 +1,249 @@
+<!doctype html>
+<!-- docs/dapps-gallery: other/radicle-connect. Dark as it stands; add data-theme="light" to <html> for light. -->
+<html lang="en" data-platform="darwin">
+<head>
+<meta charset="utf-8">
+<title>other/radicle-connect: Connect Radicle node?, upstream’s consent screen: what a site without a record still gets</title>
+<meta name="dapps-gallery" content="{&quot;id&quot;:&quot;other/radicle-connect&quot;,&quot;surface&quot;:&quot;other&quot;,&quot;state&quot;:&quot;radicle-connect&quot;,&quot;title&quot;:&quot;Connect Radicle node?, upstream’s consent screen: what a site without a record still gets&quot;,&quot;reach&quot;:&quot;Fixture: kiln.eth served with no freedom-manifest.json (a site with no record). Open ipfs://kiln.eth/. The page calls window.radicle.requestAccess().&quot;,&quot;files&quot;:{&quot;dark&quot;:&quot;other/radicle-connect.dark.png&quot;,&quot;light&quot;:&quot;other/radicle-connect.light.png&quot;,&quot;html&quot;:&quot;other/radicle-connect.html&quot;},&quot;size&quot;:[320,712],&quot;spec&quot;:[&quot;SPEC §10.2&quot;,&quot;providers/radicle.md §4&quot;],&quot;rows&quot;:[],&quot;note&quot;:&quot;Nothing on this screen is the dApps work’s: its words and controls are upstream’s and are in neither catalogue. A dApp with a record never sees it (the consent sheet’s Radicle rows connect it).&quot;,&quot;own&quot;:[],&quot;order&quot;:&quot;90-other:02:002&quot;}">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/styles/sidebar.css">
+<style data-gallery>
+html, body { margin: 0 !important; padding: 0 !important; }
+body { display: block !important; position: static !important; width: auto !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+body { background: rgb(60, 60, 60) !important; }
+html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
+[data-gallery-ancestor] { display: contents !important; }
+[data-gallery-container] { display: block !important; position: static !important; float: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; width: var(--gallery-width) !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important; background: none !important; box-shadow: none !important; transform: none !important; }
+[data-gallery-root] { box-sizing: border-box !important; position: relative !important; inset: auto !important; float: none !important; flex: none !important; margin: 0 !important; transform: none !important; width: 320px !important; height: 712px !important; min-width: 0 !important; max-width: none !important; min-height: 0 !important; max-height: none !important; }
+</style>
+</head>
+<body class="platform-mac" style="--agent-floating-panel-height: 692px; --download-shelf-height: 0px;"><section class="app-body" data-gallery-ancestor><aside id="sidebar" class="sidebar" data-gallery-scroll="1,0" data-gallery-root="">
+        <div class="sidebar-inner">
+          <div class="sidebar-header">
+            <div class="sidebar-tabs">
+              <button type="button" class="sidebar-tab" data-tab="wallet">Wallet</button>
+              
+              <button type="button" class="sidebar-tab active" data-tab="dapps" data-test="sidebar-tab-dapps">dApps</button>
+              
+            </div>
+            <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close sidebar" title="">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"></path>
+                <path d="M6 6 18 18"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="sidebar-content">
+            
+            
+
+            
+            
+
+            
+            
+              <div id="tab-dapps" class="tab-panel" data-test="tab-dapps">
+                
+                
+                
+                
+                <div id="dapps-open" class="dapps-open">
+                
+                <section class="dapps-banner" id="dapps-banner" data-test="dapps-banner" data-colour="grey" data-state="not-a-dapp" aria-label="This tab">
+                  
+                  <div class="dapps-banner-state-row">
+                    <span class="dapps-dot" id="dapps-banner-dot" aria-hidden="true"></span>
+                    <div class="dapps-banner-text">
+                      <span class="dapps-banner-label" id="dapps-banner-state" data-test="dapps-banner-label">Not a dApp</span>
+                      
+                    </div>
+                    
+                  </div>
+                </section>
+                
+                <section class="dapps-section" data-section="summary" id="dapps-summary">
+                  <button type="button" class="dapps-section-header" aria-expanded="true" aria-controls="dapps-section-summary" data-test="dapps-header-summary">
+                    <span class="dapps-section-title">Summary</span>
+                    <svg class="dapps-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  <div class="dapps-section-body" id="dapps-section-summary">
+                    
+                    <div class="dapps-tiles" id="dapps-summary-grid" data-test="dapps-summary">
+                      <button type="button" class="dapps-tile" id="dapps-open-launcher" data-test="dapps-open-launcher" title="Open freedom://dapps"><span class="dapps-tile-k">Added dApps</span><span class="dapps-tile-v" id="dapps-figure-added" data-test="dapps-figure-added">0</span></button>
+                      <div class="dapps-tile"><span class="dapps-tile-k">Safe storage</span><span class="dapps-tile-v" id="dapps-figure-safe" data-test="dapps-figure-safe">0 B</span></div>
+                      <button type="button" class="dapps-tile wide" id="dapps-open-files" data-test="dapps-open-files" title="Open freedom://files"><span class="dapps-tile-k">Files storage</span><span class="dapps-tile-v" data-test="dapps-figure-files"><span id="dapps-figure-files">0 B</span> <small id="dapps-figure-cap">of 8 GB</small></span><span class="dapps-meter" aria-hidden="true"><i id="dapps-figure-meter" style="width: 0px;"></i></span></button>
+                    </div>
+                  </div>
+                </section>
+                <section class="dapps-section" data-section="dapps" id="dapps-list-section">
+                  <button type="button" class="dapps-section-header" aria-expanded="true" aria-controls="dapps-section-dapps" data-test="dapps-header-dapps">
+                    <span class="dapps-section-title">dApps</span>
+                    <svg class="dapps-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  <div class="dapps-section-body" id="dapps-section-dapps">
+                    
+                    <div class="dapps-list" id="dapps-list" data-test="dapps-list"><p class="dapps-list-empty">No dApps added yet</p></div>
+                  </div>
+                </section>
+                <section class="dapps-section" data-section="log" id="dapps-log-section">
+                  <button type="button" class="dapps-section-header" aria-expanded="true" aria-controls="dapps-section-log" data-test="dapps-header-log">
+                    <span class="dapps-section-title">Session log</span>
+                    <svg class="dapps-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  <div class="dapps-section-body" id="dapps-section-log">
+                    
+                    <div class="dapps-term" id="dapps-term" role="log" aria-label="Session log">
+                      
+                      <div class="dapps-log dlog" id="dapps-log" data-test="dapps-log"><section class="dlog-session" data-test="dlog-session" data-session="1793611800000-000000"><div class="dlog-new" data-test="dlog-new-session"><span class="dlog-new-rule">──</span><b class="dlog-new-word">new session</b><span class="dlog-new-time" title="11/2/2026, 9:30:00 AM">2 Nov 2026 09:30</span></div><ol class="dlog-rows"><li class="dlog-none">nothing has happened yet</li></ol></section></div>
+                    </div>
+                  </div>
+                </section>
+                <section class="dapps-section" data-section="settings" id="dapps-settings">
+                  <button type="button" class="dapps-section-header" aria-expanded="false" aria-controls="dapps-section-settings" data-test="dapps-header-settings">
+                    <span class="dapps-section-title">Settings</span>
+                    <svg class="dapps-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  
+                </section>
+                <section class="dapps-section" data-section="developer" id="dapps-developer">
+                  
+                  <button type="button" class="dapps-section-header" aria-expanded="false" aria-controls="dapps-section-developer" data-test="dapps-dev-group">
+                    <span class="dapps-section-title">Developer settings</span>
+                    
+                    <svg class="dapps-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  
+                </section>
+                </div>
+              </div>
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            <div id="sidebar-radicle-consent" class="sidebar-subscreen sidebar-modal">
+              <div class="subscreen-header" data-back="radicle-consent-back" data-title="Radicle Access" data-title-id="radicle-consent-title"><button type="button" class="subscreen-back-btn" id="radicle-consent-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span>Back</span></button><h3 class="subscreen-title" id="radicle-consent-title">Connect Radicle node?</h3></div>
+
+              <div class="subscreen-content">
+                <div class="swarm-connect-origin">
+                  <div class="swarm-connect-site" id="radicle-consent-site">kiln.eth</div>
+                  <div class="swarm-connect-wants" id="radicle-consent-wants">wants to interact with your Radicle node</div>
+                </div>
+
+                <div class="swarm-connect-permissions">
+                  <div class="swarm-connect-permissions-title">This will allow the site to:</div>
+                  <ul class="swarm-connect-permissions-list" id="radicle-consent-allows"><li>See node status and your seeded repositories</li><li>Ask to seed or sync repositories (with approval)</li></ul>
+                </div>
+
+                <div class="swarm-connect-warning">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                  </svg>
+                  <span id="radicle-consent-warning">This site cannot write anything as you without a separate approval for your Radicle identity.</span>
+                </div>
+
+                <div class="swarm-connect-actions">
+                  <button type="button" class="swarm-connect-reject-btn" id="radicle-consent-reject">
+                    Cancel
+                  </button>
+                  <button type="button" class="swarm-connect-approve-btn" id="radicle-consent-approve">Connect</button>
+                </div>
+              </div>
+            </div>
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+          </div>
+        </div>
+      </aside></section></body>
+<script data-gallery>for (const n of document.querySelectorAll('[data-gallery-scroll]')) { const [x, y] = n.dataset.galleryScroll.split(','); n.scrollLeft = Number(x); n.scrollTop = Number(y); }</script>
+</html>

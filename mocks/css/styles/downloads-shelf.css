@@ -1,0 +1,176 @@
+/* Download shelf — bottom-right stack of compact download cards.
+   (The update toast owns the bottom-left corner.) */
+.download-shelf {
+  position: fixed;
+  /* The shelf scrolls, and a scroll container clips what it holds, the
+     cards' drop shadows included. Pad it by the shadow's reach (blur 20px,
+     4px down) and pull it out to the window's corner by the same amount, so
+     the cards still sit 16px in and their shadows fade out instead of being
+     cut into a hard grey box. downloads-ui.js reports the height without this
+     padding. */
+  bottom: 0;
+  right: 0;
+  padding: 16px 16px 16px 20px;
+  width: calc(min(320px, 100vw - 32px) + 36px);
+  max-height: calc(36vh + 32px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  z-index: var(--z-popover);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.download-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(320px, 100%);
+  padding: 10px 12px;
+  background: var(--menu-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  /* theme-literal: drop shadow, not a surface: the same black scrim reads on either palette */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  color: var(--text);
+  font-size: 13px;
+  pointer-events: auto;
+}
+
+.download-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.download-card-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.download-card-status {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.download-card.failed .download-card-status,
+/* Live but stalled (interrupted mid-transfer, resumable) — warn without
+   claiming the download is over. */
+.download-card.stalled .download-card-status {
+  color: var(--danger);
+}
+
+.download-card-progress {
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.download-card-progress.hidden {
+  display: none;
+}
+
+.download-card-progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.download-card-progress.indeterminate .download-card-progress-fill {
+  animation: download-indeterminate 1.2s ease-in-out infinite;
+}
+
+@keyframes download-indeterminate {
+  0% {
+    margin-left: -40%;
+    width: 40%;
+  }
+  100% {
+    margin-left: 100%;
+    width: 40%;
+  }
+}
+
+.download-card-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.download-card-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.download-card-btn:hover {
+  background: var(--toolbar);
+}
+
+.download-card-btn.danger {
+  color: var(--danger);
+}
+
+/* Footer row under the cards, Chrome's "Full download history" spot in the
+   download bubble. Same card surface and the same secondary-button treatment
+   as .download-card-btn so the shelf reads as one stack. */
+.download-shelf-footer {
+  display: flex;
+  justify-content: center;
+  width: min(320px, 100%);
+  pointer-events: auto;
+  padding: 6px 12px;
+  background: var(--menu-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  /* theme-literal: drop shadow, not a surface: the same black scrim reads on either palette */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.download-shelf-link {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.download-shelf-link:hover {
+  background: var(--toolbar);
+}
+
+.download-card-close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+
+.download-card-close:hover {
+  color: var(--text);
+}

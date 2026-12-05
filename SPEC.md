@@ -218,7 +218,7 @@ passes the published schema passes the host.
 | `homepage` | no | URL, ≤ 256 characters |
 | `source` | no | a Radicle RID (`rad:z…`, optionally written `rad://z…`) or a URL, ≤ 256 characters; shown on the details page |
 | `author` | no | `{ name, url? }`; free text, unverified; `name` ≤ 64 characters, `url` ≤ 256 characters |
-| `minSpecVersion` | no | the lowest core `specVersion` the dapp needs; when the host's own is lower it shows "needs Freedom spec `<n>` or newer" on the consent sheet and the details page (§6.5, §10.4), the short badge "needs a newer Freedom" on the tile (§10.3), and changes nothing else: the dapp is still added and calls still run, since the host cannot know which would fail and the dapp can read `specVersion` from `dapp_getProviders` |
+| `minSpecVersion` | no | the lowest core `specVersion` the dapp needs; when the host's own is lower it shows "Requires Freedom BrowserSpec v`<n>`." on the consent sheet and the update notice (§6.5, §5.3) and names the needed specification on the details page (§10.4); `surfaces/sheets.md` §3.2 and `surfaces/details.md` §3.1 give the words, the **Update Freedom** state on its tile's dot (§10.1, §10.3), and changes nothing else: the dapp is still added and calls still run, since the host cannot know which would fail and the dapp can read `specVersion` from `dapp_getProviders` |
 | `publicKey` | no | §4.6; required when `signature` is present |
 | `signature` | no | §4.6; required when `publicKey` is present |
 | `rotation` | no | `{ from, signature }`, the previous key's endorsement of this one (§4.6); needs `publicKey` |
@@ -273,9 +273,10 @@ superset of `/1` and the shipped Swarm validator and auto-approve
 fingerprint run on it unchanged. At most 64 capabilities in total.
 
 An **unknown provider id** in `capabilities` MUST NOT make the manifest
-invalid. The host shows those entries on the sheet as ungrantable ("needs a
-provider this browser does not have") so a dapp built for a newer host still
-loads on an older one.
+invalid. The host shows those entries on the first consent sheet as
+ungrantable: tagged "Other", by the name the manifest gives them, with
+the switch off and locked (`surfaces/sheets.md` §3.2), so a dapp built for
+a newer host still loads on an older one.
 
 ### 4.4 The icon
 
@@ -421,18 +422,19 @@ call of that dapp is answered.
 
 A different reference means the dapp changed. The host MUST show an **update
 notice** in the dApps pane (§10.2) before the new build may use anything. The
-notice opens with one plain sentence. For a signed dapp whose key is the same
-or rotated with the old key's endorsement (§4.6): "This dApp's contents have
-been changed by its author." For an unsigned dapp: "This dApp has changed since
-you added it." with the unsigned warning of §4.6, "This dApp is not signed by
-its author." The notice then shows, in this order: the old and new manifest
-`version`; the signing state (§5.7); the old and new root reference, secondary;
-the release note, when there is a new one (below), as the last of these facts;
-then the capability diff when the new manifest asks for more, as rows the user
-ticks (added capabilities, and held capabilities whose scope widened, are never
-granted silently). It is the same sheet as a consent request: one **OK**
-approves the update and whatever new rows the user ticked, and only then is the
-stored reference updated.
+notice shows, in this order, a table of facts: the old and new manifest
+`version`; the signing state (§5.7), which says whether the key is the same,
+is rotated with the old key's endorsement (§4.6), or the dapp is not signed;
+the new root reference, with the old one on demand, secondary; the release
+note, when there is a new one (below), as the last of these facts. Then the
+capability diff: when the new manifest asks for more, rows with a switch
+each, on when the notice is drawn (added capabilities, and held capabilities
+whose scope widened, are on the notice before **OK** grants them: none is
+granted unseen); and the capabilities the new manifest gives up. The notice
+of an unsigned dapp carries the unsigned warning of §4.6, "This dApp is not
+signed by its author." It is the same sheet as a consent request: one **OK**
+approves the update and whatever new rows the user left on, and only then is
+the stored reference updated. `surfaces/sheets.md` §3.4 gives the notice.
 
 **The release note.** A manifest MAY carry a `releaseNote` (§4.2): the author's
 own words about this build. The notice shows its `text` as the last row of its
@@ -480,10 +482,10 @@ when the notice is raised and `updateApplied` when the user approves (§7.5);
 ### 5.5 Change rules
 
 Inside an approved update: a capability **added** is shown and granted only
-if ticked; a capability **removed** has its grant and any always-allow
-revoked when the user accepts; a held capability whose scope **widened**
-is a row to tick, unticked by default, and left unticked keeps the held
-scope; a scope
+if its row is left on; a capability **removed** has its grant and any
+always-allow revoked when the user accepts; a held capability whose scope
+**widened** is a row with a switch, on by default, and switched off keeps
+the held scope; a scope
 that **narrowed** is applied on accept, since the manifest bounds the grant
 (§6.4); a change to `why`, `name`, `description`,
 `icon`, `homepage`, `source`, `author` or `minSpecVersion` is shown in the
@@ -496,15 +498,17 @@ scope changed.
 
 A new build whose manifest is missing or invalid counts as a change. The
 notice is shown, naming the state (`missing`, or `invalid` with the validation
-error), and every always-allow is withdrawn. Its **OK** has nothing to apply:
-it acknowledges the state and dismisses the notice, and the recorded reference
-and manifest stay as they were. The grants themselves are kept in the record,
-not deleted, but because the manifest is required (§6.4) no call beyond the
-public tier works until a build with a valid manifest is loaded and approved:
-calls reject `4100 no_manifest`. For rows the unified sheet wrote into the
-shipped providers' stores, those providers' own rules apply (Swarm keeps the
-connection and prompts, as shipped). The dapp's state is **Error reading
-this dApp** (§10.1), on its tile too, and `dapp_getManifest` reports
+error), and every always-allow is withdrawn. It is titled **Update failed**
+(`surfaces/sheets.md` §3.5). Its **OK** has nothing to apply: it acknowledges
+the state and dismisses the notice, and the recorded reference and manifest
+stay as they were. Its other button, **Settings**, opens the dapp's details
+page and leaves the notice as it is. The grants themselves are kept in the
+record, not deleted, but because the manifest is required (§6.4) no call
+beyond the public tier works until a build with a valid manifest is loaded and
+approved: calls reject `4100 no_manifest`. For rows the unified sheet wrote
+into the shipped providers' stores, those providers' own rules apply (Swarm
+keeps the connection and prompts, as shipped). The dapp's state is **Error
+reading this dApp** (§10.1), on its tile too, and `dapp_getManifest` reports
 `pending: "missing"` or `"invalid"` (§7.4).
 
 ### 5.7 Signing-key change
@@ -514,29 +518,30 @@ new owner then publishes under the same dapp key. That is true under any
 keying. The defence is here.
 
 When the new build's manifest is signed by a **different key** without an
-accepted `rotation` (§4.6), or goes from **signed to unsigned** or **unsigned to
-signed**, the update notice MUST become a warning sheet that names the change,
-**withdraws every grant and always-allow**, and offers exactly two actions:
-**re-add** the dapp from scratch (the full consent sheet, §6.5) or **remove** it
-(§8.4). The previous build's safe and files stay in place meanwhile, unreachable
-by the new build. On **re-add** the dapp starts from nothing: an empty safe and
-no files of its own. What the previous build stored is **never handed to the new
-signer**: its safe and its private files are held for the user alone, listed as
-"previous build" on the details page and in `freedom://files` with **Export**
-and **Delete** only (and, for a held file in `freedom://files`, the user's own
-**Copy to Shared**, §10.5); its shared files stay in the shared folder,
-re-attributed to author `user` (a name that collides with a user file gains a
-numeric suffix), which their readers see as a `deleted` and a `created`
-(`providers/files.md` §5). Held data is outside the dapp's namespace: the
-re-added dapp cannot name it, it counts against no allowance (held files count
-against the pool cap only), and removing the dapp deletes it after the export
-offer (§8.4). `providers/safe.md` §8.7 and `providers/files.md` §8.11 give each
-store's part. An unsigned manifest that stays unsigned across an update is an
-ordinary notice, and so is a key change with an accepted `rotation`: its notice
-opens with the same-author sentence of §5.3, the recorded key becomes the new
-one on OK, and every grant survives. Neither the update notice nor this warning
-can be suppressed by any always-allow, toggle or setting (§11, N10). While the
-warning is unanswered `dapp_getManifest` reports `pending: "key-change"` (§7.4).
+accepted `rotation` (§4.6), or goes from **signed to unsigned** or **unsigned
+to signed**, the update notice MUST become a warning sheet that names the
+change, **withdraws every grant and always-allow**, and offers exactly two
+actions: **re-add** the dapp from scratch (the full consent sheet, §6.5) or
+**remove** it (§8.4). The previous build's safe and files stay in place
+meanwhile, unreachable by the new build. On **re-add** the dapp starts from
+nothing: an empty safe and no files of its own. What the previous build stored
+is **never handed to the new signer**: its safe and its private files are held
+for the user alone, listed as "previous build" on the details page and in
+`freedom://files` with **Export** and **Delete** only (and, for a held file in
+`freedom://files`, the user's own **Copy to Shared**, §10.5); its shared files
+stay in the shared folder, re-attributed to author `user` (a name that
+collides with a user file gains a numeric suffix), which their readers see as
+a `deleted` and a `created` (`providers/files.md` §5). Held data is outside
+the dapp's namespace: the re-added dapp cannot name it, it counts against no
+allowance (held files count against the pool cap only), and removing the dapp
+deletes it (§8.4). `providers/safe.md` §8.7 and `providers/files.md` §8.11
+give each store's part. An unsigned manifest that stays unsigned across an
+update is an ordinary notice, and so is a key change with an accepted
+`rotation`: its notice says so in its signing state (§5.3), the recorded key
+becomes the new one on OK, and every grant survives. Neither the update notice
+nor this warning can be suppressed by any always-allow, toggle or setting
+(§11, N10). While the warning is unanswered `dapp_getManifest` reports
+`pending: "key-change"` (§7.4).
 
 The warning shows no release note, whatever the new build's manifest carries
 (§5.3). Its words would come from a signer the host cannot tie to the dapp's
@@ -609,11 +614,13 @@ consent sheet. `capabilities` is an array of `{ id, scope? }`.
 - Without a valid `/2` manifest, every call beyond the public tier rejects
   `4100` with `data.reason: "no_manifest"`.
 - While no identity vault exists (§6.11), `dapp_requestCapabilities` opens the
-  pane, which then shows the **create identity screen** (§10.7), and the
-  host's identity onboarding over it, in place of the sheet, and waits as a
-  sheet does (300 s, §7.11); when onboarding completes the sheet proper
-  follows, with its own 300 s. If the onboarding is closed unfinished or the
-  wait ends, the call rejects `4100` with `data.reason: "no_identity"` and
+  pane, which then shows the **create identity screen** (§10.7) in place of
+  the sheet, and waits there as a sheet does (300 s, §7.11). The host's
+  identity onboarding is not opened by the call: it opens when the user
+  asks for it on that screen (`surfaces/prompts.md` §3.7). When onboarding
+  completes the sheet proper follows, with its own 300 s. If an onboarding
+  the user opened is closed with no identity made, or the wait ends, the
+  call rejects `4100` with `data.reason: "no_identity"` and
   the dismissal is cached for the document like a decline (§6.6) until an
   identity exists. No other call reports it to a site without a record: with
   no vault there is no record and no grant, so every other capability-gated
@@ -652,25 +659,31 @@ The sheet renders in the dApps pane (§10.2). It MUST show:
    dapp the manifest `description` stands beneath them, as author text
    (§11 N12); a later sheet has the line saying what it asks instead.
    The sheet also carries the warning "This dApp is not signed by its
-   author." for a manifest without a key (§4.6); a "needs Freedom spec
-   `<n>` or newer" marker when `minSpecVersion` is above the host's
-   (§4.2); an "experimental" tag on rows of an experimental provider
-   (§12.3).
+   author." for a manifest without a key (§4.6); the line "Requires
+   Freedom BrowserSpec v`<n>`." when `minSpecVersion` is above the
+   host's (§4.2); an "experimental" tag on rows of an experimental
+   provider (§12.3). `surfaces/sheets.md` §3.1 to §3.3 give the sheet.
 2. **Rows.** One row per requested capability, holding: a tag with its
    provider's display name, and the provider's icon where it has one
    (§12.2); the capability's **consent string** from the provider
    document (its §3), which never names the provider, since the tag
    does; that string's **(i) line** from the same table, behind an (i)
-   (§10.10); and the manifest `why` beneath. Each row has a tick: on the
-   first sheet for a dapp every row is ticked (the user is adding the
-   dapp as asked and unticks what they refuse); on any later sheet, held
-   rows are pre-ticked and new rows are unticked, so nothing new is ever
-   granted by a bare **OK**, and unticking a held row revokes it on
-   **OK** exactly as a revoke on the details page would (§6.10). No row
-   carries an always-allow control: that is set on the call's own prompt
-   or on the details page (§6.2). A row whose provider the host does not
-   have is shown ungrantable.
-3. **Footer.** **Add** and **Don't add**. These verbs differ on purpose
+   (§10.10); and the manifest `why` beneath. Each row has a switch, on
+   when the sheet is drawn, on the first sheet and on any later one: the
+   user is adding what the dapp asks and switches off what they refuse.
+   The first sheet is one list, **Requested permissions**. A later
+   sheet is two: **Existing permissions**, every row the dapp holds,
+   without the `why`; then **Requested permissions**, marked new, the
+   rows it asks for and does not hold as asked. Every new row is on the
+   sheet before **Add** grants it, and switching a held row off revokes
+   it on **Add** exactly as a revoke on the details page would (§6.10);
+   a held row the request asks for at another scope, switched off, keeps
+   the grant it has and refuses only the change.
+   No row carries an always-allow control: that is set on the call's
+   own prompt or on the details page (§6.2). A row whose provider the
+   host does not have is shown ungrantable: tagged "Other", its switch
+   off and locked (§4.3).
+3. **Footer.** **Decline** and **Add**. These verbs differ on purpose
    from the **Reject** of the host's action approvals: the sheet adds a
    dapp to the browser, it does not approve an action. The update notice
    and the warning sheet keep their own verbs (§5.3, §5.7).
@@ -723,9 +736,9 @@ move, not a rewrite.
 
 ### 6.9 Pausing
 
-The user can switch a grant **off without deleting it**, per capability and
-for the dapp as a whole, on the details page (**Enabled**, §10.4) or, for
-the whole dapp, with **Pause** / **Resume** in the pane's banner (§10.2).
+The user can switch a grant **off without deleting it**: for the dapp as a
+whole, with **Pause** / **Resume** on the details page (§10.4) and in the
+pane's banner (§10.2), and, where the host offers it, per capability.
 While off, calls reject
 `4100` with `data.reason: "disabled"`; `dapp_requestCapabilities` does not
 re-prompt for a disabled capability (it is held, just off). Switching on
@@ -735,8 +748,11 @@ wallet connection (§6.14); the wallet prompts again on the next
 
 ### 6.10 Revocation and relinquishment
 
-The user revokes any capability, or removes the dapp (§8.4), from the
-details page. A dapp MAY drop its own grants with
+The user revokes any capability, or removes the dapp (§8.4), from the details
+page. A capability the user switched off there can be switched back on there
+with no consent sheet, at the scope it held and never wider than the recorded
+manifest declares: switching it on is gated as widening (§6.11) and is refused
+while a notice of §5 waits on the dapp. A dapp MAY drop its own grants with
 `dapp_relinquish({ capabilities? })` (all, if omitted). Revocation ends live
 subscriptions on the affected provider, emits `capabilitiesChanged`, and
 **deletes no data**: safe values and files stay until the user deletes them
@@ -748,8 +764,9 @@ subscriptions on the affected provider, emits `capabilitiesChanged`, and
 exists (§2): the dapp data keys of §8.1 derive from it. Until one does,
 nothing dapp-related happens for the user either: every dApps surface
 shows the **create identity screen** and nothing else (§10.7). The screen
-offers the host's identity onboarding, as `dapp_requestCapabilities` does
-(§6.4), the only call that reports `no_identity` to a site without a
+offers the host's identity onboarding, and `dapp_requestCapabilities`
+opens the pane on that screen and waits there (§6.4): it is the only
+call that reports `no_identity` to a site without a
 record (an added dapp whose vault was deleted gets it from every gated
 call, below). Creating or importing an identity leaves the vault unlocked
 and is the first unlock of the session where there has been none. Every
@@ -929,7 +946,10 @@ removed, or the session ends. A visit cut short by a crash ends at its
 last entry. Every dapp activity entry belongs to one visit, and a visit
 with no entry is still recorded with its start and end, so the log shows
 every time a dapp was used. A wallet transaction from a dapp that never
-connected opens a visit of its own.
+connected opens a visit of its own. A visit is the user's or Freedom
+Agent's and never both: where the Agent takes hold of a tab or gives it up
+(§9.2) while a visit is open on it, that visit ends and another begins, and
+a visit made under a hold records it (`agent: true`).
 
 **Folding.** The log is bounded by folding, never by dropping:
 
@@ -960,7 +980,8 @@ earlier action out of the log nor grow it without bound.
 **Change entries** (`type: "change"`) record what the user or the host
 did. Each has an `event`, the `dapp` it concerns (absent for a change
 that concerns none), a `detail`, and `by`: `user`, `host`, or `dapp` for
-a dapp's own `dapp_relinquish`. The host MUST record at least:
+a dapp's own `dapp_relinquish`, which also names the `visit` it happened
+in. The host MUST record at least:
 
 | group | events |
 |---|---|
@@ -969,10 +990,10 @@ a dapp's own `dapp_relinquish`. The host MUST record at least:
 | pausing | a dapp or a capability paused or resumed |
 | updates | an update notice raised; approved, with the old and new version, any capability added and the release note shown on the notice (§5.3), kept as author text; declined; a manifest found missing or invalid (§5.6) |
 | signing | a signing-key warning raised, with its kind; the dapp re-added or removed after it; a rotation accepted (§5.7) |
-| storage | an allowance changed, and whether through the storage prompt; the pool cap changed; safe values, a held store or files deleted or exported by the user (never naming a safe key); files added, copied to Shared, copied out or published (where a provider offers the verb, §10.5 slot 2) by the user in `freedom://files`, and a node entry deleted there (§10.5 slot 1; also one a dapp put on the node: it is this change and not a provider control). Files added and files deleted fold by action; a copy to Shared and a node entry's delete are each an entry of their own, naming the folder the copy came from ("from {dapp}", "from {dapp} (previous build)", "from Swarm") or the node |
+| storage | an allowance changed, and whether through the storage prompt; the pool cap changed; safe values, a held store or files deleted or exported by the user, and a safe value copied to the clipboard from the details page (never naming a safe key); files added, copied to Shared, copied out or published (where a provider offers the verb, §10.5 slot 2) by the user in `freedom://files`, and a node entry deleted there (§10.5 slot 1; also one a dapp put on the node: it is this change and not a provider control). Files added and files deleted fold by action; a copy to Shared and a node entry's delete are each an entry of their own, naming the folder the copy came from ("from {dapp}", "from {dapp} (previous build)", "from Swarm") or the node |
 | provider controls | a control the user used in a provider's section of a details page (a Radicle unseed), and a wallet disconnect there |
 | development | the developer setting turned on or off; development data wiped |
-| the log | a dapp's activity list cleared on its details page; the whole log cleared (the first entry of the store that follows) |
+| the log | the whole log cleared (the first entry of the store that follows) |
 
 **Agent entries** (`type: "agent"`) record Freedom Agent's part (§9): its
 shared read and add switches turned on or off; every shared file it read or
@@ -985,7 +1006,9 @@ both sides: it is in its dapp's visit with `via: "custody"`, and in the
 Agent's group. A group folds as a visit does.
 
 **Session entries** (`type: "session"`) mark the session's start, at the
-first unlock, and each later lock and unlock.
+first unlock, and each later lock and unlock. Each has `by`: `user`, or
+`host` for a lock by the idle timer, which also has `reason: "idle"` and
+`idleMs`, the idle limit that ran out.
 
 **What entries may hold.** Entries name files by name. Safe entries carry
 the action and the size and never the key (`providers/safe.md` §9.5), so
@@ -995,13 +1018,12 @@ content: not a value, not file bytes, not a message payload.
 **Keeping and clearing.** The host MUST keep every entry for at least 90
 days, unless the user deletes it as this paragraph allows. It MAY keep
 entries longer and MAY let the user choose a longer period; it MUST NOT
-drop a younger entry to save space, and folds instead. **Clear** on a
-dapp's details page empties that page's list only: the page lists the
-dapp's entries since it was last added or its list last cleared, no entry
-folds across that moment, and the entries stay in the session log.
+drop a younger entry to save space, and folds instead. A dapp's details
+page lists the dapp's visits since it was last added (§10.4), and no entry
+folds across that moment.
 Removing a dapp leaves its entries in the session log too, under the name
 and key recorded at the time, and the removal confirm says so (§8.4).
-**Clear** on the log page deletes the whole store after a confirm
+**Clear all** on the log page deletes the whole store after a confirm
 (§10.9); the new store opens with a "log cleared" entry and the current
 session's start. **Wipe dev data** deletes the development realm's
 entries (§10.8). No **Clear** is gated by the lock.
@@ -1263,23 +1285,26 @@ summary header sums them.
 
 ### 8.4 Removing a dapp
 
-**Remove dApp** on the details page MUST show a confirm that names the dapp
-and the bytes it holds under each provider, offers an **export** first (a
-decrypted copy of its safe and its files to a user-chosen location; exporting
-the safe needs the vault unlocked, §6.11), and asks whether to also remove the
+**Remove dApp** on the details page MUST show a confirm, a sheet of the
+dApps pane (`surfaces/sheets.md` §3.7), that names the dapp and the bytes it
+holds under each provider, says that deleted data cannot be recovered and
+that the **export** is on the details page, to be made first (a decrypted
+copy of its safe and its files to a user-chosen location; exporting the safe
+needs the vault unlocked, §6.11), and asks whether to also remove the
 **shared** files the dapp authored, showing their count and bytes, with
-**keep** as the default. On OK the host unlinks the dapp's safe, its private
-files, its grants in every store (for a shipped provider, as that provider's
-own disconnect does), its wallet connection (§6.14), its record and any data
-held from a previous build (§5.7), which the confirm names and the export
-covers, and any safe of the dapp's left unreadable by a change of identity
-(§6.11), which the confirm names with its size and says cannot be exported.
+**keep** as the default. On **Remove** the host unlinks the dapp's safe, its
+private files, its grants in every store (for a shipped provider, as that
+provider's own disconnect does), its wallet connection (§6.14), its record
+and any data held from a previous build (§5.7), which the confirm names and
+the export covers, and any safe of the dapp's left unreadable by a change of
+identity (§6.11), which the confirm names with its size and which cannot be
+exported.
 The export is in the formats of `providers/safe.md` §8.6 and
 `providers/files.md` §9.3. The safe is wiped at once even while the vault is
 locked: its blobs are its own, and its index goes with them; no event is
 raised for a safe removed unread. The dapp's entries stay in the session log,
 under the name and key recorded at the time, until they age out or the user
-clears the log, and the confirm says so (§6.12). What a provider keeps after
+clears the log (§6.12). What a provider keeps after
 removal (for example Swarm's publisher identity, or Radicle seeds the dapp
 asked for) is stated in that provider's document, §8 "On remove", and a
 provider document MAY add one question of its own to this confirm (for example
@@ -1373,6 +1398,21 @@ write and every Swarm and Radicle write ask each time on such a tab.
 
 ## 10. Surfaces
 
+This section says what each surface is for and the rules it keeps. What is
+on each surface (every element in order, every word, what each control
+does and how the surface changes by state) is in `surfaces/`, one
+description per surface, with every string the surfaces show in
+`surfaces/strings.json`. A host MUST show those strings as written and
+keep the elements and controls a description lists; what it may draw its
+own way is said in `surfaces/README.md`. `mocks/` holds the reference
+implementation's pages and pictures of every state, for reference only.
+
+A date and time is written one way on every surface and in every tooltip:
+the day, the month's first three letters, the year and the 24-hour clock
+("2 Nov 2026 09:30"), with the time alone where the day is plain from its
+place. It never follows the system's language or region
+(`surfaces/strings.json`, `format.time`).
+
 ### 10.1 The address-bar indicator and the state colours
 
 On every tab whose top-level document is on a dapp scheme (or a `dev:`
@@ -1401,25 +1441,25 @@ and used there for nothing else, the **DEV** tag apart, which is yellow
 that is true of it. The indicator takes that row's colour; the pane's
 connection banner (§10.2) shows a dot in the same colour, the row's
 **label**, its helper line and its **action**, one button where the row
-names one. The label is exact. The helper line is suggested wording, and
-the host MAY word it otherwise; beside an action it says what the action
-does.
+names one. The label and the helper line are exact: both are in
+`surfaces/strings.json`, and `surfaces/pane.md` §3.5 gives the table
+as built. Beside an action the helper line says what the action does.
 
 | colour | state | label | helper line | action |
 |---|---|---|---|---|
-| orange | a dapp, while no identity vault exists (§6.11) | **Identity needed** | dApps keep their data under your identity. | **Create identity** |
-| orange | an added dapp, before the first unlock of the session (§6.11) | **Locked** | Unlock your identity to use dApps. | **Unlock** |
+| orange | a dapp, while no identity vault exists (§6.11) | **Identity needed** | none: the pane shows its create identity screen in place of the banner (§10.7) | none |
+| orange | an added dapp, before the first unlock of the session (§6.11) | **Locked** | none: the pane shows its unlock screen in place of the banner (§10.7) | none |
 | red | a signing-key warning is unanswered (§5.7) | **Signing key changed** | Review the change to its signing key. | **Review** |
-| red | an added dapp whose build has a missing or invalid manifest (§5.6) | **Error reading this dApp** | none | none |
-| red | the manifest needs a newer specification than the host's (§4.2) | **Update Freedom** | Requires Freedom spec `<n>` or newer. (`<n>` is the manifest's `minSpecVersion`) | none |
-| red | connected, and a provider under which the dapp holds a grant is unavailable (§12.4) | **Provider unavailable** | (the provider's name) is not running. Everything else still works. | none |
+| red | an added dapp whose build has a missing or invalid manifest (§5.6) | **Error reading this dApp** | Review the update that failed. | **Review** |
+| red | the manifest needs a newer specification than the host's (§4.2) | **Update Freedom** | Requires Freedom BrowserSpec v`<n>`. (`<n>` is the manifest's `minSpecVersion`; `surfaces/pane.md` §5 has the line's other forms) | none |
+| red | connected, and a provider under which the dapp holds a grant is unavailable (§12.4) | **Provider unavailable** | (the provider's name) isn't running. | none |
 | orange | a prompt is waiting for an answer (a consent sheet, a storage or per-call prompt, an unlock) | **Action required** | Answer this dApp's request. | **Show** |
 | orange | an update notice is unanswered (§5.3) | **Update waiting** | Review changes to the dApp. | **Review** |
 | blue | connected, on a tab Freedom Agent holds (§9.2) | **Agent in control** | none | none |
 | yellow | an added dapp that is paused (§6.9) | **Paused** | Click the play button to resume. | none |
-| yellow | a dapp that is not added | **Not connected** | Add this dApp to let it connect. | **Add** |
-| purple | an added dapp, connected | **Connected** | one line per provider, with its capabilities | none |
-| grey | not a dapp: a site on a dapp scheme with no valid manifest, or any other site | **Not a dApp** | This site is not a dApp. | none |
+| yellow | a dapp that is not added | **Not connected** | Add this dApp to connect it. | **Add** |
+| purple | an added dapp, connected | **Connected** | none | none |
+| grey | not a dapp: a site on a dapp scheme with no valid manifest, or any other site | **Not a dApp** | none | none |
 
 In the first two states the pane has no banner: the create identity
 screen and the unlock screen carry the row's label and its action
@@ -1445,20 +1485,20 @@ prose says "dapp".
 ### 10.2 The dApps pane
 
 A tab titled **dApps** in the sidebar beside Wallet, Nodes and Settings.
-**Every dapp prompt renders in the sidebar with this tab active**: the
-consent sheet (§6.5), the update notice (§5.3), the signing-key warning
-(§5.7), the per-call prompts of an added dapp (§6.2), the storage prompt
-(`providers/files.md` §8.8) and the Agent-custody prompts (§9.2) render
-inside the pane, each under the one header of §10.10; the **unlock
-prompt** (§6.11) is the host's existing one, shown as an **overlay over
-this pane**: the host switches the sidebar to this tab before showing
-it, and before the first unlock of a session it is all the pane shows
-(§10.7); the identity onboarding (§6.4) is the host's existing one too,
-opened with the sidebar on this tab. A site without a record keeps the
-shipped Swarm and Radicle prompt screens (§6.14), which are not dapp
-prompts. The sidebar opens when a prompt arrives; the page is not
-dimmed; the call waits up to 300 s. Wallet transaction and signature
-approvals stay in the Wallet pane.
+**Every dapp prompt renders in the sidebar with this tab active**: the consent
+sheet (§6.5), the update notice (§5.3), the signing-key warning (§5.7), the
+per-call prompts of an added dapp (§6.2), the storage prompt
+(`providers/files.md` §8.8) and the Agent-custody prompts (§9.2) render inside
+the pane, each under the one header of §10.10; the **unlock prompt** (§6.11)
+is a prompt of this pane too, drawn without that header (`surfaces/prompts.md`
+§3.5): the host switches the sidebar to this tab before showing it, and before
+the first unlock of a session it is drawn over the pane's unlock screen, which
+is all the pane shows then (§10.7); the identity onboarding (§6.4) is the
+host's existing one, opened from the pane's create identity screen with the
+sidebar on this tab. A site without a record keeps the shipped Swarm and
+Radicle prompt screens (§6.14), which are not dapp prompts. The sidebar opens
+when a prompt arrives; the page is not dimmed; the call waits up to 300 s.
+Wallet transaction and signature approvals stay in the Wallet pane.
 
 The sidebar offers the dApps tab before any identity vault exists, and until
 one does the pane shows the **create identity screen** alone (§10.7): no dapp
@@ -1469,31 +1509,31 @@ unlock screen alone; while the vault is locked afterwards the pane is usable
 and its widening controls prompt for unlock (§10.7).
 
 At rest, top to bottom: the connection banner, then five sections under
-the headers **SUMMARY**, **DAPPS**, **SESSION LOG**, **SETTINGS** and
-**DEVELOPER SETTINGS**. Each header collapses and expands its section,
+the headers **Summary**, **dApps**, **Activity log**, **Settings** and
+**Developer settings** (what each holds, element by element, is in
+`surfaces/pane.md`). Each header collapses and expands its section,
 and the host keeps each one's state per profile; at first use Summary,
-Dapps and Session log are open and the other two collapsed. A prompt
+dApps and Activity log are open and the other two collapsed. A prompt
 rendered in the pane sits in no section and is never hidden by a
 collapsed one.
 
-1. **Connection banner** for the fronted tab: the tab's state as §10.1
-   defines it, drawn as a dot in the state's colour, its label, its
-   helper line and its action. For a dapp the banner also shows the key
-   and the name, and the version once it is added, and the dapp's own
-   three buttons: **Details**, the details page (§10.4); **Pause** or,
-   while the dapp is paused, **Resume** (§6.9); and **Files**, the
-   explorer filtered to the dapp (§10.5). The three are always shown for
-   a dapp: enabled once it is added, disabled before. The host MAY draw
-   them as icons, whose accessible names are those words. The action is
-   one further button: **Review** opens the notice, **Show** the waiting
-   prompt, **Add** the consent sheet. The Wallet tab's own status rows
-   (wallet connection, Swarm, auto-pay) are unchanged for a dapp; nothing
-   in the wallet UI depends on the dapp record.
+1. **Connection banner** for the fronted tab: the tab's state as §10.1 defines
+   it, drawn as a dot in the state's colour, its label, its helper line and
+   its action. For a dapp the banner also shows the key and the name, and the
+   dapp's own three buttons: **Details**, the details page (§10.4); **Pause**
+   or, while the dapp is paused, **Resume** (§6.9); and **Files**, the
+   explorer filtered to the dapp (§10.5). The three are always shown for a
+   dapp: enabled once it is added, disabled before. The host MAY draw them as
+   icons, whose accessible names are those words. The action is one further
+   button: **Review** opens the notice, **Show** the waiting prompt, **Add**
+   the consent sheet. The Wallet tab's own status rows (wallet connection,
+   Swarm, auto-pay) are unchanged for a dapp; nothing else in the wallet UI
+   depends on the dapp record, the Swarm permission screen of §10.6 apart.
 2. **Summary**: three figures and nothing else: added dapps, safe
    storage (in total) and files storage (used of the pool cap). The
    first opens `freedom://dapps` and the third `freedom://files`, by the
    figure itself or by a button on it.
-3. **Dapps**: every added dapp, one row each with its icon and name,
+3. **dApps**: every added dapp, one row each with its icon and name,
    ordered by name; a row opens that dapp's details page (§10.4). The
    list scrolls within a bounded height of its own, so the headers beneath
    it stay in reach however many dapps there are. Each row carries a dot
@@ -1502,32 +1542,40 @@ collapsed one.
    has no state there. A `dev:` dapp sits among the rest and carries the
    **DEV** tag beside its name (§10.8). With no dapp added the section
    says so in one line.
-4. **Session log**: everything that has happened this session (§6.12),
-   oldest first, with the newest at the bottom and in view. Its first
-   line is the link **View previous session logs**, shown when an earlier
-   session is kept, which opens `freedom://dapps/log` (§10.9). Its second
-   line is **New session** with the date and time of the session's first
-   unlock. Then one row per entry or group, each with its time and
-   coloured by type:
-   - **dapp activity**, in the connected colour (§10.1): one row per
-     visit, with the dapp's icon and name, the visit's start and end and
-     its number of actions. The row expands to that visit's entries:
-     the same rows as on the dapp's details page (§10.4), here oldest
-     first as the log is;
-   - **changes**, in beige: one row per change entry;
-   - **Freedom Agent**, in the Agent's blue (§10.1): one row per switch
-     change, one
-     expandable row per Agent conversation holding the shared files it
-     listed, read and added, and one expandable row per stretch the Agent
-     held a dapp's tab, holding each prompt answered there;
-   - **session markers**, uncoloured: locked, unlocked.
+4. **Activity log**, the session log of §6.12 under the name every surface
+   gives it: everything that has happened this session, oldest first, with the
+   newest at the bottom and in view. Its first line is the link **› view
+   previous session logs**, shown when an earlier session is kept, which opens
+   `freedom://dapps/log` (§10.9). Its second line is **new session** with the
+   date and time of the session's first unlock. Then one row per entry or
+   group, each with its time, who acted (the user, Freedom Agent, or the host
+   by itself) and a label that names its kind, in the kind's colour:
+   - **a dapp's own rows**, labelled with its name in the connected
+     colour (§10.1): one row per visit, with the visit's start and end
+     and its number of calls, which expands to that visit's entries (the
+     same rows as on the dapp's details page, §10.4, here oldest first as
+     the log is); a capability the dapp gave up; and one expandable row
+     per stretch Freedom Agent held a tab of it, holding each prompt
+     answered there;
+   - **changes**, one row per change entry: labelled **Settings**, in
+     beige, for a setting, a permission or a dapp's standing, the Agent's
+     two switches among them; and labelled **Files** or **Safe** for
+     what the user did to stored data from the host's own pages;
+   - **Freedom Agent's use of shared files**, labelled **Files**: one
+     expandable row per conversation, holding the shared files it
+     listed, read and added;
+   - **session markers**, labelled **Session**, uncoloured: locked,
+     unlocked.
 
-   Colour is never the only sign of a type: each row also names it, by
-   an icon or a word. The beige shade is the host's. The section scrolls
-   within a bounded height of its own.
-5. **Settings**: the Freedom Agent shared read and add switches (§9.1),
-   and **Total dApp storage**, the pool cap, offered as 4 GB, 8 GB, 16 GB
-   or 32 GB, default 8 GB (`providers/files.md` §8.1).
+   Colour is never the only sign of a kind: each row also names it, by its
+   label. The beige shade and the colours of **Files** and **Safe** are the
+   host's. `surfaces/log.md` gives every row and its words. The section
+   scrolls within a bounded height of its own.
+5. **Settings**: the Freedom Agent shared read and add switches (§9.1);
+   **Total dApp storage**, the pool cap, offered as 4 GB, 8 GB, 16 GB
+   or 32 GB, default 8 GB (`providers/files.md` §8.1); and **Dismissed
+   messages**, whose **Restore** brings back every standing note the
+   user dismissed (§10.10).
 6. **Developer settings**: the developer setting (§3.6), with **Wipe dev
    data** while it is on. This section is the setting's only home (not
    the browser's Settings page, §10.6); while the setting is on, the
@@ -1538,12 +1586,19 @@ pattern of Freedom's existing sidebar connection rows.
 
 ### 10.3 `freedom://dapps`
 
-The launcher: one **tile** per added dapp with icon, name, key, version, and
-at most one badge: the label of its state, in that state's colour, when the
-state is **Signing key changed**, **Error reading this dApp**, **Update
-Freedom**, **Update waiting** or **Paused** (§10.1; the first of them that
-applies). Clicking a tile opens the details page; a tile has no other action.
-A `dev:` dapp's tile sits among the rest and carries the **DEV** tag (§10.8).
+The launcher: one **tile** per added dapp with its icon, name, key and
+version. A tile marks the dapp's state away from its tab (§10.1) with a dot on
+its icon in that state's colour, whose accessible name is the state's label,
+and has no dot where the dapp has no state there; it carries no badge.
+Clicking a tile opens the details page; a tile has no other action. The tiles
+are ordered by name. A `dev:` dapp's tile carries the **DEV** tag (§10.8), and
+the tiles of `dev:` dapps come after the rest. Over the tiles the page shows
+how many dapps are added, a search over their names and keys, and buttons that
+open the log's page (§10.9) and `freedom://files` (§10.5). The count is of the
+tiles, the `dev:` ones among them.
+
+The page's elements, controls and words are in `surfaces/launcher.md` and
+`surfaces/strings.json`.
 
 ### 10.4 `freedom://dapps/<key>`
 
@@ -1552,55 +1607,57 @@ The details page. The key is carried as one path segment,
 `web3://` keys contain `/` and `:`, `dev:` keys contain `:`, and the
 internal-page router admits one segment per level.
 
-A **title bar** carries the icon, name, key, the manifest `description`
-beneath the name as author text (§11 N12), and **Launch**, which navigates
-to the key's canonical URL and never to a page-supplied one. Below it the
-page is a fixed sequence of **sections**:
+The page names the dapp and holds these parts (`surfaces/details.md`
+gives their order and arrangement):
 
-1. **dApp.** Version, recorded root reference, the signing key or the warning
-   "This dApp is not signed by its author." (§4.6), `homepage`, `source`,
-   `author`, `minSpecVersion` (marked when above the host's, §4.2); the
-   approved build's release note, when it has one, as author text with its
-   `url` (§5.3); **Enabled**, the whole-dapp pause (§6.9); **Allow Freedom
-   Agent control** and, beneath it while it is on, **Auto-approve adding
-   files** and **Auto-approve copying files** (§9.2); and the **dapp
-   activity log** (§6.12): the dapp's entries, newest first and grouped by
-   visit, with a filter by provider, and **Clear**, which empties this list
-   and nothing else (the entries stay in the session log, §10.9). `homepage`,
-   `source` and `author.url` are shown in full as the author's URLs, and one
-   the host opens (§4.2) opens in a new tab only when the user clicks it;
-   a `rad:` source opens the host's own repository page where it has one
+1. **About.** The icon, with the dapp's state away from its tab in the
+   colour and under the label of §10.1; the name; the key; the version;
+   whether the build is signed, an unsigned one with the words "This dApp
+   is not signed by its author." (§4.6); the **DEV** tag (§10.8);
+   **Pause** or **Resume**, the whole-dapp pause (§6.9); and **Launch**,
+   which navigates to the key's canonical URL and never to a page-supplied
+   one. Then, each when the record has it: the manifest `description` as
+   author text (§11 N12), the recorded root reference, the signing key,
+   `homepage`, `source`, `author`, `minSpecVersion` when it is above the
+   host's (§4.2), and the approved build's release note as author text
+   with its `url` (§5.3). `homepage`, `source` and `author.url` are shown
+   as the author's URLs, whole at least in a tooltip, and one the host
+   opens (§4.2) opens in a new tab only when the user clicks it; a `rad:`
+   source opens the host's own repository page where it has one
    (`providers/radicle.md` §9.2).
-2. **One section per provider**, headed by the provider's display name, with
+2. **One tile per provider**, headed by the provider's display name, with
    its icon where it has one (§12.2), in the order of §12.1, for every
-   provider the dapp's manifest declares or under which the dapp holds a
-   grant or data. The provider's document defines what its section holds (its
-   §9.2), and every section MUST show at least:
-   - the provider's **capability rows** for this dapp, each with its
-     consent string and (i) line (the provider document's §3), enabled,
-     revoke and, where the capability is eligible for always-allow,
-     **Auto-approve** with its own (i) line (§10.10);
-   - the dapp's **usage and facts** under that provider (§8.3);
-   - the provider's **controls** for this dapp, if it has any.
-
-   In this revision: **Safe** (`providers/safe.md` §9.2), **Files**
-   (`providers/files.md` §9.2), **Swarm** (`providers/swarm.md` §9.2) and
-   **Radicle** (`providers/radicle.md` §9.2). A provider the manifest names
-   but the host does not have gets a section headed by its id as written,
-   after the known ones, with its rows ungrantable (§12.4); an experimental
-   provider's section carries the tag (§12.3). A provider with nothing
-   declared, granted or stored for the dapp has no section. A section also
-   lists, apart from the dapp's own data, anything held from a previous build
-   (§5.7) or left unreadable by a change of identity (§6.11), with the little
-   the user may do with it.
+   provider under which the dapp holds a grant or data. The provider's
+   document defines what its tile holds (its §9.2): the dapp's **usage and
+   facts** under that provider (§8.3) and the provider's **controls** for
+   this dapp, if it has any. In this revision: **Safe**
+   (`providers/safe.md` §9.2), **Files** (`providers/files.md` §9.2),
+   **Swarm** (`providers/swarm.md` §9.2) and **Radicle**
+   (`providers/radicle.md` §9.2). An experimental provider's tile carries
+   the tag (§12.3). A provider with nothing granted or stored for the dapp
+   has no tile. A tile also lists, apart from the dapp's own data,
+   anything held from a previous build (§5.7) or left unreadable by a
+   change of identity (§6.11), with the little the user may do with it.
 3. **Wallet.** The connection for the key (account, chain) with
    **Disconnect**, read from the wallet's own store and never edited
-   beyond that (§6.14). The wallet is not a provider; the section is
-   absent when the key has no connection.
-4. **Remove dApp**, last and set apart (§8.4).
+   beyond that (§6.14). The wallet is not a provider; the tile is absent
+   when the key has no connection.
+4. **Permissions.** One row for each capability the dapp holds, and for
+   each one the user switched off on this page that the recorded manifest
+   still declares (§6.10): the provider's display name, the consent string
+   and (i) line (the provider document's §3), one switch that revokes and
+   grants again (§6.10) and, where the capability is eligible for
+   always-allow, **Auto-approve** (§10.10).
+5. **The dapp activity log** (§6.12): the dapp's latest visits since it
+   was last added, newest first, each opening to its calls, with a link
+   that opens the log's page (§10.9) searched for the dapp's name.
+6. **Settings.** **Allow Freedom Agent control** and, beneath it while it
+   is on, **Auto-approve adding files** and **Auto-approve copying files**
+   (§9.2); the export of the dapp's data (§8.4); and **Remove dApp**
+   (§8.4).
 
-A provider adds nothing outside its own section (§12.2), and the page has
-no section other than these.
+A provider adds nothing outside its own tile and its rows of Permissions
+(§12.2). `surfaces/details.md` says what each part holds, word for word.
 
 ### 10.5 `freedom://files`
 
@@ -1726,23 +1783,23 @@ line as its tooltip. The host keeps nothing more for this: the dimming
 says the node is not running, and the record says which files the host
 put there. Once the node runs again the icon is the node's answer.
 
-**Search and filter.** Above the table: a search over names and authors,
-and one **Filter** (All; each author that has an entry, which is each
-such dapp by name, a site that was never added by its tooltip's words,
-Agent and User, worded as the Author column words them; each place: Files
-(shared), Files (private), and each slot 1 provider, which also matches a
-Files entry whose icon is dimmed; one author and one place can be on
-together). While a search is typed or a filter is chosen
+**Search and filter.** Above the table: a search over each entry's name,
+its author (a dapp's name, and the Author column's word) and, for a node
+entry, its address or id; and one **Filter** (All; each author that has an
+entry, which is each such dapp by name, a site that was never added by its
+tooltip's words, Agent and User, worded as the Author column words them;
+each place: Files (shared), Files (private), and each slot 1 provider,
+which also matches a Files entry whose icon is dimmed; one author and one
+place can be on together). While a search is typed or a filter is chosen
 the folders give way to one flat list of the matching entries of every
 folder. There a node entry tied to a Files entry (slot 1) is not listed
-apart: the Files entry stands for both, with its own author, its
-Location icon and its own menu, and it matches that provider's place as
-well as its own.
-Clearing both brings the folders back.
+apart: the Files entry stands for both, with its own author, its Location
+icon and its own menu, and it matches that provider's place as well as its
+own. Clearing both brings the folders back.
 
-**The pool's controls.** Above the table, beside the search: the pool's
-usage line (its files, and their size of the **pool cap**, §10.2; the
-development pool's beside it, §10.8), **Add** (an operating-system open
+**The pool's controls.** Above the table: the pool's usage line (its
+files, and their size of the **pool cap**, §10.2; the development pool's
+beside it, §10.8) and, on the search's row, **Add** (an operating-system open
 dialog; the files are added with author `user`, shared, under
 `providers/files.md` §8.3, §8.4 and the pool cap; a file whose name the
 user's files already have is refused and named in an alert, since Add
@@ -1850,8 +1907,9 @@ copying a private file to Shared (§6.11).
    would carry a verb out on a file outside Shared fails, whatever made
    it.
 
-Column names, verbs and labels are the host's wording, apart from the
-strings a provider's §9 gives. A provider with nothing to contribute says
+The page's elements, controls and words are in `surfaces/files.md` and
+`surfaces/strings.json`; the strings a provider's §9 gives for its
+entries are repeated there. A provider with nothing to contribute says
 "none" in its §9.
 
 ### 10.6 The shipped management screens
@@ -1859,13 +1917,15 @@ strings a provider's §9 gives. A provider with nothing to contribute says
 The details page is authoritative for an added dapp's grants. The host keeps
 whatever per-site management screens its shipped providers already have, for
 `/1` sites and non-dapp origins (in Freedom v0.8.8: the Swarm permission
-screen reached from the Wallet tab's Swarm row by **Manage**; Radicle has
+screen reached by a click on the Wallet tab's Swarm row; Radicle has
 none, and there is no Settings-page list of either). Opened for an added dapp,
-such a screen shows the dapp's name and **Open dApp details** in place of its
-inline toggles. Where the host offers deleting the vault, that confirm gains
-one sentence: dapp data stays on disk and becomes readable again only by
-importing the same recovery phrase (§6.11). Freedom v0.8.8 offers no such
-screen.
+such a screen shows the dapp's name and **Open dApp details** in place of
+everything it lets the user change for another site: its toggles, the
+identity the site publishes under and its disconnect
+(`surfaces/elsewhere.md` §3.2). Where the host offers deleting the vault,
+that confirm gains one sentence: dapp data stays on disk and becomes
+readable again only by importing the same recovery phrase (§6.11).
+Freedom v0.8.8 offers no such screen.
 
 ### 10.7 No identity, sealed and locked identity
 
@@ -1873,7 +1933,7 @@ screen.
 address-bar indicator shows the **unlock screen** and nothing else: the dApps
 pane, `freedom://dapps`, the details pages, `freedom://files` and
 `freedom://dapps/log`. The screen carries the **Locked** state of §10.1 and
-says that dapps wait for the identity to be unlocked and offers **Unlock**,
+says "Unlock your identity to use dApps" and offers **Unlock**,
 the host's unlock prompt (§6.11). No list, figure or control is reachable
 before it, the narrowing ones included. The indicator is still shown, orange
 for an added dapp and in its usual colour for any other site (§10.1), and
@@ -1893,48 +1953,59 @@ fact and every narrowing control works, and every widening control
 **Safe** section shows usage with **Unlock** in place of its key list and
 **Export**, since the safe key is not in memory (§8.1). `freedom://files`
 and the logs are unaffected by a lock, copying a private file to Shared
-apart (§10.5). The removal confirm's export offer prompts for unlock where it
-needs it (§8.4), and a dapp whose stores cannot be opened is still
-removable.
+apart (§10.5). The export that a removal sends the user to, on the details
+page, prompts for unlock where it needs it (§8.4), and a dapp whose stores
+cannot be opened is still removable.
 
 **While no vault exists**, before the first is created or after one is
 deleted (§6.11), the same surfaces show the **create identity screen** and
 nothing else. The screen carries the **Identity needed** state of §10.1,
-says that dapps keep their data under the user's identity, and offers
+says "Create an identity to use dApps", and offers
 **Create identity**, the host's identity onboarding, with importing a
 recovery phrase where the host offers it. No list, figure or control is
 reachable before it, the narrowing ones included: what a deleted vault
 left behind (§6.11) is listed again once an identity exists. The
 indicator is orange on every dapp and grey on any other site (§10.1) and
 opens the pane on that screen. No prompt is drawn over the screen: a
-`dapp_requestCapabilities` call opens the onboarding and its sheet
-follows (§6.4). When the onboarding completes the vault is unlocked and
-the surfaces open (§6.11).
+`dapp_requestCapabilities` call opens the pane on it and waits there,
+the onboarding opens when the user presses **Create identity**, and the
+call's sheet follows once an identity exists (§6.4,
+`surfaces/prompts.md` §3.7). When the onboarding completes the vault is
+unlocked and the surfaces open (§6.11).
 
 ### 10.8 Development data
 
 `dev:` dapps and their files carry the **DEV** tag wherever they are
-shown: the word **DEV** beside the name, in yellow (§10.1). They have no
+shown: the word **DEV** in yellow (§10.1), as a tag beside the name or
+among the tags under it, or, in a line of the log, as the text "(DEV)"
+after the name. They have no
 heading of their own on any surface: they sit among the rest, in the same
-order. The **Developer settings** header carries the same tag while the
-setting is on (§10.2). `dev:` dapps are excluded from summary counts and
-storage figures, and are wiped together by **Wipe dev data** after a
-confirm, which deletes their entries from the log store too (§6.12). The
+order, except on `freedom://dapps`, where their tiles come after the rest
+(§10.3). The **Developer settings** header carries the same tag while the
+setting is on (§10.2). `dev:` dapps are excluded from the counts and
+storage figures of the pane's **Summary** (§10.2), and are wiped
+together by **Wipe dev data** after a confirm, which deletes their
+entries from the log store too (§6.12). The
 development pool is separate from the user's: the same cap and allowance
 figures apply to it on their own, Freedom Agent's tools and **Add**
 never reach it, and `files_getQuota` reports it to a `dev:` dapp.
 
 ### 10.9 `freedom://dapps/log`
 
-The session log's own page. (`log` is never a dapp key: every name carries its
-suffix and every other key its scheme, §3.2.) It lists every session the store
-holds, newest first, each under its **New session** line with the date and
-time, and draws each as the pane does (§10.2): the same rows, colours and
-expansion. It offers filters by dapp, by type and by provider, and **Clear**,
-which deletes the whole store after a confirm, leaves a "log cleared" entry
-(§6.12) and is not gated by the lock. Where the host lets the user keep
-entries longer than the 90 days of §6.12, the setting is here. A removed
-dapp's rows stay, under the name and key recorded at the time.
+The session log's own page, headed **Activity Log**. (`log` is never a dapp
+key: every name carries its suffix and every other key its scheme, §3.2.) It
+lists every session the store holds in one list, the latest open and each
+earlier one a line that opens in place, and draws each as the pane does
+(§10.2): the same rows, colours and expansion. It offers a search, which the
+details page's link fills with a dapp's name (§10.4), a filter by the kind
+of row and a filter by who acted; **Export**, which writes the whole
+store to a file the user chooses; and **Clear all**, which deletes the whole
+store after a confirm and leaves a "log cleared" entry (§6.12). Neither is
+gated by the lock. Where the host lets the user keep entries longer than the
+90 days of §6.12, the setting is here. A removed dapp's rows stay, under the
+name and key recorded at the time. What is on the page, the order of its
+sessions, the words of every row and the format of the exported file are in
+`surfaces/log.md`.
 
 ### 10.10 Prompts for a call
 
@@ -1961,9 +2032,12 @@ opens with:
   and trails off into the sheet ("wants to publish…"). The first consent
   sheet for a dapp has the manifest `description` in its place (§6.5).
 
-The header shows the dapp as it was added, on the notice of §5.6 too; on
-the signing-key warning the marker reads **unsigned**, since the new key
-is not this dapp's (§5.7).
+The header shows the dapp as it was added, with one exception: the update
+notice (§5.3) shows the new build's icon, name and version, since the
+same author signed it. The notice of §5.6 shows the dapp as it was added,
+and so does the signing-key warning (§5.7), where the new build's name
+and icon are an unknown signer's and are kept out of the header; its
+marker reads **unsigned**, since the new key is not this dapp's.
 
 **The table** follows the header, a label and a value to each row, in
 this order:
@@ -2000,6 +2074,10 @@ for a prompt is shown verbatim, between the content and the buttons. A host MAY
 let the user dismiss a standing note for good, with a way to bring it back, and
 then knows it by the id the registry gives it (`noteId`, §12.6). A warning is
 never dismissed.
+
+**A click meant for the page.** A sheet, a notice or a prompt SHOULD NOT
+accept an answer in its first half second, so that a click the user aimed
+at the page cannot answer it.
 
 **Buttons.** Every prompt for a call has exactly two, **Reject** and
 **Allow**. **Allow** runs the call. **Reject** rejects it: a per-call
@@ -2220,8 +2298,12 @@ first unlock of a session (`needsUnseal`, §6.11), its public-tier methods
 documents; `providers/icons/<id>.svg`, the icon of each provider that has
 one (§12.2); `types/dapp.d.ts`;
 `examples/<provider>/`, one minimal dapp per provider that doubles as the
-conformance check; `AUTHORING.md`; and `tools/`, the schema, type and signing
-checks, which are aids and carry no requirement.
+conformance check; `surfaces/`, the description of each surface of §10 and
+`surfaces/strings.json`, every string those surfaces show; `AUTHORING.md`;
+and `tools/`, the schema, type, signing and surface checks, which are aids
+and carry no requirement. `mocks/`, the reference implementation's pages and
+pictures of every surface in every state, is carried for reference: it is no
+part of the specification and is under its own notice (`mocks/NOTICE.md`).
 
 An entry of `prompts` names its provider, capability and methods, its `kind`
 (`per-call`, `custody` or `storage`) and its words. A host picks a call's entry

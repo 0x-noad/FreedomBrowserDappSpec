@@ -1,0 +1,304 @@
+<!doctype html>
+<!-- docs/dapps-gallery: sheet-consent/later-existing-off-whole. Dark as it stands; add data-theme="light" to <html> for light. -->
+<html lang="en" data-platform="darwin">
+<head>
+<meta charset="utf-8">
+<title>sheet-consent/later-existing-off-whole: Permissions update with an existing row switched off (revoked on Add) and an (i) open (the whole sheet, on a window 900 px tall)</title>
+<meta name="dapps-gallery" content="{&quot;id&quot;:&quot;sheet-consent/later-existing-off-whole&quot;,&quot;surface&quot;:&quot;sheet-consent&quot;,&quot;state&quot;:&quot;later-existing-off-whole&quot;,&quot;title&quot;:&quot;Permissions update with an existing row switched off (revoked on Add) and an (i) open (the whole sheet, on a window 900 px tall)&quot;,&quot;reach&quot;:&quot;Small Press, added with Store files alone, asks for all three of its manifest’s permissions. Switch off Store files on this device; click the (i) of Create and update Feeds.&quot;,&quot;files&quot;:{&quot;dark&quot;:&quot;sheet-consent/later-existing-off-whole.dark.png&quot;,&quot;light&quot;:&quot;sheet-consent/later-existing-off-whole.light.png&quot;,&quot;html&quot;:&quot;sheet-consent/later-existing-off-whole.html&quot;},&quot;size&quot;:[320,812],&quot;spec&quot;:[&quot;SPEC §6.5&quot;],&quot;rows&quot;:[92,116],&quot;variantOf&quot;:&quot;sheet-consent/later-existing-off&quot;,&quot;viewport&quot;:[1200,900],&quot;order&quot;:&quot;30-sheets:03:002&quot;}">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/styles/sidebar.css">
+<style data-gallery>
+html, body { margin: 0 !important; padding: 0 !important; }
+body { display: block !important; position: static !important; width: auto !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+body { background: rgb(60, 60, 60) !important; }
+html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
+[data-gallery-ancestor] { display: contents !important; }
+[data-gallery-container] { display: block !important; position: static !important; float: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; width: var(--gallery-width) !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important; background: none !important; box-shadow: none !important; transform: none !important; }
+[data-gallery-root] { box-sizing: border-box !important; position: relative !important; inset: auto !important; float: none !important; flex: none !important; margin: 0 !important; transform: none !important; width: 320px !important; height: 812px !important; min-width: 0 !important; max-width: none !important; min-height: 0 !important; max-height: none !important; }
+</style>
+</head>
+<body class="platform-mac" style="--agent-floating-panel-height: 792px; --download-shelf-height: 0px;"><section class="app-body" data-gallery-ancestor><aside id="sidebar" class="sidebar" data-gallery-root="">
+        <div class="sidebar-inner">
+          <div class="sidebar-header">
+            <div class="sidebar-tabs">
+              <button type="button" class="sidebar-tab" data-tab="wallet">Wallet</button>
+              
+              <button type="button" class="sidebar-tab active" data-tab="dapps" data-test="sidebar-tab-dapps">dApps</button>
+              
+            </div>
+            <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close sidebar" title="">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"></path>
+                <path d="M6 6 18 18"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="sidebar-content">
+            
+            
+
+            
+            
+
+            
+            
+              <div id="tab-dapps" class="tab-panel" data-test="tab-dapps">
+                
+                <section class="dapps-screen" id="dapps-identity-screen" data-test="dapps-identity-screen" hidden="">
+                  <svg class="dapps-screen-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m10.8 12.2 9.2-9.2"></path><path d="m17 6 3 3"></path><path d="m14 9 2 2"></path></svg>
+                  <h3 class="dapps-screen-title">Identity needed</h3>
+                  <p class="dapps-screen-text">Create an identity to use dApps</p>
+                  <button type="button" class="dapps-btn primary" id="dapps-identity-screen-btn" data-test="dapps-identity-screen-btn">Create identity</button>
+                  <button type="button" class="dapps-link" id="dapps-identity-import" data-test="dapps-identity-import">Import a recovery phrase</button>
+                </section>
+                
+                <section class="dapps-screen" id="dapps-unlock-screen" data-test="dapps-unlock-screen" hidden="">
+                  <svg class="dapps-screen-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+                  <h3 class="dapps-screen-title">Locked</h3>
+                  <p class="dapps-screen-text">Unlock your identity to use dApps</p>
+                  <button type="button" class="dapps-btn primary" id="dapps-unlock-screen-btn" data-test="dapps-unlock-screen-btn">Unlock</button>
+                </section>
+                <div id="dapps-open" class="dapps-open">
+                
+                <section class="dapps-banner" id="dapps-banner" data-test="dapps-banner" data-colour="orange" data-state="action-required" aria-label="This tab">
+                  <div class="dapps-banner-id" id="dapps-banner-body">
+                    <span class="dapps-icon" id="dapps-banner-icon" aria-hidden="true"><img src="img/0967c5b58b11.png" alt=""></span>
+                    <div class="dapps-id-text">
+                      <span class="dapps-key" id="dapps-banner-key" title="smallpress.eth">smallpress.eth</span>
+                      <span class="dapps-name" id="dapps-banner-name"><span class="dapps-banner-name-text" title="The dApp's own words">Small Press</span></span>
+                    </div>
+                    <div class="dapps-ibtns" id="dapps-banner-actions">
+                      <button type="button" class="dapps-ibtn" id="dapps-banner-details" data-test="dapps-banner-details" aria-label="Details" title="Details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="m20 4-9 9"></path><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"></path></svg></button>
+                      <button type="button" class="dapps-ibtn" id="dapps-banner-pause" data-test="dapps-banner-pause" aria-label="Pause" title="Pause"><svg data-icon="pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><svg data-icon="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden=""><path d="M7 5v14l11-7z"></path></svg></button>
+                      <button type="button" class="dapps-ibtn" id="dapps-banner-files" data-test="dapps-banner-files" aria-label="Files" title="Files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></button>
+                    </div>
+                  </div>
+                  <div class="dapps-banner-state-row">
+                    <span class="dapps-dot" id="dapps-banner-dot" aria-hidden="true"></span>
+                    <div class="dapps-banner-text">
+                      <span class="dapps-banner-label" id="dapps-banner-state" data-test="dapps-banner-label">Action required</span>
+                      <span class="dapps-banner-help" id="dapps-banner-help" data-test="dapps-banner-help">Answer this dApp’s request.</span>
+                    </div>
+                    <button type="button" class="dapps-go" id="dapps-banner-go" data-test="dapps-banner-go" aria-label="Show" title="Show" data-action="show"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></button>
+                  </div>
+                </section>
+                
+                <section class="dapps-section" data-section="summary" id="dapps-summary">
+                  <button type="button" class="dapps-section-header" aria-expanded="true" aria-controls="dapps-section-summary" data-test="dapps-header-summary">
+                    <span class="dapps-section-title">Summary</span>
+                    <svg class="dapps-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  <div class="dapps-section-body" id="dapps-section-summary">
+                    
+                    <div class="dapps-tiles" id="dapps-summary-grid" data-test="dapps-summary">
+                      <button type="button" class="dapps-tile" id="dapps-open-launcher" data-test="dapps-open-launcher" title="Open freedom://dapps"><span class="dapps-tile-k">Added dApps</span><span class="dapps-tile-v" id="dapps-figure-added" data-test="dapps-figure-added">1</span></button>
+                      <div class="dapps-tile"><span class="dapps-tile-k">Safe storage</span><span class="dapps-tile-v" id="dapps-figure-safe" data-test="dapps-figure-safe">0 B</span></div>
+                      <button type="button" class="dapps-tile wide" id="dapps-open-files" data-test="dapps-open-files" title="Open freedom://files"><span class="dapps-tile-k">Files storage</span><span class="dapps-tile-v" data-test="dapps-figure-files"><span id="dapps-figure-files">0 B</span> <small id="dapps-figure-cap">of 8 GB</small></span><span class="dapps-meter" aria-hidden="true"><i id="dapps-figure-meter" style="width: 0px;"></i></span></button>
+                    </div>
+                  </div>
+                </section>
+                <section class="dapps-section" data-section="dapps" id="dapps-list-section">
+                  <button type="button" class="dapps-section-header" aria-expanded="true" aria-controls="dapps-section-dapps" data-test="dapps-header-dapps">
+                    <span class="dapps-section-title">dApps</span>
+                    <svg class="dapps-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  <div class="dapps-section-body" id="dapps-section-dapps">
+                    
+                    <div class="dapps-list" id="dapps-list" data-test="dapps-list"><button class="dapps-list-row" type="button" data-key="smallpress.eth" data-connected="true" data-state="connected" data-test="dapps-list-row" title="smallpress.eth: Connected" aria-label="Small Press, Connected"><span class="dapps-icon-wrap"><span class="dapps-icon" aria-hidden="true"><img src="img/0967c5b58b11.png" alt=""></span><span class="dapps-badge" data-colour="purple" data-test="dapps-list-dot" role="img" aria-label="Connected"></span></span><span class="dapps-list-name">Small Press</span></button></div>
+                  </div>
+                </section>
+                <section class="dapps-section" data-section="log" id="dapps-log-section">
+                  <button type="button" class="dapps-section-header" aria-expanded="true" aria-controls="dapps-section-log" data-test="dapps-header-log">
+                    <span class="dapps-section-title">Session log</span>
+                    <svg class="dapps-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  <div class="dapps-section-body" id="dapps-section-log">
+                    
+                    <div class="dapps-term" id="dapps-term" role="log" aria-label="Session log">
+                      <button type="button" class="dapps-term-earlier" id="dapps-log-earlier" data-test="dapps-log-earlier" hidden="">› view previous session logs</button>
+                      <div class="dapps-log dlog" id="dapps-log" data-test="dapps-log"></div>
+                    </div>
+                  </div>
+                </section>
+                <section class="dapps-section" data-section="settings" id="dapps-settings">
+                  <button type="button" class="dapps-section-header" aria-expanded="false" aria-controls="dapps-section-settings" data-test="dapps-header-settings">
+                    <span class="dapps-section-title">Settings</span>
+                    <svg class="dapps-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  <div class="dapps-section-body" id="dapps-section-settings" hidden="">
+                    <div class="dapps-row">
+                      <span class="dapps-row-label">Agent can read shared files <button type="button" class="dapps-info" aria-expanded="false" aria-controls="dapps-note-agent" aria-label="About Freedom Agent and shared files" data-test="dapps-info-agent">i</button></span>
+                      <label class="toggle-switch"><input type="checkbox" id="dapps-toggle-agent-read" data-test="dapps-toggle-agent-read" aria-label="Agent can read shared files" style=""><span class="toggle-slider"></span></label>
+                    </div>
+                    <p class="dapps-note" id="dapps-note-agent" data-test="dapps-note-agent" hidden="">If allowed, Freedom Agent can list and read all dApp files marked <code>shared</code>. It can never directly access a dApp’s private files or Safe. Whatever actions it performs are recorded in the session log.</p>
+                    <div class="dapps-row">
+                      <span class="dapps-row-label">Agent can add shared files <button type="button" class="dapps-info" aria-expanded="false" aria-controls="dapps-note-agent-add" aria-label="About files Freedom Agent adds" data-test="dapps-info-agent-add">i</button></span>
+                      <label class="toggle-switch"><input type="checkbox" id="dapps-toggle-agent-add" data-test="dapps-toggle-agent-add" aria-label="Agent can add shared files" style=""><span class="toggle-slider"></span></label>
+                    </div>
+                    <p class="dapps-note" id="dapps-note-agent-add" data-test="dapps-note-agent-add" hidden="">Files added by the agent are given the <code>agent</code> author tag, and can be managed on the <a href="#" class="dapps-note-link" id="dapps-note-files-link" data-test="dapps-note-files-link">freedom://files</a> page.</p>
+                    
+                    <div class="dapps-row">
+                      <span class="dapps-row-label">Total dApp storage</span>
+                      <span id="dapps-pool-cap-slot"><select class="dapps-select" id="dapps-pool-cap" data-test="dapps-pool-cap"><option value="4294967296">4 GB</option><option value="8589934592" selected="">8 GB</option><option value="17179869184">16 GB</option><option value="34359738368">32 GB</option></select></span>
+                    </div>
+                    
+                    <div class="dapps-row">
+                      <span class="dapps-row-label">Dismissed messages</span>
+                      <button type="button" class="dapps-btn small" id="dapps-restore-notes" data-test="dapps-restore-notes">Restore</button>
+                    </div>
+                  </div>
+                </section>
+                <section class="dapps-section" data-section="developer" id="dapps-developer">
+                  
+                  <button type="button" class="dapps-section-header" aria-expanded="false" aria-controls="dapps-section-developer" data-test="dapps-dev-group">
+                    <span class="dapps-section-title">Developer settings</span>
+                    <span class="dapps-dev-tag" id="dapps-dev-on-tag" data-test="dapps-dev-on-tag" title="The development realm is on" hidden="">DEV</span>
+                    <svg class="dapps-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  <div class="dapps-section-body" id="dapps-section-developer" hidden="">
+                    <div class="dapps-row">
+                      <span class="dapps-row-label">Development realm <button type="button" class="dapps-info" aria-expanded="false" aria-controls="dapps-note-dev" aria-label="About the development realm" data-test="dapps-info-dev">i</button></span>
+                      <label class="toggle-switch"><input type="checkbox" id="dapps-toggle-dev" data-test="dapps-toggle-dev" aria-label="Development realm" style=""><span class="toggle-slider"></span></label>
+                    </div>
+                    <p class="dapps-note" id="dapps-note-dev" data-test="dapps-note-dev" hidden="">Admits <code>http://&lt;label&gt;.localhost:&lt;port&gt;</code> pages as dApps, keyed <code>dev:&lt;label&gt;:&lt;port&gt;</code>, with their own data.</p>
+                    <div class="dapps-row" id="dapps-dev-row" data-test="dapps-dev-row" hidden="">
+                      <span class="dapps-row-label" id="dapps-dev-figures" data-test="dapps-dev-figures">0 dev dApps · 0 B</span>
+                      <button type="button" class="dapps-btn danger" id="dapps-wipe-dev" data-test="dapps-wipe-dev">Wipe dev data</button>
+                    </div>
+                  </div>
+                </section>
+                </div>
+              </div>
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            <div id="sidebar-dapp-sheet" class="sidebar-subscreen sidebar-modal" data-test="dapp-sheet" data-kind="sheet">
+              <div class="subscreen-header" data-back="dapp-sheet-back" data-title="Add dApp" data-title-id="dapp-sheet-title"><button type="button" class="subscreen-back-btn" id="dapp-sheet-back" data-test="dapp-sheet-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span>Back</span></button><h3 class="subscreen-title" id="dapp-sheet-title">Permissions update</h3></div>
+              
+              <div class="subscreen-content dapps-sheet-content">
+                <div class="dapps-who" id="dapp-sheet-who">
+                  <div class="dapps-who-id">
+                  <span class="dapps-icon" id="dapp-sheet-icon" aria-hidden="true"><img src="img/0967c5b58b11.png" alt=""></span>
+                  <div class="dapps-who-text">
+                    <span class="dapps-who-name">
+                      <span id="dapp-sheet-name" data-test="dapp-sheet-name" title="The dApp's own words">Small Press</span>
+                      <span class="dapps-dev-tag" id="dapp-sheet-dev" data-test="dapp-sheet-dev" hidden="">DEV</span>
+                    </span>
+                    <span class="dapps-who-key">
+                      <span id="dapp-sheet-key" data-test="dapp-sheet-key" title="smallpress.eth">smallpress.eth</span>
+                      <button type="button" class="dapps-iconbtn" id="dapp-sheet-copy" data-test="dapp-sheet-copy" aria-label="Copy key" title="Copy the full key">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                          <path d="M5 15V6a2 2 0 0 1 2-2h9"></path>
+                        </svg>
+                      </button>
+                    </span>
+                    <span class="dapps-tags" id="dapp-sheet-tags" data-test="dapp-sheet-tags"><span class="dapps-tag" data-kind="version" data-test="dapp-sheet-version">v2.1.0</span><span class="dapps-tag" data-kind="signed" data-test="dapp-sheet-signing">signed</span></span>
+                  </div>
+                  </div>
+                  <span class="dapps-who-sub" id="dapp-sheet-sub" data-test="dapp-sheet-sub">is requesting additional permissions…</span>
+                </div>
+                <div class="dapps-sheet-body" id="dapp-sheet-body" data-test="dapp-sheet-body"><div class="dapps-sheet-heading"><span>Existing permissions</span></div><div class="dapps-perm-list" data-list="existing" data-test="dapp-sheet-list-existing"><div class="dapps-perm" data-id="files:own" data-test="dapp-sheet-row"><span class="dapps-provider" data-provider="files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Files</span><span class="dapps-perm-text"><span class="dapps-perm-label">Store files on this </span><span class="dapps-perm-tail">device<button class="dapps-info" type="button" aria-label="About this permission" aria-controls="dapps-sheet-note-2" aria-expanded="false" data-test="dapp-sheet-info-files:own">i</button></span></span><label class="toggle-switch dapps-switch"><input type="checkbox" role="switch" aria-label="Grant: Store files on this device" data-test="dapp-sheet-toggle-files:own" data-role="grant" style=""><span class="toggle-slider"></span></label><p class="dapps-note dapps-note-inline" id="dapps-sheet-note-2" hidden="">Allows this dApp to create and manage its own files. Files are <code>shared</code> (visible to your other dApps) unless the dApp marks them <code>private</code> (visible only to you).</p></div></div><div class="dapps-sheet-heading"><span>Requested permissions<span class="dapps-tag" data-kind="new">new</span></span></div><div class="dapps-perm-list" data-list="requested" data-test="dapp-sheet-list-requested"><div class="dapps-perm" data-id="swarm:publish" data-test="dapp-sheet-row"><span class="dapps-provider" data-provider="swarm"><img class="dapps-spec-icon" data-icon="swarm" src="img/3bfb55f7cf3a.svg" alt="" draggable="false">Swarm</span><span class="dapps-perm-text"><span class="dapps-perm-label">Publish from your </span><span class="dapps-perm-tail">node<button class="dapps-info" type="button" aria-label="About this permission" aria-controls="dapps-sheet-note-3" aria-expanded="false" data-test="dapp-sheet-info-swarm:publish">i</button></span></span><label class="toggle-switch dapps-switch"><input type="checkbox" role="switch" aria-label="Grant: Publish from your node" data-test="dapp-sheet-toggle-swarm:publish" data-role="grant" style="" checked=""><span class="toggle-slider"></span></label><span class="dapps-perm-why" title="The dApp's own words">Publishes a notebook you choose to share.</span><p class="dapps-note dapps-note-inline" id="dapps-sheet-note-3" hidden="">Allows this dApp to upload files to the Swarm network through your node. Spends your Swarm postage.</p></div><div class="dapps-perm" data-id="swarm:feeds" data-test="dapp-sheet-row"><span class="dapps-provider" data-provider="swarm"><img class="dapps-spec-icon" data-icon="swarm" src="img/3bfb55f7cf3a.svg" alt="" draggable="false">Swarm</span><span class="dapps-perm-text"><span class="dapps-perm-label">Create and update </span><span class="dapps-perm-tail">Feeds<button class="dapps-info" type="button" aria-label="About this permission" aria-controls="dapps-sheet-note-4" aria-expanded="true" data-test="dapp-sheet-info-swarm:feeds">i</button></span></span><label class="toggle-switch dapps-switch"><input type="checkbox" role="switch" aria-label="Grant: Create and update Feeds" data-test="dapp-sheet-toggle-swarm:feeds" data-role="grant" style="" checked=""><span class="toggle-slider"></span></label><span class="dapps-perm-why" title="The dApp's own words">Keeps one address for the latest version of a notebook.</span><p class="dapps-note dapps-note-inline" id="dapps-sheet-note-4">Allows this dApp to maintain an address that points to changing content. Spends your Swarm postage.</p></div></div><p class="dapps-note dismissible" data-note-id="permissions-settings" data-test="dapps-note-permissions-settings">You can update permissions at any time in this dApp’s settings.<button type="button" class="dapps-note-dismiss" data-test="dapps-note-dismiss" aria-label="Dismiss this message" title="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></p></div>
+                <div class="dapps-sheet-actions">
+                  <button type="button" class="dapps-sheet-btn" id="dapp-sheet-reject" data-test="dapp-sheet-reject" data-kind="plain">Decline</button>
+                  <button type="button" class="dapps-sheet-btn" id="dapp-sheet-approve" data-test="dapp-sheet-approve" data-kind="primary">Add</button>
+                </div>
+                <div class="dapps-sheet-after" id="dapp-sheet-after"></div>
+              </div>
+            </div>
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+          </div>
+        </div>
+      </aside></section></body>
+</html>

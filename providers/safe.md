@@ -239,13 +239,14 @@ deleted by revocation.
 
 ### 8.6 On remove
 
-`SPEC.md` §8.4 applies. The confirm names the bytes in the safe and offers an
-**export** first. On OK the safe and its index are unlinked. The safe is wiped
-at once even while the vault is locked: its blobs are its own and its index
-goes with them. A safe held from a previous build (§8.7) is named in the
-confirm, covered by the export and deleted with the dapp. A safe of the dapp's
-left unreadable by a change of identity (`SPEC.md` §6.11) is named in the
-confirm with its size, cannot be exported, and is deleted with the dapp too.
+`SPEC.md` §8.4 applies. The confirm names the keys and the bytes in the safe
+and sends the user to the details page to **export** first. On OK the safe and
+its index are unlinked. The safe is wiped at once even while the vault is
+locked: its blobs are its own and its index goes with them. A safe held from a
+previous build (§8.7) is named in the confirm, covered by the export and
+deleted with the dapp. A safe of the dapp's left unreadable by a change of
+identity (`SPEC.md` §6.11) is named in the confirm with its size ("Previous
+identity"), cannot be exported, and is deleted with the dapp too.
 
 **Export** writes a decrypted copy to a folder the user chooses: one file
 per key (a JSON value as JSON text, bytes as they are) and an `index.json`
@@ -273,19 +274,27 @@ and the manifest `why` beneath (`SPEC.md` §6.5).
 
 ### 9.2 Details page
 
-The **Safe** section (`SPEC.md` §10.4) MUST show:
+The **Safe** tile (`SPEC.md` §10.4) MUST show:
 
-- usage of 64 MB and the key count, through a lock too;
-- while the vault is unlocked, the list of keys with kind, size and date,
-  a **Delete** per key, **Delete all**, and **Export** (§8.6). Values are
-  not displayed: they are the dapp's own format, and the user reads them
-  by exporting;
-- while the vault is locked, **Unlock** in place of the list and of
-  **Export**; **Delete all** stays, since deleting narrows (`SPEC.md` §6.11);
-- the `safe:store` row with enabled and revoke;
+- usage and the key count, through a lock too, with the limits (64 MB,
+  1 000 keys) at least in a tooltip;
+- while the vault is unlocked, the list of keys with kind and size, the date
+  each last changed at least in a tooltip, a **Delete** per key, which asks
+  first, **Delete all**, and **Export** (§8.6). Values are not displayed: they
+  are the dapp's own format, and the user reads them by exporting. The tile
+  MAY offer to copy one value to the clipboard while the vault is unlocked:
+  the host writes it, the value is never drawn on the page nor handed to it,
+  and each copy is recorded in the session log with its size and without the
+  key's name (§9.5, `SPEC.md` §6.12);
+- while the vault is locked, **Unlock** in place of the list, of
+  **Export** and of **Delete all**: the user unlocks to delete, and
+  removing the dapp still deletes its safe through a lock (§8.6);
 - a previous build's safe, when a signing-key change left one (§8.7), and a
   safe left unreadable by a change of identity as one "from a previous
   identity" entry with its size and **Delete** (`SPEC.md` §6.11).
+
+The `safe:store` row, with its switch, is in the page's Permissions
+(`SPEC.md` §10.4).
 
 A user deletion raises `safe:changed` for the dapp's subscriptions.
 

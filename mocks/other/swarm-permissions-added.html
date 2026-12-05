@@ -1,0 +1,203 @@
+<!doctype html>
+<!-- docs/dapps-gallery: other/swarm-permissions-added. Dark as it stands; add data-theme="light" to <html> for light. -->
+<html lang="en" data-platform="darwin">
+<head>
+<meta charset="utf-8">
+<title>other/swarm-permissions-added: The Wallet tab’s Swarm Permissions for an added dApp: Managed in dApps and Open dApp details, in place of the switches, the identity and Disconnect</title>
+<meta name="dapps-gallery" content="{&quot;id&quot;:&quot;other/swarm-permissions-added&quot;,&quot;surface&quot;:&quot;other&quot;,&quot;state&quot;:&quot;swarm-permissions-added&quot;,&quot;title&quot;:&quot;The Wallet tab’s Swarm Permissions for an added dApp: Managed in dApps and Open dApp details, in place of the switches, the identity and Disconnect&quot;,&quot;reach&quot;:&quot;A profile with a wallet vault, unlocked. Add Small Press (files:own, swarm:publish, swarm:feeds) and keep its tab in front. On the sidebar’s Wallet tab click “Publishing via Swarm”.&quot;,&quot;files&quot;:{&quot;dark&quot;:&quot;other/swarm-permissions-added.dark.png&quot;,&quot;light&quot;:&quot;other/swarm-permissions-added.light.png&quot;,&quot;html&quot;:&quot;other/swarm-permissions-added.html&quot;},&quot;size&quot;:[320,712],&quot;spec&quot;:[&quot;SPEC §10.6&quot;,&quot;providers/swarm.md §4&quot;],&quot;rows&quot;:[],&quot;own&quot;:[&quot;swarm-perms-dapp-section&quot;],&quot;order&quot;:&quot;90-other:01:002&quot;}">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/styles/sidebar.css">
+<style data-gallery>
+html, body { margin: 0 !important; padding: 0 !important; }
+body { display: block !important; position: static !important; width: auto !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+body { background: rgb(60, 60, 60) !important; }
+html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
+[data-gallery-ancestor] { display: contents !important; }
+[data-gallery-container] { display: block !important; position: static !important; float: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; width: var(--gallery-width) !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important; background: none !important; box-shadow: none !important; transform: none !important; }
+[data-gallery-root] { box-sizing: border-box !important; position: relative !important; inset: auto !important; float: none !important; flex: none !important; margin: 0 !important; transform: none !important; width: 320px !important; height: 712px !important; min-width: 0 !important; max-width: none !important; min-height: 0 !important; max-height: none !important; }
+</style>
+</head>
+<body class="platform-mac" style="--agent-floating-panel-height: 692px; --download-shelf-height: 0px;"><section class="app-body" data-gallery-ancestor><aside id="sidebar" class="sidebar" data-gallery-scroll="1,0" data-gallery-root="">
+        <div class="sidebar-inner">
+          <div class="sidebar-header">
+            <div class="sidebar-tabs">
+              <button type="button" class="sidebar-tab active" data-tab="wallet">Wallet</button>
+              <button type="button" class="sidebar-tab" data-tab="nodes">Nodes</button>
+              <button type="button" class="sidebar-tab" data-tab="dapps" data-test="sidebar-tab-dapps">dApps</button>
+              <button type="button" class="sidebar-tab" data-tab="settings">Settings</button>
+            </div>
+            <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close sidebar" title="">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"></path>
+                <path d="M6 6 18 18"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="sidebar-content">
+            
+            
+
+            
+            
+
+            
+            
+              
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            <div id="sidebar-swarm-permissions" class="sidebar-subscreen">
+              <div class="subscreen-header" data-back="swarm-perms-back" data-title="Swarm Permissions"><button type="button" class="subscreen-back-btn" id="swarm-perms-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span>Back</span></button><h3 class="subscreen-title">Swarm Permissions</h3></div>
+              <div class="subscreen-content">
+                <div class="perms-site" id="swarm-perms-site">smallpress.eth</div>
+                <div class="perms-section" id="swarm-perms-dapp-section" data-test="swarm-perms-dapp-section">
+                  <div class="perms-section-header">Managed in dApps</div>
+                  <p class="dapps-help">
+                    <span id="swarm-perms-dapp-name">Small Press</span> is an added dApp. Its Swarm access, along with
+                    everything else it was granted, is managed on its details page.
+                  </p>
+                  <button type="button" class="dapps-link-btn" id="swarm-perms-dapp-open" data-test="swarm-perms-dapp-open">Open dApp details</button>
+                </div>
+                <div class="perms-section hidden" data-dapp-managed="hide">
+                  <div class="perms-toggle-row">
+                    <span class="perms-label">Auto-approve publishes</span>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="swarm-perms-publish-toggle" style="">
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="perms-toggle-row">
+                    <span class="perms-label">Auto-approve feed operations</span>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="swarm-perms-feeds-toggle" style="">
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="perms-toggle-row">
+                    <span class="perms-label">Auto-approve publisher signing</span>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="swarm-perms-signing-toggle" style="">
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="perms-toggle-row">
+                    <span class="perms-label">Messaging access</span>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="swarm-perms-messaging-toggle" style="">
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                </div>
+                <div class="perms-section hidden" id="swarm-perms-manifest-section" data-dapp-managed="hide">
+                  <div class="perms-section-header">Declared by app</div>
+                  <div id="swarm-perms-manifest-list"></div>
+                </div>
+                <div class="perms-section hidden" id="swarm-perms-identity-section" data-dapp-managed="hide">
+                  <div class="perms-section-header">Publisher identity</div>
+                  <div id="swarm-perms-identity-selector"></div>
+                  <div class="publisher-identity-note hidden" id="swarm-perms-identity-note"></div>
+                </div>
+                <div class="perms-actions hidden" data-dapp-managed="hide">
+                  <button type="button" class="perms-disconnect-btn" id="swarm-perms-disconnect">
+                    Disconnect
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            
+            
+
+            
+            
+          </div>
+        </div>
+      </aside></section></body>
+<script data-gallery>for (const n of document.querySelectorAll('[data-gallery-scroll]')) { const [x, y] = n.dataset.galleryScroll.split(','); n.scrollLeft = Number(x); n.scrollTop = Number(y); }</script>
+</html>
