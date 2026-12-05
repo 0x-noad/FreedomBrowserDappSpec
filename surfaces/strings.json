@@ -1480,9 +1480,13 @@
     {
      "test": "tab-dapps",
      "as": "text"
+    },
+    {
+     "test": "dapps-pool-cap",
+     "as": "accessible name"
     }
    ],
-   "when": "the third row of Settings, beside the list of figures"
+   "when": "the third row of Settings, beside the list of figures, and that list’s accessible name"
   },
   {
    "id": "pane.settings.storage.custom",
@@ -3922,7 +3926,7 @@
      "as": "tooltip"
     }
    ],
-   "when": "a date and time, on every surface and in every tooltip: the day, the month’s first three letters, the year and the 24-hour clock (“2 Nov 2026 09:30”), the same on every computer whatever the system’s language. Where the day is plain from the place the time stands alone (“09:33”, `log.row.time`); a line of another day than its session’s has the day and month before the time (“2 Nov, 09:33”); a date alone is the day and month, with the year once it is another year’s (“2 Nov”, `files.added`)"
+   "when": "a date and time, on every surface and in every tooltip: the day, the month’s first three letters, the year and the 24-hour clock (“2 Nov 2026 09:30”), the same on every computer whatever the system’s language. Where the day is plain from the place the time stands alone (“09:33”, `log.row.time`); a line of another day than its session’s has the day and month before the time (`log.row.time.other-day`); a date alone is the day and month, with the year once it is another year’s (“2 Nov”, `files.added`)"
   },
   {
    "id": "format.key",
@@ -9010,7 +9014,7 @@
      "as": "text"
     }
    ],
-   "when": "a line of the log: a dApp was removed by the Remove dApp sheet that Remove… on Signing key changed raises, its shared files kept"
+   "when": "a line of the log: a dApp was removed by the Remove dApp sheet while its signing-key warning waited unanswered, its shared files kept"
   },
   {
    "id": "log.line.dapp-removed.key-change.removed",
@@ -9595,7 +9599,22 @@
      "as": "text"
     }
    ],
-   "when": "a line of the log: files were deleted on freedom://files: “Deleted 1 file”, with “ from {dapp}” when they were one dApp’s; several such lines in a row fold into “Deleted files (×{count})”, with “ from {dapp}” before the count in the same case"
+   "when": "a line of the log: files were deleted on freedom://files: “Deleted 1 file”, with “ from {dapp}” when they were one dApp’s; several such lines in a row fold into “Deleted files (×{count})”, with “ from {dapp}” before the count in the same case. A previous build’s file has a line of its own kind (`log.line.files-deleted.previous-build`)"
+  },
+  {
+   "id": "log.line.files-deleted.previous-build",
+   "text": "Deleted {count} files from {dapp} (previous build)",
+   "surface": [
+    "pane",
+    "log"
+   ],
+   "where": [
+    {
+     "test": "dlog-row-head",
+     "as": "text"
+    }
+   ],
+   "when": "a line of the log: a file a previous build of a dApp left was deleted on freedom://files: “Deleted 1 file from {dapp} (previous build)”; several such lines in a row for one dApp fold into “Deleted files from {dapp} (previous build) (×{count})”, and never with the deletes of the dApp’s own files"
   },
   {
    "id": "log.line.files-added",
@@ -10175,6 +10194,22 @@
     }
    ],
    "when": "the first column of a line: when, by the 24-hour clock"
+  },
+  {
+   "id": "log.row.time.other-day",
+   "text": "{day} {month}, {hours}:{minutes}",
+   "surface": [
+    "pane",
+    "details",
+    "log"
+   ],
+   "where": [
+    {
+     "test": "dlog-row-head",
+     "as": "text"
+    }
+   ],
+   "when": "the first column of a line of another day than its session’s start: the day and the month’s first three letters before the time (“3 Nov, 00:33”)"
   },
   {
    "id": "log.row.user",
@@ -14331,17 +14366,17 @@
   },
   {
    "id": "prompt.per-call.radicle.unseed.infoWhenSeededByHand",
-   "text": "You seeded this repository yourself, so unseeding it always asks.",
+   "text": "This dApp did not seed this repository, so unseeding it always asks.",
    "surface": [
     "prompt-per-call"
    ],
    "where": [],
-   "when": "added to the Action’s (i) when the user seeded the repository by hand, on the per-call prompt for radicle_unseed",
+   "when": "added to the Action’s (i) when the dApp did not seed the repository (the user seeded it by hand, or another dApp did), on the per-call prompt for radicle_unseed",
    "registry": "prompts[22].infoWhenSeededByHand"
   },
   {
    "id": "prompt.per-call.radicle.unseed.info.seededByHand",
-   "text": "Your node stops sharing this repository and stops fetching its updates. You seeded this repository yourself, so unseeding it always asks.",
+   "text": "Your node stops sharing this repository and stops fetching its updates. This dApp did not seed this repository, so unseeding it always asks.",
    "surface": [
     "prompt-per-call"
    ],
@@ -14351,7 +14386,7 @@
      "as": "text"
     }
    ],
-   "when": "under the Action, once its (i) is clicked, when the user seeded the repository by hand: the two joined by a space, on the per-call prompt for radicle_unseed",
+   "when": "under the Action, once its (i) is clicked, when the dApp did not seed the repository (the user seeded it by hand, or another dApp did): the two joined by a space, on the per-call prompt for radicle_unseed",
    "registry": "prompts[22].info + prompts[22].infoWhenSeededByHand"
   },
   {

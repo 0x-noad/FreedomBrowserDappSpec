@@ -248,10 +248,11 @@ private window it shows neither the tab bar nor the dApps pane;
 One more of the host's screens carries words the reference
 implementation added. A site without a record keeps the host's own
 screen for a Radicle unseed (`providers/radicle.md` §9.5); when the
-repository is not one that site seeded, its line ends "(you seeded this
-yourself)" and the screen is shown whatever the site's auto-approve
-says. The words are not in the catalogue and no reference page holds
-the screen: it is the host's, and no host need show them.
+repository is not one that site seeded, its line says so and the screen
+is shown whatever the site's auto-approve says, as the prompt of an
+added dApp is (`prompts.md` §3.2). The words are not in the catalogue
+and no reference page holds the screen: it is the host's, and no host
+need show them.
 
 The reference implementation shows nothing of the dApps work in any
 other place: no entry in the application's menu or in a page's menu,

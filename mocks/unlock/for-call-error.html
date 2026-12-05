@@ -3,8 +3,8 @@
 <html lang="en" data-platform="darwin">
 <head>
 <meta charset="utf-8">
-<title>unlock/for-call-error: Unlock with its error line under the field, after an unlock that was refused</title>
-<meta name="dapps-gallery" content="{&quot;id&quot;:&quot;unlock/for-call-error&quot;,&quot;surface&quot;:&quot;unlock&quot;,&quot;state&quot;:&quot;for-call-error&quot;,&quot;title&quot;:&quot;Unlock with its error line under the field, after an unlock that was refused&quot;,&quot;reach&quot;:&quot;Field Notes, added with all nine permissions, open in the tab. The identity was unlocked once this session and is locked again (set from the main process). The dApp calls dapp.safe.get. Type a password; click Unlock.&quot;,&quot;files&quot;:{&quot;dark&quot;:&quot;unlock/for-call-error.dark.png&quot;,&quot;light&quot;:&quot;unlock/for-call-error.light.png&quot;,&quot;html&quot;:&quot;unlock/for-call-error.html&quot;},&quot;size&quot;:[320,712],&quot;spec&quot;:[&quot;SPEC §6.11&quot;,&quot;SPEC §10.7&quot;],&quot;rows&quot;:[],&quot;variantOf&quot;:&quot;unlock/for-call&quot;,&quot;note&quot;:&quot;The line is the host’s own answer to the attempt. The gallery’s profile has no vault file, so it reads “No vault found. Create one first.”; with a vault and a wrong password it is the host’s “Incorrect password” line.&quot;,&quot;order&quot;:&quot;40-prompts:05:001&quot;}">
+<title>unlock/for-call-error: Unlock with its error line under the field, after a wrong password</title>
+<meta name="dapps-gallery" content="{&quot;id&quot;:&quot;unlock/for-call-error&quot;,&quot;surface&quot;:&quot;unlock&quot;,&quot;state&quot;:&quot;for-call-error&quot;,&quot;title&quot;:&quot;Unlock with its error line under the field, after a wrong password&quot;,&quot;reach&quot;:&quot;Field Notes, added with all nine permissions, open in the tab. The identity was unlocked once this session and is locked again (set from the main process). The dApp calls dapp.safe.get. Type a wrong password; click Unlock.&quot;,&quot;files&quot;:{&quot;dark&quot;:&quot;unlock/for-call-error.dark.png&quot;,&quot;light&quot;:&quot;unlock/for-call-error.light.png&quot;,&quot;html&quot;:&quot;unlock/for-call-error.html&quot;},&quot;size&quot;:[320,712],&quot;spec&quot;:[&quot;SPEC §6.11&quot;,&quot;SPEC §10.7&quot;],&quot;rows&quot;:[],&quot;variantOf&quot;:&quot;unlock/for-call&quot;,&quot;note&quot;:&quot;The line is the host’s own answer to the attempt. The gallery’s profile has no vault file, so the vault’s answer to a wrong password, “Incorrect password”, is given from the main process; with no vault file the host says “No vault found. Create one first.”.&quot;,&quot;order&quot;:&quot;40-prompts:05:001&quot;}">
 <link rel="stylesheet" href="../css/styles.css">
 <link rel="stylesheet" href="../css/styles/sidebar.css">
 <style data-gallery>
@@ -109,12 +109,12 @@ html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
                 </section>
                 <section class="dapps-section" data-section="log" id="dapps-log-section">
                   <button type="button" class="dapps-section-header" aria-expanded="true" aria-controls="dapps-section-log" data-test="dapps-header-log">
-                    <span class="dapps-section-title">Session log</span>
+                    <span class="dapps-section-title">Activity log</span>
                     <svg class="dapps-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
                   </button>
                   <div class="dapps-section-body" id="dapps-section-log">
                     
-                    <div class="dapps-term" id="dapps-term" role="log" aria-label="Session log">
+                    <div class="dapps-term" id="dapps-term" role="log" aria-label="Activity log">
                       <button type="button" class="dapps-term-earlier" id="dapps-log-earlier" data-test="dapps-log-earlier" hidden="">› view previous session logs</button>
                       <div class="dapps-log dlog" id="dapps-log" data-test="dapps-log"></div>
                     </div>
@@ -130,7 +130,7 @@ html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
                       <span class="dapps-row-label">Agent can read shared files <button type="button" class="dapps-info" aria-expanded="false" aria-controls="dapps-note-agent" aria-label="About Freedom Agent and shared files" data-test="dapps-info-agent">i</button></span>
                       <label class="toggle-switch"><input type="checkbox" id="dapps-toggle-agent-read" data-test="dapps-toggle-agent-read" aria-label="Agent can read shared files" style=""><span class="toggle-slider"></span></label>
                     </div>
-                    <p class="dapps-note" id="dapps-note-agent" data-test="dapps-note-agent" hidden="">If allowed, Freedom Agent can list and read all dApp files marked <code>shared</code>. It can never directly access a dApp’s private files or Safe. Whatever actions it performs are recorded in the session log.</p>
+                    <p class="dapps-note" id="dapps-note-agent" data-test="dapps-note-agent" hidden="">If allowed, Freedom Agent can list and read all dApp files marked <code>shared</code>. It can never directly access a dApp’s private files or Safe. Whatever actions it performs are recorded in the activity log.</p>
                     <div class="dapps-row">
                       <span class="dapps-row-label">Agent can add shared files <button type="button" class="dapps-info" aria-expanded="false" aria-controls="dapps-note-agent-add" aria-label="About files Freedom Agent adds" data-test="dapps-info-agent-add">i</button></span>
                       <label class="toggle-switch"><input type="checkbox" id="dapps-toggle-agent-add" data-test="dapps-toggle-agent-add" aria-label="Agent can add shared files" style=""><span class="toggle-slider"></span></label>
@@ -139,7 +139,7 @@ html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
                     
                     <div class="dapps-row">
                       <span class="dapps-row-label">Total dApp storage</span>
-                      <span id="dapps-pool-cap-slot"><select class="dapps-select" id="dapps-pool-cap" data-test="dapps-pool-cap"><option value="4294967296">4 GB</option><option value="8589934592" selected="">8 GB</option><option value="17179869184">16 GB</option><option value="34359738368">32 GB</option></select></span>
+                      <span id="dapps-pool-cap-slot"><select class="dapps-select" id="dapps-pool-cap" data-test="dapps-pool-cap" aria-label="Total dApp storage"><option value="4294967296">4 GB</option><option value="8589934592" selected="">8 GB</option><option value="17179869184">16 GB</option><option value="34359738368">32 GB</option></select></span>
                     </div>
                     
                     <div class="dapps-row">
@@ -272,7 +272,7 @@ html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
                   </div>
                   <span class="dapps-who-sub" id="dapp-sheet-sub" data-test="dapp-sheet-sub" hidden=""></span>
                 </div>
-                <div class="dapps-sheet-body" id="dapp-sheet-body" data-test="dapp-sheet-body"><div class="dapps-origin"><span class="dapps-icon" aria-hidden="true"><img src="img/8e7d758bf0b1.png" alt=""></span><div class="dapps-origin-title">Unlock your identity</div><div class="dapps-origin-sub" data-test="dapp-unlock-for" title="fieldnotes.eth">for fieldnotes.eth</div></div><button class="dapps-wide-btn" type="button" data-test="dapp-unlock-touchid" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v3a8 8 0 0 1-1 4"></path><path d="M8 11a4 4 0 0 1 8 0v1a12 12 0 0 1-1 5"></path><path d="M5 9a7 7 0 0 1 14 0v2"></path><path d="M5 13v-1"></path><path d="M19 15a16 16 0 0 1-1 4"></path></svg>Unlock with Touch ID</button><div class="dapps-or" hidden="">or</div><input type="password" class="dapps-input" id="dapp-unlock-password" data-test="dapp-unlock-password" placeholder="Password" autocomplete="off" aria-label="Password" style="" value="not the password"><p class="dapps-unlock-error" data-test="dapp-unlock-error">No vault found. Create one first.</p></div>
+                <div class="dapps-sheet-body" id="dapp-sheet-body" data-test="dapp-sheet-body"><div class="dapps-origin"><span class="dapps-icon" aria-hidden="true"><img src="img/8e7d758bf0b1.png" alt=""></span><div class="dapps-origin-title">Unlock your identity</div><div class="dapps-origin-sub" data-test="dapp-unlock-for" title="fieldnotes.eth">for fieldnotes.eth</div></div><button class="dapps-wide-btn" type="button" data-test="dapp-unlock-touchid" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v3a8 8 0 0 1-1 4"></path><path d="M8 11a4 4 0 0 1 8 0v1a12 12 0 0 1-1 5"></path><path d="M5 9a7 7 0 0 1 14 0v2"></path><path d="M5 13v-1"></path><path d="M19 15a16 16 0 0 1-1 4"></path></svg>Unlock with Touch ID</button><div class="dapps-or" hidden="">or</div><input type="password" class="dapps-input" id="dapp-unlock-password" data-test="dapp-unlock-password" placeholder="Password" autocomplete="off" aria-label="Password" style="" value="not the password"><p class="dapps-unlock-error" data-test="dapp-unlock-error">Incorrect password</p></div>
                 <div class="dapps-sheet-actions">
                   <button type="button" class="dapps-sheet-btn" id="dapp-sheet-reject" data-test="dapp-sheet-reject" data-kind="plain">Cancel</button>
                   <button type="button" class="dapps-sheet-btn" id="dapp-sheet-approve" data-test="dapp-sheet-approve" data-kind="primary">Unlock</button>

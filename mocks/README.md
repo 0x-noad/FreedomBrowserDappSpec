@@ -20,8 +20,8 @@ Open [index.html](index.html) to page through it.
 | `strings.json` | The message catalogue: every string these surfaces can show, with `{braces}` for what the code fills in, where it is drawn, when, and its source. `registry` marks a string that comes from the specification’s `registry.json`. |
 | `controls.json` | Every control by its `data-test`: what it does, whether it asks for the unlock, what it confirms, what it logs, when it is hidden or disabled. |
 
-249 states, of: `indicator/` (16), `pane/` (34), `sheet-consent/` (22), `sheet-update/` (19), `sheet-update-failed/` (4), `sheet-key-change/` (5), `sheet-remove/` (6), `prompt-per-call/` (27), `prompt-custody/` (21), `prompt-storage/` (5), `unlock/` (7), `launcher/` (6), `details/` (22), `files/` (29), `log/` (18), `other/` (8).
-The Session log’s line formats are in strings.json as `log.line.*`, one
+251 states, of: `indicator/` (16), `pane/` (34), `sheet-consent/` (22), `sheet-update/` (19), `sheet-update-failed/` (4), `sheet-key-change/` (5), `sheet-remove/` (6), `prompt-per-call/` (27), `prompt-custody/` (21), `prompt-storage/` (5), `unlock/` (7), `launcher/` (6), `details/` (22), `files/` (29), `log/` (20), `other/` (8).
+The Activity log’s line formats are in strings.json as `log.line.*`, one
 entry per action phrase.
 
 ## How it is made
@@ -56,11 +56,11 @@ strings.json and controls.json cover the dApps part and the state’s `note`
 says which part that is.
 
 Three things in a saved page are not as the app held them, so that two runs
-save the same page: a session’s id (`data-session` in the Session log) ends
+save the same page: a session’s id (`data-session` in the Activity log) ends
 in six characters drawn at random, saved as `000000` (and so in a visit’s
 `data-visit` on the details page); the address bar’s
 closed list of suggestions is saved empty; and under a sheet the pane’s
-Session log, which is not on screen, is saved without its rows. A screenshot
+Activity log, which is not on screen, is saved without its rows. A screenshot
 that differs from the last run’s in no more than 16 pixels (not counting a
 difference of a shade or two) is not written again, as long as its saved
 page is the last run’s too.

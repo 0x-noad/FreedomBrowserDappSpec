@@ -77,9 +77,9 @@ html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
                     <span class="dapps-dot" id="dapps-banner-dot" aria-hidden="true"></span>
                     <div class="dapps-banner-text">
                       <span class="dapps-banner-label" id="dapps-banner-state" data-test="dapps-banner-label">Error reading this dApp</span>
-                      <span class="dapps-banner-help" id="dapps-banner-help" data-test="dapps-banner-help" hidden=""></span>
+                      <span class="dapps-banner-help" id="dapps-banner-help" data-test="dapps-banner-help">Review the update that failed.</span>
                     </div>
-                    <button type="button" class="dapps-go" id="dapps-banner-go" data-test="dapps-banner-go" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></button>
+                    <button type="button" class="dapps-go" id="dapps-banner-go" data-test="dapps-banner-go" aria-label="Review" title="Review" data-action="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></button>
                   </div>
                 </section>
                 
@@ -109,12 +109,12 @@ html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
                 </section>
                 <section class="dapps-section" data-section="log" id="dapps-log-section">
                   <button type="button" class="dapps-section-header" aria-expanded="true" aria-controls="dapps-section-log" data-test="dapps-header-log">
-                    <span class="dapps-section-title">Session log</span>
+                    <span class="dapps-section-title">Activity log</span>
                     <svg class="dapps-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
                   </button>
                   <div class="dapps-section-body" id="dapps-section-log">
                     
-                    <div class="dapps-term" id="dapps-term" role="log" aria-label="Session log" data-gallery-scroll="0,71">
+                    <div class="dapps-term" id="dapps-term" role="log" aria-label="Activity log" data-gallery-scroll="0,71">
                       <button type="button" class="dapps-term-earlier" id="dapps-log-earlier" data-test="dapps-log-earlier" hidden="">› view previous session logs</button>
                       <div class="dapps-log dlog" id="dapps-log" data-test="dapps-log"></div>
                     </div>
@@ -130,7 +130,7 @@ html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
                       <span class="dapps-row-label">Agent can read shared files <button type="button" class="dapps-info" aria-expanded="false" aria-controls="dapps-note-agent" aria-label="About Freedom Agent and shared files" data-test="dapps-info-agent">i</button></span>
                       <label class="toggle-switch"><input type="checkbox" id="dapps-toggle-agent-read" data-test="dapps-toggle-agent-read" aria-label="Agent can read shared files" style=""><span class="toggle-slider"></span></label>
                     </div>
-                    <p class="dapps-note" id="dapps-note-agent" data-test="dapps-note-agent" hidden="">If allowed, Freedom Agent can list and read all dApp files marked <code>shared</code>. It can never directly access a dApp’s private files or Safe. Whatever actions it performs are recorded in the session log.</p>
+                    <p class="dapps-note" id="dapps-note-agent" data-test="dapps-note-agent" hidden="">If allowed, Freedom Agent can list and read all dApp files marked <code>shared</code>. It can never directly access a dApp’s private files or Safe. Whatever actions it performs are recorded in the activity log.</p>
                     <div class="dapps-row">
                       <span class="dapps-row-label">Agent can add shared files <button type="button" class="dapps-info" aria-expanded="false" aria-controls="dapps-note-agent-add" aria-label="About files Freedom Agent adds" data-test="dapps-info-agent-add">i</button></span>
                       <label class="toggle-switch"><input type="checkbox" id="dapps-toggle-agent-add" data-test="dapps-toggle-agent-add" aria-label="Agent can add shared files" style=""><span class="toggle-slider"></span></label>
@@ -139,7 +139,7 @@ html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
                     
                     <div class="dapps-row">
                       <span class="dapps-row-label">Total dApp storage</span>
-                      <span id="dapps-pool-cap-slot"><select class="dapps-select" id="dapps-pool-cap" data-test="dapps-pool-cap"><option value="4294967296">4 GB</option><option value="8589934592" selected="">8 GB</option><option value="17179869184">16 GB</option><option value="34359738368">32 GB</option></select></span>
+                      <span id="dapps-pool-cap-slot"><select class="dapps-select" id="dapps-pool-cap" data-test="dapps-pool-cap" aria-label="Total dApp storage"><option value="4294967296">4 GB</option><option value="8589934592" selected="">8 GB</option><option value="17179869184">16 GB</option><option value="34359738368">32 GB</option></select></span>
                     </div>
                     
                     <div class="dapps-row">
@@ -274,8 +274,8 @@ html[data-theme='light'] body { background: rgb(255, 255, 255) !important; }
                 </div>
                 <div class="dapps-sheet-body" id="dapp-sheet-body" data-test="dapp-sheet-body"><div class="dapps-warn" data-kind="red" data-test="dapp-notice-error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg><span>This dApp was updated, but the new build’s manifest is invalid. The dApp is blocked until its author publishes a valid build.</span></div><div class="dapps-kv" data-test="dapp-notice-facts"><div class="dapps-kv-row action"><span class="dapps-kv-label"><span>Action</span></span><span class="dapps-kv-value"><span>Update dApp (failed)</span></span></div><div class="dapps-kv-row" data-test="dapp-notice-version"><span class="dapps-kv-label"><span>Version</span></span><span class="dapps-kv-value"><span>2.1.0 → unknown</span></span></div><div class="dapps-kv-row"><span class="dapps-kv-label"><span>Build</span><button class="dapps-info" type="button" aria-label="About the build" aria-controls="dapps-sheet-note-7" aria-expanded="false" data-test="dapp-notice-build-info">i</button></span><span class="dapps-kv-value"><span class="dapps-copyv"><span class="dapps-mono">bafy…hray</span><button class="dapps-iconbtn" type="button" data-test="dapp-notice-build-copy" aria-label="Copy build" title="Copy build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg></button></span></span><p class="dapps-note dapps-note-inline" id="dapps-sheet-note-7" hidden="">Was <code>ipfs:bafy…tfdi</code><button class="dapps-iconbtn" type="button" data-test="dapp-notice-build-was-copy" aria-label="Copy previous build" title="Copy previous build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg></button></p></div><div class="dapps-kv-row"><span class="dapps-kv-label"><span>Permissions</span></span><span class="dapps-kv-value"><span>Paused</span></span></div><div class="dapps-kv-row" data-test="dapp-notice-auto-approve"><span class="dapps-kv-label"><span>Auto-approve</span></span><span class="dapps-kv-value"><span>Revoked</span></span></div></div><div class="dapps-sheet-heading"><span>Validation errors</span></div><pre class="dapps-pre" data-test="dapp-notice-errors">colour: unknown field
 name: must not be empty
-why: required
-why: must be a string
+capabilities.files.own.why: required
+capabilities.swarm.publish.why: must be a string
 capabilities.swarm.everything: unknown capability</pre></div>
                 <div class="dapps-sheet-actions">
                   <button type="button" class="dapps-sheet-btn" id="dapp-sheet-reject" data-test="dapp-sheet-reject" data-kind="plain">Settings<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></button>

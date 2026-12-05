@@ -96,7 +96,7 @@ everything under it.
 | `prompt-custody/file-write-auto-info` | Write a file with the Auto-approve (i) open | [page](../mocks/prompt-custody/file-write-auto-info.html) | [dark](../mocks/prompt-custody/file-write-auto-info.dark.png), [light](../mocks/prompt-custody/file-write-auto-info.light.png) |
 | `prompt-custody/file-write-auto-info-whole` | Write a file with the Auto-approve (i) open (the whole sheet, on a window 900 px tall) | [page](../mocks/prompt-custody/file-write-auto-info-whole.html) | [dark](../mocks/prompt-custody/file-write-auto-info-whole.dark.png), [light](../mocks/prompt-custody/file-write-auto-info-whole.light.png) |
 | `prompt-custody/file-write-auto-on` | Write a file with Auto-approve switched on before Allow | [page](../mocks/prompt-custody/file-write-auto-on.html) | [dark](../mocks/prompt-custody/file-write-auto-on.dark.png), [light](../mocks/prompt-custody/file-write-auto-on.light.png) |
-| `prompt-custody/file-write-replaces` | Write a file over one it already has: the Replaces row, and the visibility as a change | [page](../mocks/prompt-custody/file-write-replaces.html) | [dark](../mocks/prompt-custody/file-write-replaces.dark.png), [light](../mocks/prompt-custody/file-write-replaces.light.png) |
+| `prompt-custody/file-write-replaces` | Write a file over one it already has: the Replaces row, and the new visibility’s mark alone | [page](../mocks/prompt-custody/file-write-replaces.html) | [dark](../mocks/prompt-custody/file-write-replaces.dark.png), [light](../mocks/prompt-custody/file-write-replaces.light.png) |
 | `prompt-custody/file-write-cut` | Write a file whose text is longer than the prompt shows: the first 2,000 characters and the caption | [page](../mocks/prompt-custody/file-write-cut.html) | [dark](../mocks/prompt-custody/file-write-cut.dark.png), [light](../mocks/prompt-custody/file-write-cut.light.png) |
 | `prompt-custody/file-write-cut-whole` | Write a file whose text is longer than the prompt shows: the first 2,000 characters and the caption (the whole sheet, on a window 1,000 px tall) | [page](../mocks/prompt-custody/file-write-cut-whole.html) | [dark](../mocks/prompt-custody/file-write-cut-whole.dark.png), [light](../mocks/prompt-custody/file-write-cut-whole.light.png) |
 | `prompt-custody/file-write-cut-bytes` | Write a long text file handed over as bytes: the caption has no total | [page](../mocks/prompt-custody/file-write-cut-bytes.html) | [dark](../mocks/prompt-custody/file-write-cut-bytes.dark.png), [light](../mocks/prompt-custody/file-write-cut-bytes.light.png) |
@@ -115,7 +115,7 @@ everything under it.
 | `prompt-storage/cap-16` | More storage with Total dApp storage at 16 GB: one more figure, the cap the last | [page](../mocks/prompt-storage/cap-16.html) | [dark](../mocks/prompt-storage/cap-16.dark.png), [light](../mocks/prompt-storage/cap-16.light.png) |
 | `prompt-storage/one` | More storage with one figure to pick, which is the cap | [page](../mocks/prompt-storage/one.html) | [dark](../mocks/prompt-storage/one.dark.png), [light](../mocks/prompt-storage/one.light.png) |
 | `unlock/for-call` | Unlock for a dApp’s call, password only: the dApp’s icon and “for <key>” | [page](../mocks/unlock/for-call.html) | [dark](../mocks/unlock/for-call.dark.png), [light](../mocks/unlock/for-call.light.png) |
-| `unlock/for-call-error` | Unlock with its error line under the field, after an unlock that was refused | [page](../mocks/unlock/for-call-error.html) | [dark](../mocks/unlock/for-call-error.dark.png), [light](../mocks/unlock/for-call-error.light.png) |
+| `unlock/for-call-error` | Unlock with its error line under the field, after a wrong password | [page](../mocks/unlock/for-call-error.html) | [dark](../mocks/unlock/for-call-error.dark.png), [light](../mocks/unlock/for-call-error.light.png) |
 | `unlock/for-call-touch-id` | Unlock for a dApp’s call where Touch ID is set up: its button, “or”, the password | [page](../mocks/unlock/for-call-touch-id.html) | [dark](../mocks/unlock/for-call-touch-id.dark.png), [light](../mocks/unlock/for-call-touch-id.light.png) |
 | `unlock/for-pane-touch-id` | Unlock raised by the unlock screen’s button, with Touch ID: a lock, no line under the title | [page](../mocks/unlock/for-pane-touch-id.html) | [dark](../mocks/unlock/for-pane-touch-id.dark.png), [light](../mocks/unlock/for-pane-touch-id.light.png) |
 | `unlock/for-control` | Unlock for one of the pane’s controls: a lock and what the unlock is for | [page](../mocks/unlock/for-control.html) | [dark](../mocks/unlock/for-control.dark.png), [light](../mocks/unlock/for-control.light.png) |
@@ -204,7 +204,7 @@ methods and Radicle for the `radicle_` ones.
 | `swarm_sendPss` | Confirm message | wants to send a message | Send a private message | Topic, Recipient, Targets, Size | none | `prompt.per-call.swarm.sendPss` | `capability.swarm:messaging.autoApproveInfo` |
 | `swarm_sendGsoc` | Confirm message | wants to send a message | Broadcast a message | Topic, Size | none | `prompt.per-call.swarm.sendGsoc` | `capability.swarm:messaging.autoApproveInfo` |
 | `radicle_seed` | Confirm seeding | wants to seed a repository | Seed a repository | Repository | none | `prompt.per-call.radicle.seed` | `capability.radicle:node.autoApproveInfo` |
-| `radicle_unseed` | Confirm unseeding | wants to unseed a repository | Unseed a repository | Repository | none | `prompt.per-call.radicle.unseed` | `capability.radicle:node.autoApproveInfo`; none for a repository the user seeded by hand |
+| `radicle_unseed` | Confirm unseeding | wants to unseed a repository | Unseed a repository | Repository | none | `prompt.per-call.radicle.unseed` | `capability.radicle:node.autoApproveInfo`; none for a repository the dApp did not seed |
 | `radicle_createIssue` | Confirm issue | wants to open an issue as you | Open an issue | Repository, Title, Labels | Description | `prompt.per-call.radicle.createIssue` | `capability.radicle:signing.autoApproveInfo` |
 | `radicle_commentIssue` | Confirm comment | wants to comment as you | Comment on an issue | Repository, Issue, In reply to | Comment | `prompt.per-call.radicle.commentIssue` | `capability.radicle:signing.autoApproveInfo` |
 | `radicle_editIssueState` | Confirm change | wants to change an issue as you | Change an issue's state | Repository, Issue, New state | none | `prompt.per-call.radicle.editIssueState` | `capability.radicle:signing.autoApproveInfo` |
@@ -213,9 +213,10 @@ methods and Radicle for the `radicle_` ones.
 
 Every Action but the last row's has an (i) line. The Auto-approve row is
 absent from all of them on a tab Freedom Agent holds, and from the
-prompt for unseeding a repository the user seeded by hand
-(`providers/radicle.md` §3). On that prompt the Action's (i) line is the
-two sentences of `prompt.per-call.radicle.unseed.info.seededByHand`.
+prompt for unseeding a repository the dApp did not seed, whether the
+user seeded it by hand or another dApp did (`providers/radicle.md`
+§3). On that prompt the Action's (i) line is the two sentences of
+`prompt.per-call.radicle.unseed.info.seededByHand`.
 
 **The values.**
 
@@ -433,7 +434,7 @@ confirm: a prompt is the confirmation.
 | `dapp-sheet-back` | Back (`sheet.back`) | On a prompt for a call: hides the prompt and answers nothing. The call goes on waiting, and `dapp-indicator` and **Show** (`dapps-banner-go`) bring the prompt back. On the unlock prompt it does what **Cancel** does | no | none | nothing | |
 | `dapp-percall-action-info` | "i"; accessible name "About this action" (`prompt.action.info-name`) | Shows the Action's (i) line under the row, or hides it again | no | none | nothing | absent on the prompt of a signed write the registry has no entry for, which has no line |
 | `dapp-percall-auto-info` | "i"; accessible name "About auto-approve" (`prompt.auto-approve.info-name`) | Shows the Auto-approve line under the row, or hides it again | no | none | nothing | absent with the Auto-approve row |
-| `dapp-percall-auto` | a switch; accessible name "Auto-approve" | Chooses whether **Allow** also sets Auto-approve for this permission of this dApp. It is off each time a prompt opens, and nothing happens until **Allow** | no | none | nothing itself | absent on a tab Freedom Agent holds, and on the prompt for unseeding a repository the user seeded by hand |
+| `dapp-percall-auto` | a switch; accessible name "Auto-approve" | Chooses whether **Allow** also sets Auto-approve for this permission of this dApp. It is off each time a prompt opens, and nothing happens until **Allow** | no | none | nothing itself | absent on a tab Freedom Agent holds, and on the prompt for unseeding a repository the dApp did not seed |
 | `dapp-percall-copy` | an icon; tooltip and accessible name "Copy the {label}" (`prompt.fact.copy`), the label being the row's, in lower case: "Copy the reference", "Copy the in reply to" | Copies the row's whole value. Its tooltip then reads "Copied" (`copied`) for a short time | no | none | nothing | present only after a value shown cut short |
 | `dapp-custody-action-info` | "i"; accessible name "What this prompt shows" (`prompt.custody.info-name`) on Safe write and Safe delete, "How long the answer holds" (`prompt.custody.read.info-name`) on Safe read | Shows the Action's (i) line under the row, or hides it again | no | none | nothing | absent on every Files prompt: no Files action has a line |
 | `dapp-custody-auto-info` | "i"; accessible name "About auto-approve" (`prompt.auto-approve.info-name`) | Shows the Auto-approve line under the row, or hides it again | no | none | nothing | absent with the Auto-approve row |
@@ -496,8 +497,12 @@ of the session log, "Held the tab, {count} prompts answered"
 - **On a tab Freedom Agent holds.** Every prompt has the line under its
   Action. A per-call prompt has no Auto-approve row. No storage prompt
   is raised there (`providers/files.md` §8.8).
-- **Unseeding a repository the user seeded by hand.** No Auto-approve
-  row, and the second sentence in the Action's (i) line.
+- **Unseeding a repository the dApp did not seed**
+  (`prompt-per-call/radicle-unseed-by-hand`). No Auto-approve row, and
+  the second sentence in the Action's (i) line, the same whether the
+  user seeded the repository by hand or another dApp did. The reference
+  pages predate the sentence: theirs reads "You seeded this repository
+  yourself, so unseeding it always asks."
 - **A signed write the registry has no entry for.** The last row of
   §3.2. No method of the registry raises it (`providers/radicle.md`
   §9.5); the reference page was made by asking for the prompt directly.
@@ -899,8 +904,8 @@ parameters that reached the host cannot fail to be.
 | `prompt.per-call.radicle.unseed.action` | Unseed a repository | text | the Action of the per-call prompt for radicle_unseed |
 | `prompt.per-call.radicle.unseed.info` | Your node stops sharing this repository and stops fetching its updates. | text | under the Action, once its (i) is clicked, on the per-call prompt for radicle_unseed |
 | `prompt.per-call.radicle.unseed.row.repository` | Repository | text | a row’s label on the per-call prompt for radicle_unseed |
-| `prompt.per-call.radicle.unseed.infoWhenSeededByHand` | You seeded this repository yourself, so unseeding it always asks. |  | added to the Action’s (i) when the user seeded the repository by hand, on the per-call prompt for radicle_unseed |
-| `prompt.per-call.radicle.unseed.info.seededByHand` | Your node stops sharing this repository and stops fetching its updates. You seeded this repository yourself, so unseeding it always asks. | text | under the Action, once its (i) is clicked, when the user seeded the repository by hand: the two joined by a space, on the per-call prompt for radicle_unseed |
+| `prompt.per-call.radicle.unseed.infoWhenSeededByHand` | This dApp did not seed this repository, so unseeding it always asks. |  | added to the Action’s (i) when the dApp did not seed the repository (the user seeded it by hand, or another dApp did), on the per-call prompt for radicle_unseed |
+| `prompt.per-call.radicle.unseed.info.seededByHand` | Your node stops sharing this repository and stops fetching its updates. This dApp did not seed this repository, so unseeding it always asks. | text | under the Action, once its (i) is clicked, when the dApp did not seed the repository (the user seeded it by hand, or another dApp did): the two joined by a space, on the per-call prompt for radicle_unseed |
 | `prompt.per-call.radicle.createIssue.title` | Confirm issue | text | the title of the per-call prompt for radicle_createIssue |
 | `prompt.per-call.radicle.createIssue.line` | wants to open an issue as you | text | the line under the header (drawn with “…” after it) of the per-call prompt for radicle_createIssue |
 | `prompt.per-call.radicle.createIssue.action` | Open an issue | text | the Action of the per-call prompt for radicle_createIssue |
@@ -944,5 +949,5 @@ parameters that reached the host cannot fail to be.
 <!-- generated:unreached prompts; do not edit, run tools/check-surfaces.py . --write -->
 | Not captured | What it is | Why |
 |---|---|---|
-| `unlock/touch-id-failed` | The unlock prompt’s error line after Touch ID fails (“Touch ID failed”, or the system’s own words). | It needs the system’s Touch ID sheet, which the harness cannot answer. The same line is captured after a refused password (unlock/for-call-error). |
+| `unlock/touch-id-failed` | The unlock prompt’s error line after Touch ID fails (“Touch ID failed”, or the system’s own words). | It needs the system’s Touch ID sheet, which the harness cannot answer. The same line is captured after a wrong password (unlock/for-call-error). |
 <!-- /generated:unreached -->

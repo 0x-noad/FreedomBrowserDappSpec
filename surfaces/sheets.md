@@ -37,9 +37,7 @@ pane's ([`pane.md`](pane.md), its §3.10). A sheet is reached:
   themselves. By **Review** in the pane's banner (`dapps-banner-go`),
   in the states Update waiting, Error reading this dApp and Signing
   key changed (`SPEC.md` §10.1), and by the indicator in the address
-  bar (`dapp-indicator`). The reference pages predate **Review** in
-  Error reading this dApp: there the indicator alone opens Update
-  failed ([`pane.md`](pane.md), its §3.5).
+  bar (`dapp-indicator`).
 - **Remove dApp**: by **Remove** on the dApp's details page
   (`dapp-remove`, [`details.md`](details.md)), and by **Remove…** on
   Signing key changed (§3.6).
@@ -84,7 +82,7 @@ control, which the prompts for a call share.
 | `sheet-consent/first-one` | Add dApp for a dApp asking for one permission | [page](../mocks/sheet-consent/first-one.html) | [dark](../mocks/sheet-consent/first-one.dark.png), [light](../mocks/sheet-consent/first-one.light.png) |
 | `sheet-consent/first-unsigned` | Add dApp for an unsigned dApp: the unsigned tag and the warning under the list | [page](../mocks/sheet-consent/first-unsigned.html) | [dark](../mocks/sheet-consent/first-unsigned.dark.png), [light](../mocks/sheet-consent/first-unsigned.light.png) |
 | `sheet-consent/first-monogram` | Add dApp for a dApp whose icon cannot be read: its monogram in the header | [page](../mocks/sheet-consent/first-monogram.html) | [dark](../mocks/sheet-consent/first-monogram.dark.png), [light](../mocks/sheet-consent/first-monogram.light.png) |
-| `sheet-consent/first-needs-newer` | Add dApp for a manifest that asks for a newer Freedom: marked, not blocked; a long key cut short | [page](../mocks/sheet-consent/first-needs-newer.html) | [dark](../mocks/sheet-consent/first-needs-newer.dark.png), [light](../mocks/sheet-consent/first-needs-newer.light.png) |
+| `sheet-consent/first-needs-newer` | Add dApp for a manifest that asks for a newer Freedom: marked, not blocked; a long key, whole | [page](../mocks/sheet-consent/first-needs-newer.html) | [dark](../mocks/sheet-consent/first-needs-newer.dark.png), [light](../mocks/sheet-consent/first-needs-newer.light.png) |
 | `sheet-consent/first-other-provider` | Add dApp for a manifest naming a provider this Freedom does not have: an Other row, off and locked | [page](../mocks/sheet-consent/first-other-provider.html) | [dark](../mocks/sheet-consent/first-other-provider.dark.png), [light](../mocks/sheet-consent/first-other-provider.light.png) |
 | `sheet-consent/first-other-provider-info` | The Other row’s (i) open | [page](../mocks/sheet-consent/first-other-provider-info.html) | [dark](../mocks/sheet-consent/first-other-provider-info.dark.png), [light](../mocks/sheet-consent/first-other-provider-info.light.png) |
 | `sheet-consent/first-dev` | Add dApp for a dev: dApp, signed: the DEV tag beside its name | [page](../mocks/sheet-consent/first-dev.html) | [dark](../mocks/sheet-consent/first-dev.dark.png), [light](../mocks/sheet-consent/first-dev.light.png) |
@@ -187,9 +185,6 @@ The rest:
 | Update failed | the build the user last approved | as that build |
 | Signing key changed | the build the user last approved: the new build is signed by a key the host cannot tie to the dApp, and its name and icon are unverified | "unsigned" always (`SPEC.md` §10.10) |
 
-The reference pages of Signing key changed predate that rule: they show
-the new build's icon, name and version in the header. The rule is the
-table's.
 
 ### 3.2 The parts the sheets share
 
@@ -494,7 +489,7 @@ sheet: the sheet is the confirmation.
 | Signing key changed | `dapp-sheet-reject` | Remove… | Closes the warning, unanswered, and raises Remove dApp for the dApp (§3.7). **Cancel** there leaves the warning to be opened again | no | nothing itself |
 | Signing key changed | `dapp-sheet-approve` | Re-add… | Sets the previous build's safe and private files aside as held data (`SPEC.md` §5.7), makes the new build the recorded one with no permission, closes the warning and raises Add dApp for the new build with every permission of its manifest (§3.3). When the data cannot be set aside nothing changes, the warning stays and the box of §3.6 is drawn under the buttons | yes, while the identity is locked, with the reason "Approve the update". When that prompt is dismissed nothing changes and the warning closes unanswered, to be opened again | "Re-added {dapp} after the signing-key warning; the previous build’s data was set aside" (`log.line.dapp-readded`); then Add dApp's own line on its **Add** |
 | Remove dApp | `dapp-sheet-reject` | Cancel | Closes the sheet. Nothing is removed | no | nothing |
-| Remove dApp | `dapp-sheet-approve` | Remove | Removes the dApp as `SPEC.md` §8.4 says: its safe, its private files, its grants, its wallet connection, its record, what is held from a previous build or a previous identity; with `dapp-remove-shared` ticked its shared files too, and with `dapp-remove-seeds` ticked the seeding of its repositories, which is stopped first. Shared files that are kept stay in Shared, attributed to the removed dApp (`providers/files.md` §8.10); repositories that stay seeded become the user's (`providers/radicle.md` §8). The dApp's lines stay in the log. The sheet closes; a details page of the dApp then shows `freedom://dapps`, as `details.md` says | no: the safe is wiped even while the identity is locked (`SPEC.md` §8.4) | "Removed {dapp}; its shared files were kept" (`log.line.dapp-removed.kept`), or "Removed {dapp}; its shared files were removed too" (`log.line.dapp-removed.removed`) with `dapp-remove-shared` ticked. On the sheet that **Remove…** on Signing key changed raised, each has " after the signing-key warning" after the name (`log.line.dapp-removed.key-change`, `log.line.dapp-removed.key-change.removed`; `SPEC.md` §6.12); the reference implementation predates that and writes the first two |
+| Remove dApp | `dapp-sheet-approve` | Remove | Removes the dApp as `SPEC.md` §8.4 says: its safe, its private files, its grants, its wallet connection, its record, what is held from a previous build or a previous identity; with `dapp-remove-shared` ticked its shared files too, and with `dapp-remove-seeds` ticked the seeding of its repositories, which is stopped first. Shared files that are kept stay in Shared, attributed to the removed dApp (`providers/files.md` §8.10); repositories that stay seeded become the user's (`providers/radicle.md` §8). The dApp's lines stay in the log. The sheet closes; a details page of the dApp then shows `freedom://dapps`, as `details.md` says | no: the safe is wiped even while the identity is locked (`SPEC.md` §8.4) | "Removed {dapp}; its shared files were kept" (`log.line.dapp-removed.kept`), or "Removed {dapp}; its shared files were removed too" (`log.line.dapp-removed.removed`) with `dapp-remove-shared` ticked. While the signing-key warning waits unanswered, whether **Remove…** on it raised the sheet or **Remove** on the details page did, each has " after the signing-key warning" after the name (`log.line.dapp-removed.key-change`, `log.line.dapp-removed.key-change.removed`; `SPEC.md` §6.12) |
 
 ## 5. By state
 
@@ -584,8 +579,7 @@ sheet: the sheet is the confirmation.
 - **Another key; signed to unsigned; unsigned to signed.** The same
   sheet. The header shows the dApp as the user last approved it, its
   tag reads "unsigned" and Signing reads "New key, un-signed" in all
-  three. The reference pages predate the header's rule (§3.1): theirs
-  shows the new build's icon, name and version.
+  three.
 - **A new build that carries a release note.** The note is not shown.
 - **A dApp that held no permission.** No Revoked permissions heading or
   list. No reference page holds this state.

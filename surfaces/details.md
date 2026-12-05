@@ -239,9 +239,7 @@ The tile `dapp-section-safe`.
 
 Rows 5 and 6 are shown whatever the lock's state and whether or not the
 Safe itself holds a key (`SPEC.md` §10.7: every narrowing control works
-through a lock). The reference pages predate the one way of writing a
-time (`SPEC.md` §10): their two times here are as the platform writes
-them.
+through a lock).
 
 ### 3.3 Files
 
@@ -391,8 +389,7 @@ The section `dapp-section-activity`: the heading "Activity log"
 
 "History" opens `freedom://dapps/log` in a new tab with the dApp's name
 already typed in that page's search field, so the log opens narrowed to
-the lines of this dApp ([`log.md`](log.md)). The reference pages predate
-this: there the link opens the whole log, with nothing typed.
+the lines of this dApp ([`log.md`](log.md)).
 
 The box holds the dApp's latest visits since it was last added, the
 newest first, one line each (`dapp-visit`), and nothing else: no change,
@@ -497,7 +494,7 @@ the page.
 | `cap-auto` | Auto-approve (a checkbox) | Ticked, sets always-allow for the capability: its calls run without their prompt (`SPEC.md` §6.2, §10.10). Cleared, each asks again | ticking: yes, "Turn on Auto-approve" (`unlock.reason.auto-approve`). Clearing: no | none | "Auto-approve turned on for {permission} in {dapp}" (`log.line.always-allow.on`); "Auto-approve turned off for {permission} in {dapp}" (`log.line.always-allow.off`) | absent on a capability not eligible for always-allow; greyed while the permission is switched off; inert while the dApp is blocked |
 | `cap-switch` | a switch; accessible name "{permission}: allowed" | Off: revokes the capability (`SPEC.md` §6.10). The dApp's subscriptions under it end, a shipped provider's own record of it is withdrawn as that provider's disconnect does, and no data is deleted. The row stays (§3.8). Switching "Store files on this device" off also clears the two checkboxes under Allow Freedom Agent control (`SPEC.md` §9.2). On: grants the capability again with no consent sheet, at the scope it had and never wider than the recorded manifest declares, with always-allow off | on: yes, "Turn on a permission" (`unlock.reason.permission`). Off: no | none | off: "Revoked {permissions} from {dapp}" (`log.line.capability-revoked`). On: "Granted {permissions} to {dapp}" (`log.line.capability-granted`); "Resumed {permission} in {dapp}" (`log.line.capability-resumed`) in place of it for a capability that was held and only paused (`SPEC.md` §6.9), which nothing on the reference pages does: they pause no single permission | a row that is off is greyed and cannot be switched on while a notice waits on the dApp (§3.7); every switch is inert while the dApp is blocked |
 | `dlog-row-head` | a visit's line ([`log.md`](log.md) §3.4.1) | Opens the visit in place to its calls, or closes it. It says to assistive technology whether the visit is open | no | none | nothing | |
-| `dapp-open-log` | History | Opens `freedom://dapps/log` in a new tab with the dApp's name already typed in that page's search field, so the log opens narrowed to the lines of this dApp; no filter is set there, and the user clears the search to see the whole log. The reference pages predate this: there it opens the whole log, with nothing typed | no | none | nothing | |
+| `dapp-open-log` | History | Opens `freedom://dapps/log` in a new tab with the dApp's name already typed in that page's search field, so the log opens narrowed to the lines of this dApp; no filter is set there, and the user clears the search to see the whole log. | no | none | nothing | |
 | `dapp-agent-control` | a switch; accessible name "Allow Freedom Agent control" | Off: on a tab Freedom Agent holds, every call of this dApp that would raise a prompt is refused at once and no prompt is drawn (`SPEC.md` §9.2); the two checkboxes under the row go and both are cleared. On: such calls prompt again | on: yes, with the setting's own label, "Allow Freedom Agent control", as the reason. Off: no | none | "Freedom Agent control turned on for {dapp}" (`log.line.agent-control.on`); "Freedom Agent control turned off for {dapp}" (`log.line.agent-control.off`), and before it a line for each checkbox that was ticked, saying it was turned off (`log.line.agent-auto-approve`) | inert, with its row greyed, while the dApp is blocked |
 | `dapp-agent-auto-add` | Auto-approve adding files (a checkbox) | Ticked, files this dApp adds (`files_write`, `files_writeJson`) on a tab Freedom Agent holds are written without their prompt (`SPEC.md` §9.2). Cleared, each asks again | ticking: yes, "Turn on Auto-approve" (`unlock.reason.auto-approve`). Clearing: no | none | "Auto-approve adding files under Freedom Agent turned on for {dapp}" (`log.line.agent-auto-approve`), "off" in place of "on" when cleared | absent while Allow Freedom Agent control is off; greyed and clear while the dApp's "Store files on this device" is not switched on, a dApp that was never granted it included; inert while the dApp is blocked |
 | `dapp-agent-auto-copy` | Auto-approve copying files (a checkbox) | Ticked, copies of shared files this dApp makes (`files_copy`) on a tab Freedom Agent holds are written without their prompt. Cleared, each asks again | as the one above | none | the same line with "copying" in place of "adding" | as the one above |
@@ -506,8 +503,6 @@ the page.
 
 **The confirms.** Four controls of the page ask first, each in the
 platform's own confirm with these words; declined, nothing is deleted.
-The reference pages predate the first of them: there one press deletes a
-key.
 
 | Control | Words |
 |---|---|
@@ -664,7 +659,7 @@ Freedom.
 | `author-words` | The dApp's own words | tooltip | the tooltip of text the dApp’s author wrote: its name in the banner and in a sheet’s header, its description, the reason under a permission, a release note. |
 | `tag.dev` | DEV | text | the tag after the name of a dev: dApp (banner, list row, a sheet’s header), and on the header of Developer settings while the development realm is on; among the tags under the key on a tile of freedom://dapps and under the name on a details page; after the name of a file or a folder on freedom://files |
 | `format.size` | {figure} {unit} | text | a size: B, KB, MB, GB or TB, in powers of 1024. On a sheet, a notice or a prompt a whole figure is bare and any other has one decimal below ten and none above (“4.6 KB”, “182 KB”); the pane’s figures keep up to two decimals (“1.76 KB”). A fact of a line of the log keeps one decimal, a whole figure too (“3.0 KB”) |
-| `format.time` | {day} {month} {year} {hours}:{minutes} | text, tooltip | a date and time, on every surface and in every tooltip: the day, the month’s first three letters, the year and the 24-hour clock (“2 Nov 2026 09:30”), the same on every computer whatever the system’s language. Where the day is plain from the place the time stands alone (“09:33”, `log.row.time`); a line of another day than its session’s has the day and month before the time (“2 Nov, 09:33”); a date alone is the day and month, with the year once it is another year’s (“2 Nov”, `files.added`) |
+| `format.time` | {day} {month} {year} {hours}:{minutes} | text, tooltip | a date and time, on every surface and in every tooltip: the day, the month’s first three letters, the year and the 24-hour clock (“2 Nov 2026 09:30”), the same on every computer whatever the system’s language. Where the day is plain from the place the time stands alone (“09:33”, `log.row.time`); a line of another day than its session’s has the day and month before the time (`log.row.time.other-day`); a date alone is the day and month, with the year once it is another year’s (“2 Nov”, `files.added`) |
 | `format.monogram` | {letter} | text | in place of the icon of a dApp that has none: the first letter of its name in upper case, “?” for no name |
 | `format.count` | {count} | text | a count as digits (the first figure of Summary) |
 | `page.version` | v{version} | text | the tag under a tile’s key, and the first tag under the key on the details page: the version the manifest gives; no tag when it gives none |
@@ -787,6 +782,7 @@ Freedom.
 | `log.time.tooltip` | {time} | tooltip | the tooltip of a time: of a line’s, of “new session”’s date, of a line of what Freedom Agent did: written as `format.time` gives (“2 Nov 2026 09:30”) |
 | `log.session.none.filter` | nothing matches | text | under a session’s line, when a filter leaves it none (not drawn on freedom://dapps/log, where a session with no match is left out) |
 | `log.row.time` | {hours}:{minutes} | text | the first column of a line: when, by the 24-hour clock |
+| `log.row.time.other-day` | {day} {month}, {hours}:{minutes} | text | the first column of a line of another day than its session’s start: the day and the month’s first three letters before the time (“3 Nov, 00:33”) |
 | `log.row.user` | User | text | the second column of a line the user’s action made, and of a dApp’s visit made while the user used it |
 | `log.row.closed` | ▸ | text | before the label of a line that opens (a visit, a conversation of Freedom Agent, a tab it held), while closed |
 | `log.row.open` | ▾ | text | that mark while the line is open |
@@ -852,5 +848,5 @@ Freedom.
 <!-- generated:unreached details; do not edit, run tools/check-surfaces.py . --write -->
 | Not captured | What it is | Why |
 |---|---|---|
-| `details/confirmations` | What the page asks before it deletes (“Delete {name}? This cannot be undone.”, with a second sentence for a shared file and a third for one the Swarm node holds a copy of; “Delete {name} of the previous build? …”; “Delete {name}? This removes it from your Swarm node. …” for a Swarm entry; “Delete {name}? This unseeds the repository on this node.”) and what it says when something is refused or fails (a publish in a private window, a file gone, a file the Swarm node did not give, a clipboard that takes no file, an address or an id that could not be copied, an entry still on the Swarm node, a repository still seeded, a file of the development realm, the files Add could not take). | Dialogs of the system, outside the page. Their words are in strings.json; the run reads and checks the confirmations it raises. |
+| `details/confirmations` | What the details page asks before it deletes from a Safe: “Delete {key}? This cannot be undone.” for one value; “Delete everything {dapp} keeps in its safe? This cannot be undone.”; “Delete the safe of the previous build? This cannot be undone.”; “Delete what a previous identity left of this safe? This cannot be undone.” | Dialogs of the system, outside the page. Their words are in strings.json (details.safe.*.confirm); the run reads and checks the confirmations it raises. |
 <!-- /generated:unreached -->

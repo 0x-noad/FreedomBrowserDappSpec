@@ -21,8 +21,8 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </head>
 <body>
 <h1>The dApps surfaces: every state</h1>
-<p>249 states of 16 surfaces, each in dark (left) and light (right). A screenshot opens at full size; the name under it opens the surface’s saved page. The same list, for a program, is <a href="index.json">index.json</a>; the words on these surfaces are in <a href="strings.json">strings.json</a> and their controls in <a href="controls.json">controls.json</a>.</p>
-<nav><a href="#indicator">indicator (16)</a><a href="#pane">pane (34)</a><a href="#sheet-consent">sheet-consent (22)</a><a href="#sheet-update">sheet-update (19)</a><a href="#sheet-update-failed">sheet-update-failed (4)</a><a href="#sheet-key-change">sheet-key-change (5)</a><a href="#sheet-remove">sheet-remove (6)</a><a href="#prompt-per-call">prompt-per-call (27)</a><a href="#prompt-custody">prompt-custody (21)</a><a href="#prompt-storage">prompt-storage (5)</a><a href="#unlock">unlock (7)</a><a href="#launcher">launcher (6)</a><a href="#details">details (22)</a><a href="#files">files (29)</a><a href="#log">log (18)</a><a href="#other">other (8)</a></nav>
+<p>251 states of 16 surfaces, each in dark (left) and light (right). A screenshot opens at full size; the name under it opens the surface’s saved page. The same list, for a program, is <a href="index.json">index.json</a>; the words on these surfaces are in <a href="strings.json">strings.json</a> and their controls in <a href="controls.json">controls.json</a>.</p>
+<nav><a href="#indicator">indicator (16)</a><a href="#pane">pane (34)</a><a href="#sheet-consent">sheet-consent (22)</a><a href="#sheet-update">sheet-update (19)</a><a href="#sheet-update-failed">sheet-update-failed (4)</a><a href="#sheet-key-change">sheet-key-change (5)</a><a href="#sheet-remove">sheet-remove (6)</a><a href="#prompt-per-call">prompt-per-call (27)</a><a href="#prompt-custody">prompt-custody (21)</a><a href="#prompt-storage">prompt-storage (5)</a><a href="#unlock">unlock (7)</a><a href="#launcher">launcher (6)</a><a href="#details">details (22)</a><a href="#files">files (29)</a><a href="#log">log (20)</a><a href="#other">other (8)</a></nav>
 
 <section id="indicator">
 <h2>indicator/ <small>The dApp label in the address bar (SPEC §10.1) · 16 states</small></h2>
@@ -217,7 +217,7 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </article>
 <article class="state" id="pane/banner-error-reading">
   <div class="shots"><a href="pane/banner-error-reading.dark.png"><img loading="lazy" src="pane/banner-error-reading.dark.png" alt="pane/banner-error-reading, dark"></a><a href="pane/banner-error-reading.light.png"><img loading="lazy" src="pane/banner-error-reading.light.png" alt="pane/banner-error-reading, light"></a></div>
-  <h3>Banner: Error reading this dApp: no helper line and no action (the notice opens from the indicator)</h3>
+  <h3>Banner: Error reading this dApp: the helper line, and Review opens Update failed</h3>
   <p class="id"><a href="pane/banner-error-reading.html">pane/banner-error-reading.html</a></p>
   <details><summary>How it is reached</summary><p>Weather Log (weatherlog.eth), added; its name now serves a build with no freedom-manifest.json; load the dApp again.</p></details>
   <p class="refs">SPEC §10.1 · SPEC §10.2 item 1 · FEEDBACK 128, 124, 159</p>
@@ -238,7 +238,7 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </article>
 <article class="state" id="pane/rest-empty">
   <div class="shots"><a href="pane/rest-empty.dark.png"><img loading="lazy" src="pane/rest-empty.dark.png" alt="pane/rest-empty, dark"></a><a href="pane/rest-empty.light.png"><img loading="lazy" src="pane/rest-empty.light.png" alt="pane/rest-empty, light"></a></div>
-  <h3>At rest on a new profile: no dApps, an empty Session log, Settings and Developer settings collapsed</h3>
+  <h3>At rest on a new profile: no dApps, an empty Activity log, Settings and Developer settings collapsed</h3>
   <p class="id"><a href="pane/rest-empty.html">pane/rest-empty.html</a></p>
   <details><summary>How it is reached</summary><p>A new profile, the identity unlocked, a new tab; open the sidebar on its dApps tab.</p></details>
   <p class="refs">SPEC §10.2 · FEEDBACK 128, 130</p>
@@ -324,14 +324,14 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
   <div class="shots"><a href="pane/summary-list-few.dark.png"><img loading="lazy" src="pane/summary-list-few.dark.png" alt="pane/summary-list-few, dark"></a><a href="pane/summary-list-few.light.png"><img loading="lazy" src="pane/summary-list-few.light.png" alt="pane/summary-list-few, light"></a></div>
   <h3>Summary with figures, and the dApps list with three dApps: the one open in the tab has a purple dot</h3>
   <p class="id"><a href="pane/summary-list-few.html">pane/summary-list-few.html</a></p>
-  <details><summary>How it is reached</summary><p>Field Notes (with a 1.8 KB Safe value and two files, 48 KB and 350 KB), Tide Tables and Small Press added; Small Press is open in the tab. The Session log is collapsed.</p></details>
+  <details><summary>How it is reached</summary><p>Field Notes (with a 1.8 KB Safe value and two files, 48 KB and 350 KB), Tide Tables and Small Press added; Small Press is open in the tab. The Activity log is collapsed.</p></details>
   <p class="refs">SPEC §10.2 items 2–3 · FEEDBACK 128</p>
 </article>
 <article class="state" id="pane/list-dots">
   <div class="shots"><a href="pane/list-dots.dark.png"><img loading="lazy" src="pane/list-dots.dark.png" alt="pane/list-dots, dark"></a><a href="pane/list-dots.light.png"><img loading="lazy" src="pane/list-dots.light.png" alt="pane/list-dots, light"></a></div>
   <h3>The dApps list: a dot in each state’s colour over the icon, none on an idle dApp, a monogram for a dApp with no icon, a DEV row</h3>
   <p class="id"><a href="pane/list-dots.html">pane/list-dots.html</a></p>
-  <details><summary>How it is reached</summary><p>Seven dApps added. Field Notes is open in the tab (purple); Tide Tables is paused (yellow); Small Press has an update waiting (orange); Chorus is signed by another key and Weather Log’s build has no manifest (red); Seed Swap (no icon) and Sketchbook (dev:) are idle. Summary and the Session log are collapsed.</p><p class="note">Each dot’s accessible name is its state’s label; a row’s tooltip is the dApp’s key, then the label.</p></details>
+  <details><summary>How it is reached</summary><p>Seven dApps added. Field Notes is open in the tab (purple); Tide Tables is paused (yellow); Small Press has an update waiting (orange); Chorus is signed by another key and Weather Log’s build has no manifest (red); Seed Swap (no icon) and Sketchbook (dev:) are idle. Summary and the Activity log are collapsed.</p><p class="note">Each dot’s accessible name is its state’s label; a row’s tooltip is the dApp’s key, then the label.</p></details>
   <p class="refs">SPEC §10.2 item 3 · SPEC §10.1 · SPEC §10.8</p>
 </article>
 <article class="state variant" id="pane/list-dots-agent">
@@ -357,14 +357,14 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </article>
 <article class="state" id="pane/log-rows">
   <div class="shots"><a href="pane/log-rows.dark.png"><img loading="lazy" src="pane/log-rows.dark.png" alt="pane/log-rows, dark"></a><a href="pane/log-rows.light.png"><img loading="lazy" src="pane/log-rows.light.png" alt="pane/log-rows, light"></a></div>
-  <h3>The Session log with rows of each kind, the newest at the bottom</h3>
+  <h3>The Activity log with rows of each kind, the newest at the bottom</h3>
   <p class="id"><a href="pane/log-rows.html">pane/log-rows.html</a></p>
   <details><summary>How it is reached</summary><p>Field Notes added and used in one tab: three calls, a permission given up, both Agent switches turned on, an Agent conversation (a listing, a read, a file added), a stretch of the Agent holding the tab with one write the user approved, Pause and Resume, a lock and an unlock. Summary and dApps are collapsed.</p><p class="note">The box scrolls; rows above the fold are in the page. Every line format is listed in strings.json and drawn on log/.</p></details>
   <p class="refs">SPEC §10.2 item 4 · SPEC §6.12 · FEEDBACK 130, 140, 141</p>
 </article>
 <article class="state" id="pane/log-rows-open">
   <div class="shots"><a href="pane/log-rows-open.dark.png"><img loading="lazy" src="pane/log-rows-open.dark.png" alt="pane/log-rows-open, dark"></a><a href="pane/log-rows-open.light.png"><img loading="lazy" src="pane/log-rows-open.light.png" alt="pane/log-rows-open, light"></a></div>
-  <h3>The Session log with every row that opens open: a visit, an Agent conversation, an Agent-held stretch</h3>
+  <h3>The Activity log with every row that opens open: a visit, an Agent conversation, an Agent-held stretch</h3>
   <p class="id"><a href="pane/log-rows-open.html">pane/log-rows-open.html</a></p>
   <details><summary>How it is reached</summary><p>Field Notes added and used in one tab: three calls, a permission given up, both Agent switches turned on, an Agent conversation (a listing, a read, a file added), a stretch of the Agent holding the tab with one write the user approved, Pause and Resume, a lock and an unlock. Summary and dApps are collapsed. Click each row that has a triangle.</p></details>
   <p class="refs">SPEC §10.2 item 4 · SPEC §6.12 · FEEDBACK 130, 136</p>
@@ -378,7 +378,7 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </article>
 <article class="state" id="pane/log-earlier">
   <div class="shots"><a href="pane/log-earlier.dark.png"><img loading="lazy" src="pane/log-earlier.dark.png" alt="pane/log-earlier, dark"></a><a href="pane/log-earlier.light.png"><img loading="lazy" src="pane/log-earlier.light.png" alt="pane/log-earlier, light"></a></div>
-  <h3>The Session log of a later session: “› view previous session logs” above the new session’s first line</h3>
+  <h3>The Activity log of a later session: “› view previous session logs” above the new session’s first line</h3>
   <p class="id"><a href="pane/log-earlier.html">pane/log-earlier.html</a></p>
   <details><summary>How it is reached</summary><p>Field Notes added and used in one tab: three calls, a permission given up, both Agent switches turned on, an Agent conversation (a listing, a read, a file added), a stretch of the Agent holding the tab with one write the user approved, Pause and Resume, a lock and an unlock. Summary and dApps are collapsed. Quit Freedom and open it again an hour later; open the sidebar on its dApps tab.</p></details>
   <p class="refs">SPEC §10.2 item 4 · SPEC §10.9 · FEEDBACK 130</p>
@@ -386,8 +386,8 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </div>
 <h4>Not reached</h4>
 <ul class="unreached">
-<li><b>pane/banner-locked</b>: The banner in the state Locked (“Unlock your identity to use dApps.”) with its Unlock action.<br><span class="by">Drawn by renderBanner and BANNER_ACTIONS.unlock (src/renderer/lib/dapps-ui.js); the state is dapp-state.js “locked”.</span> The state holds only before the first unlock of a session, and then the pane shows its unlock screen in place of the banner (showScreen). The label in the address bar does show the state (indicator/locked). <span class="by">FEEDBACK 157.</span></li>
-<li><b>pane/banner-identity-needed</b>: The banner in the state Identity needed (“Create an identity to use dApps.”) with its Create identity action.<br><span class="by">Drawn by renderBanner and BANNER_ACTIONS[&quot;create-identity&quot;] (src/renderer/lib/dapps-ui.js); the state is dapp-state.js “identity-needed”.</span> While no identity exists the pane shows its create identity screen in place of the banner (showScreen). The label in the address bar does show the state (indicator/identity-needed). <span class="by">FEEDBACK 157.</span></li>
+<li><b>pane/banner-locked</b>: The banner in the state Locked: its label alone, with no helper and no action.<br><span class="by">Drawn by renderBanner (src/renderer/lib/dapps-ui.js); the state is dapp-state.js “locked”.</span> The state holds only before the first unlock of a session, and then the pane shows its unlock screen in place of the banner (showScreen). The label in the address bar does show the state (indicator/locked). <span class="by">FEEDBACK 157.</span></li>
+<li><b>pane/banner-identity-needed</b>: The banner in the state Identity needed: its label alone, with no helper and no action.<br><span class="by">Drawn by renderBanner (src/renderer/lib/dapps-ui.js); the state is dapp-state.js “identity-needed”.</span> While no identity exists the pane shows its create identity screen in place of the banner (showScreen). The label in the address bar does show the state (indicator/identity-needed). <span class="by">FEEDBACK 157.</span></li>
 <li><b>pane/wipe-dev-confirm</b>: The confirmation of Wipe dev data: “Wipe every development-realm dApp, its grants and its files?”<br><span class="by">Drawn by the click handler of #dapps-wipe-dev in initDappsUi (src/renderer/lib/dapps-ui.js), with window.confirm.</span> A dialog of the system, outside the page: it has no DOM to save and a screenshot of the window does not hold it. Its words are in strings.json.</li>
 <li><b>pane/settings-storage-open</b>: Total dApp storage with its list open: 4 GB, 8 GB, 16 GB, 32 GB, and a fifth figure when the cap was set to another elsewhere.<br><span class="by">Drawn by poolCapChooser (src/renderer/lib/dapps-ui.js), a native select.</span> The open list is drawn by the system, outside the page. Its options are in the saved page of pane/settings and in strings.json.</li>
 <li><b>pane/settings-restored</b>: Dismissed messages, its button reading “Restored” after a click.<br><span class="by">Drawn by the click handler of #dapps-restore-notes in initDappsUi (src/renderer/lib/dapps-ui.js).</span> It lasts 1.2 seconds and nothing holds it: a capture takes longer. The word is in strings.json.</li>
@@ -476,7 +476,7 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </article>
 <article class="state" id="sheet-consent/first-needs-newer">
   <div class="shots"><a href="sheet-consent/first-needs-newer.dark.png"><img loading="lazy" src="sheet-consent/first-needs-newer.dark.png" alt="sheet-consent/first-needs-newer, dark"></a><a href="sheet-consent/first-needs-newer.light.png"><img loading="lazy" src="sheet-consent/first-needs-newer.light.png" alt="sheet-consent/first-needs-newer, light"></a></div>
-  <h3>Add dApp for a manifest that asks for a newer Freedom: marked, not blocked; a long key cut short</h3>
+  <h3>Add dApp for a manifest that asks for a newer Freedom: marked, not blocked; a long key, whole</h3>
   <p class="id"><a href="sheet-consent/first-needs-newer.html">sheet-consent/first-needs-newer.html</a></p>
   <details><summary>How it is reached</summary><p>Atlas of Small Places, its manifest saying minSpecVersion &quot;9&quot;, not added, asks for its three permissions.</p></details>
   <p class="refs">SPEC §6.5 · SPEC §4.2 · FEEDBACK 101, 129</p>
@@ -1086,7 +1086,7 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </article>
 <article class="state" id="prompt-custody/file-write-replaces">
   <div class="shots"><a href="prompt-custody/file-write-replaces.dark.png"><img loading="lazy" src="prompt-custody/file-write-replaces.dark.png" alt="prompt-custody/file-write-replaces, dark"></a><a href="prompt-custody/file-write-replaces.light.png"><img loading="lazy" src="prompt-custody/file-write-replaces.light.png" alt="prompt-custody/file-write-replaces, light"></a></div>
-  <h3>Write a file over one it already has: the Replaces row, and the visibility as a change</h3>
+  <h3>Write a file over one it already has: the Replaces row, and the new visibility’s mark alone</h3>
   <p class="id"><a href="prompt-custody/file-write-replaces.html">prompt-custody/file-write-replaces.html</a></p>
   <details><summary>How it is reached</summary><p>Field Notes, added with all nine permissions, open in the tab. Freedom Agent holds the tab (set from the main process). The dApp calls dapp.files.write for the name of a shared file it has, marked private.</p></details>
   <p class="refs">SPEC §9.2 · providers/files.md §9.7 · FEEDBACK 107, 119, 148</p>
@@ -1231,9 +1231,9 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </article>
 <article class="state variant" id="unlock/for-call-error">
   <div class="shots"><a href="unlock/for-call-error.dark.png"><img loading="lazy" src="unlock/for-call-error.dark.png" alt="unlock/for-call-error, dark"></a><a href="unlock/for-call-error.light.png"><img loading="lazy" src="unlock/for-call-error.light.png" alt="unlock/for-call-error, light"></a></div>
-  <h3>Unlock with its error line under the field, after an unlock that was refused</h3>
+  <h3>Unlock with its error line under the field, after a wrong password</h3>
   <p class="id"><a href="unlock/for-call-error.html">unlock/for-call-error.html</a> · a variant of <a href="#unlock/for-call">unlock/for-call</a></p>
-  <details><summary>How it is reached</summary><p>Field Notes, added with all nine permissions, open in the tab. The identity was unlocked once this session and is locked again (set from the main process). The dApp calls dapp.safe.get. Type a password; click Unlock.</p><p class="note">The line is the host’s own answer to the attempt. The gallery’s profile has no vault file, so it reads “No vault found. Create one first.”; with a vault and a wrong password it is the host’s “Incorrect password” line.</p></details>
+  <details><summary>How it is reached</summary><p>Field Notes, added with all nine permissions, open in the tab. The identity was unlocked once this session and is locked again (set from the main process). The dApp calls dapp.safe.get. Type a wrong password; click Unlock.</p><p class="note">The line is the host’s own answer to the attempt. The gallery’s profile has no vault file, so the vault’s answer to a wrong password, “Incorrect password”, is given from the main process; with no vault file the host says “No vault found. Create one first.”.</p></details>
   <p class="refs">SPEC §6.11 · SPEC §10.7</p>
 </article>
 <article class="state" id="unlock/for-call-touch-id">
@@ -1274,7 +1274,7 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </div>
 <h4>Not reached</h4>
 <ul class="unreached">
-<li><b>unlock/touch-id-failed</b>: The unlock prompt’s error line after Touch ID fails (“Touch ID failed”, or the system’s own words).<br><span class="by">Drawn by the Touch ID button’s handler in showUnlockPrompt (src/renderer/lib/dapps-ui.js).</span> It needs the system’s Touch ID sheet, which the harness cannot answer. The same line is captured after a refused password (unlock/for-call-error).</li>
+<li><b>unlock/touch-id-failed</b>: The unlock prompt’s error line after Touch ID fails (“Touch ID failed”, or the system’s own words).<br><span class="by">Drawn by the Touch ID button’s handler in showUnlockPrompt (src/renderer/lib/dapps-ui.js).</span> It needs the system’s Touch ID sheet, which the harness cannot answer. The same line is captured after a wrong password (unlock/for-call-error).</li>
 </ul>
 </section>
 
@@ -1486,7 +1486,7 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </div>
 <h4>Not reached</h4>
 <ul class="unreached">
-<li><b>details/confirmations</b>: What the page asks before it deletes (“Delete {name}? This cannot be undone.”, with a second sentence for a shared file and a third for one the Swarm node holds a copy of; “Delete {name} of the previous build? …”; “Delete {name}? This removes it from your Swarm node. …” for a Swarm entry; “Delete {name}? This unseeds the repository on this node.”) and what it says when something is refused or fails (a publish in a private window, a file gone, a file the Swarm node did not give, a clipboard that takes no file, an address or an id that could not be copied, an entry still on the Swarm node, a repository still seeded, a file of the development realm, the files Add could not take).<br><span class="by">Drawn by confirmDelete, confirmDeleteHeld, confirmNodeDelete, refusalText, publishToSwarm, copyFile, copyAddress, copyToShared and the Add handler of wire (src/renderer/pages/scripts/files.js), with window.confirm and window.alert.</span> Dialogs of the system, outside the page. Their words are in strings.json; the run reads and checks the confirmations it raises.</li>
+<li><b>details/confirmations</b>: What the details page asks before it deletes from a Safe: “Delete {key}? This cannot be undone.” for one value; “Delete everything {dapp} keeps in its safe? This cannot be undone.”; “Delete the safe of the previous build? This cannot be undone.”; “Delete what a previous identity left of this safe? This cannot be undone.”<br><span class="by">Drawn by confirmThen in safeTile (src/renderer/pages/scripts/dapps.js), with window.confirm.</span> Dialogs of the system, outside the page. Their words are in strings.json (details.safe.*.confirm); the run reads and checks the confirmations it raises.</li>
 </ul>
 </section>
 
@@ -1699,21 +1699,29 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </div>
 <h4>Not reached</h4>
 <ul class="unreached">
-<li><b>files/pickers</b>: The system’s boxes for choosing files or a folder: “Add files to your shared folder”, “Export files to a folder”; on the details page “Export a safe to a folder”, “Export dApp data to a folder”; on the log page “Export the session log”.<br><span class="by">Drawn by dialog.showOpenDialog and dialog.showSaveDialog, called from src/main/dapps/core.js.</span> Drawn by the system, outside the window. The run answers them with a stand-in; their titles are in strings.json (picker.*).</li>
+<li><b>files/confirmations</b>: What freedom://files asks before it deletes (“Delete {name}? This cannot be undone.”, with a second sentence for a shared file and a third for one the Swarm node holds a copy of; “Delete {name} of the previous build? …”; “Delete {name}? This removes it from your Swarm node. …” for a Swarm entry; “Delete {name}? This unseeds the repository on this node.”) and what it says when something is refused or fails (a publish in a private window, a file gone, a file the Swarm node did not give, a clipboard that takes no file, an address or an id that could not be copied, an entry still on the Swarm node, a repository still seeded, a file of the development realm, the files Add could not take).<br><span class="by">Drawn by confirmDelete, confirmDeleteHeld, confirmNodeDelete, refusalText, publishToSwarm, copyFile, copyAddress, copyToShared and the Add handler of wire (src/renderer/pages/scripts/files.js), with window.confirm and window.alert.</span> Dialogs of the system, outside the page. Their words are in strings.json; the run reads and checks the confirmations it raises.</li>
+<li><b>files/pickers</b>: The system’s boxes for choosing files or a folder: “Add files to your shared folder”, “Export files to a folder”; on the details page “Export a safe to a folder”, “Export dApp data to a folder”; on the log page “Export the activity log”.<br><span class="by">Drawn by dialog.showOpenDialog and dialog.showSaveDialog, called from src/main/dapps/core.js.</span> Drawn by the system, outside the window. The run answers them with a stand-in; their titles are in strings.json (picker.*).</li>
 <li><b>files/copied</b>: A row’s ⋯ button just after Copy: a tick in place of the dots, its tooltip “Copied”.<br><span class="by">Drawn by showCopied and paintMore (src/renderer/pages/scripts/files.js).</span> It lasts about a second and nothing holds it. The words are in strings.json.</li>
 <li><b>files/publish-progress</b>: freedom://publish while a staged file is sent: “Uploading file…”, then “Sending file…” with its bar; and “Upload failed.” when the node refuses.<br><span class="by">Drawn by handlePublishStaged, setProgress and showError (src/renderer/pages/scripts/publish.js).</span> The node is stood in for and answers at once, so the progress view is gone before a capture; a refusal would need the node to fail. The page’s other views are upstream Freedom’s (files/publish-not-ready, files/publish-result).</li>
 </ul>
 </section>
 
 <section id="log">
-<h2>log/ <small>freedom://dapps/log (SPEC §10.9) · 18 states</small></h2>
+<h2>log/ <small>freedom://dapps/log (SPEC §10.9) · 20 states</small></h2>
 <div class="grid">
 <article class="state" id="log/empty">
   <div class="shots"><a href="log/empty.dark.png"><img loading="lazy" src="log/empty.dark.png" alt="log/empty, dark"></a><a href="log/empty.light.png"><img loading="lazy" src="log/empty.light.png" alt="log/empty, light"></a></div>
-  <h3>A new profile: the session’s own line, and nothing under it</h3>
+  <h3>A new profile: the session’s own line, and “nothing has happened yet” under it</h3>
   <p class="id"><a href="log/empty.html">log/empty.html</a></p>
   <details><summary>How it is reached</summary><p>A new profile with an identity, unlocked. Open freedom://dapps/log.</p></details>
   <p class="refs">SPEC §10.9 · SPEC §6.12</p>
+</article>
+<article class="state" id="log/another-day">
+  <div class="shots"><a href="log/another-day.dark.png"><img loading="lazy" src="log/another-day.dark.png" alt="log/another-day, dark"></a><a href="log/another-day.light.png"><img loading="lazy" src="log/another-day.light.png" alt="log/another-day, light"></a></div>
+  <h3>A session that runs past midnight: a line of another day than the session’s has the day and month before its time</h3>
+  <p class="id"><a href="log/another-day.html">log/another-day.html</a></p>
+  <details><summary>How it is reached</summary><p>A new profile with an identity, unlocked. Add Field Notes at 09:30 on 2 November; leave Freedom open; add Weather Log at 00:33 on the 3rd. Open freedom://dapps/log.</p></details>
+  <p class="refs">SPEC §10.9 · SPEC §6.12 · SPEC §10</p>
 </article>
 <article class="state" id="log/sessions">
   <div class="shots"><a href="log/sessions.dark.png"><img loading="lazy" src="log/sessions.dark.png" alt="log/sessions, dark"></a><a href="log/sessions.light.png"><img loading="lazy" src="log/sessions.light.png" alt="log/sessions, light"></a></div>
@@ -1820,6 +1828,13 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
   <details><summary>How it is reached</summary><p>Three days, Freedom quit and opened again between them. Day one: Field Notes added and used (two writes), Weather Log added and used. Day two: Field Notes’ name serves 1.5.0 with a release note, the update is reviewed and approved; Weather Log’s name serves a build with no manifest. Day three: Field Notes used (a file written, a Safe value written three times, a permission given up); both Agent switches turned on in the pane’s Settings; Freedom Agent, in a conversation, lists shared text files, reads one and adds one (called from the main process); it holds Field Notes’ tab while a write is approved (its hold set from the main process); Pause and Resume in the pane; the identity locks after 15 idle minutes and is unlocked (the vault’s state set from the main process). Then, on Field Notes’ details page, copy of a Safe value; on freedom://files, Add (one file), Copy to Shared on Field Notes’ private file may.md, and Delete on allotment-poster.pdf in the Swarm folder, a file the user had published (the system’s picker and clipboard, and both nodes, are stood in for). Open freedom://dapps/log. Type “harvest” in Search….</p></details>
   <p class="refs">SPEC §10.9 · SPEC §6.12</p>
 </article>
+<article class="state variant" id="log/from-history">
+  <div class="shots"><a href="log/from-history.dark.png"><img loading="lazy" src="log/from-history.dark.png" alt="log/from-history, dark"></a><a href="log/from-history.light.png"><img loading="lazy" src="log/from-history.light.png" alt="log/from-history, light"></a></div>
+  <h3>Opened by History on a dApp’s details page: the dApp’s name already in the search, and its rows alone</h3>
+  <p class="id"><a href="log/from-history.html">log/from-history.html</a> · a variant of <a href="#log/search">log/search</a></p>
+  <details><summary>How it is reached</summary><p>Three days, Freedom quit and opened again between them. Day one: Field Notes added and used (two writes), Weather Log added and used. Day two: Field Notes’ name serves 1.5.0 with a release note, the update is reviewed and approved; Weather Log’s name serves a build with no manifest. Day three: Field Notes used (a file written, a Safe value written three times, a permission given up); both Agent switches turned on in the pane’s Settings; Freedom Agent, in a conversation, lists shared text files, reads one and adds one (called from the main process); it holds Field Notes’ tab while a write is approved (its hold set from the main process); Pause and Resume in the pane; the identity locks after 15 idle minutes and is unlocked (the vault’s state set from the main process). Then, on Field Notes’ details page, copy of a Safe value; on freedom://files, Add (one file), Copy to Shared on Field Notes’ private file may.md, and Delete on allotment-poster.pdf in the Swarm folder, a file the user had published (the system’s picker and clipboard, and both nodes, are stood in for). Open freedom://dapps/log. On Field Notes’ details page click History: a new tab opens at freedom://dapps/log/Field%20Notes (the gallery shows that address in its own tab).</p></details>
+  <p class="refs">SPEC §10.9 · SPEC §6.12 · SPEC §10.4</p>
+</article>
 <article class="state" id="log/cleared">
   <div class="shots"><a href="log/cleared.dark.png"><img loading="lazy" src="log/cleared.dark.png" alt="log/cleared, dark"></a><a href="log/cleared.light.png"><img loading="lazy" src="log/cleared.light.png" alt="log/cleared, light"></a></div>
   <h3>After Clear all: one session, and the line that says the log was cleared</h3>
@@ -1838,7 +1853,6 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 <h4>Not reached</h4>
 <ul class="unreached">
 <li><b>log/clear-confirm</b>: The question before Clear all: “Clear the whole log? Every session and every dApp’s activity is deleted. This cannot be undone.”<br><span class="by">Drawn by the Clear all handler of wire (src/renderer/pages/scripts/dapps.js), with window.confirm.</span> A dialog of the system, outside the page. The run reads its words and checks them; they are in strings.json.</li>
-<li><b>log/nothing-logged</b>: The log page reading “Nothing is logged yet”.<br><span class="by">Drawn by renderLog (src/renderer/pages/scripts/dapps.js), when the log holds no session.</span> Opening Freedom starts a session and writes its first line, so the log is never without one: a new profile shows log/empty, and Clear all leaves log/cleared. <span class="by">FEEDBACK 168.</span></li>
 </ul>
 </section>
 
@@ -1864,7 +1878,7 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
   <h3>The Wallet tab’s Swarm Permissions for an added dApp: Managed in dApps and Open dApp details, in place of the switches, the identity and Disconnect</h3>
   <p class="id"><a href="other/swarm-permissions-added.html">other/swarm-permissions-added.html</a></p>
   <details><summary>How it is reached</summary><p>A profile with a wallet vault, unlocked. Add Small Press (files:own, swarm:publish, swarm:feeds) and keep its tab in front. On the sidebar’s Wallet tab click “Publishing via Swarm”.</p></details>
-  <p class="refs">SPEC §10.6 · providers/swarm.md §4</p>
+  <p class="refs">SPEC §10.6 · providers/swarm.md §9.3</p>
 </article>
 <article class="state variant" id="other/tabs-no-vault">
   <div class="shots"><a href="other/tabs-no-vault.dark.png"><img loading="lazy" src="other/tabs-no-vault.dark.png" alt="other/tabs-no-vault, dark"></a><a href="other/tabs-no-vault.light.png"><img loading="lazy" src="other/tabs-no-vault.light.png" alt="other/tabs-no-vault, light"></a></div>
@@ -1892,14 +1906,14 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
   <h3>Freedom Agent’s approval card: Add “from-agent.txt” to the dApp shared folder?</h3>
   <p class="id"><a href="other/agent-add-file.html">other/agent-add-file.html</a></p>
   <details><summary>How it is reached</summary><p>Both Agent switches on in the pane’s Settings. A model is connected: the guide’s script (test-dapps/_tools/guide/model.js), which answers “add a file” with the Agent’s dapp_files_add tool call for from-agent.txt (text/plain, 57 bytes). In Freedom Agent’s panel send “add a file”.</p><p class="note">The card, its heading, Stop task and Don’t allow are upstream’s. The dApps work’s are the question, the line under it and the label of the button that approves.</p></details>
-  <p class="refs">SPEC §9.3 · providers/files.md §8.10</p>
+  <p class="refs">SPEC §9.1 · providers/files.md §9.4</p>
 </article>
 <article class="state variant" id="other/agent-replace-file">
   <div class="shots"><a href="other/agent-replace-file.dark.png"><img loading="lazy" src="other/agent-replace-file.dark.png" alt="other/agent-replace-file, dark"></a><a href="other/agent-replace-file.light.png"><img loading="lazy" src="other/agent-replace-file.light.png" alt="other/agent-replace-file, light"></a></div>
   <h3>Freedom Agent’s approval card: Replace “from-agent.txt” in the dApp shared folder?</h3>
   <p class="id"><a href="other/agent-replace-file.html">other/agent-replace-file.html</a> · a variant of <a href="#other/agent-add-file">other/agent-add-file</a></p>
   <details><summary>How it is reached</summary><p>Both Agent switches on in the pane’s Settings. A model is connected: the guide’s script (test-dapps/_tools/guide/model.js), which answers “add a file” with the Agent’s dapp_files_add tool call for from-agent.txt (text/plain, 57 bytes). In Freedom Agent’s panel send “add a file”. A file of that name by the Agent is already in the shared folder (added from the main process).</p></details>
-  <p class="refs">SPEC §9.3 · providers/files.md §8.10</p>
+  <p class="refs">SPEC §9.1 · providers/files.md §9.4</p>
 </article>
 </div>
 </section>

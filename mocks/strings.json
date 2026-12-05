@@ -1,5 +1,5 @@
 {
-  "about": "Every string the dApps surfaces can put on screen. text: {braces} hold what the code fills in; a word between backticks is drawn as code, words between double asterisks in bold. where: the data-test of the element (or of its nearest ancestor that has one) and how the string is given (text, tooltip, accessible name, placeholder, confirm). registry: the string is the specification’s, at that place of registry.json. states: gallery states that show it (none: no state reaches it). in: the only places the entry is looked for (a data-test, a class written with a dot, or both). The Session log’s lines are the entries log.line.*, one per action phrase.",
+  "about": "Every string the dApps surfaces can put on screen. text: {braces} hold what the code fills in; a word between backticks is drawn as code, words between double asterisks in bold. where: the data-test of the element (or of its nearest ancestor that has one) and how the string is given (text, tooltip, accessible name, placeholder, confirm). registry: the string is the specification’s, at that place of registry.json. states: gallery states that show it (none: no state reaches it). in: the only places the entry is looked for (a data-test, a class written with a dot, or both). The Activity log’s lines are the entries log.line.*, one per action phrase.",
   "strings": [
     {
       "id": "state.identity-needed.label",
@@ -28,20 +28,6 @@
       ]
     },
     {
-      "id": "state.identity-needed.helper",
-      "text": "Create an identity to use dApps.",
-      "surface": [],
-      "where": [
-        {
-          "test": "dapps-banner-help",
-          "as": "text"
-        }
-      ],
-      "when": "the banner’s second line in the state identity-needed",
-      "source": "src/main/dapps/dapp-state.js",
-      "states": []
-    },
-    {
       "id": "state.locked.label",
       "text": "Locked",
       "surface": [
@@ -66,20 +52,6 @@
       "states": [
         "indicator/locked"
       ]
-    },
-    {
-      "id": "state.locked.helper",
-      "text": "Unlock your identity to use dApps.",
-      "surface": [],
-      "where": [
-        {
-          "test": "dapps-banner-help",
-          "as": "text"
-        }
-      ],
-      "when": "the banner’s second line in the state locked",
-      "source": "src/main/dapps/dapp-state.js",
-      "states": []
     },
     {
       "id": "state.key-change.label",
@@ -211,6 +183,29 @@
         "sheet-update-failed/invalid-not-json"
       ],
       "statesMore": 7
+    },
+    {
+      "id": "state.error-reading.helper",
+      "text": "Review the update that failed.",
+      "surface": [
+        "pane",
+        "sheet-update-failed"
+      ],
+      "where": [
+        {
+          "test": "dapps-banner-help",
+          "as": "text"
+        }
+      ],
+      "when": "the banner’s second line in the state error-reading",
+      "source": "src/main/dapps/dapp-state.js",
+      "states": [
+        "pane/banner-error-reading",
+        "sheet-update-failed/missing",
+        "sheet-update-failed/invalid",
+        "sheet-update-failed/invalid-whole",
+        "sheet-update-failed/invalid-not-json"
+      ]
     },
     {
       "id": "state.update-freedom.label",
@@ -694,47 +689,12 @@
       "statesMore": 8
     },
     {
-      "id": "state.action.create-identity",
-      "text": "Create identity",
-      "surface": [],
-      "where": [
-        {
-          "test": "dapps-banner-go",
-          "as": "tooltip"
-        },
-        {
-          "test": "dapps-banner-go",
-          "as": "accessible name"
-        }
-      ],
-      "when": "the tooltip and accessible name of the banner’s button (an arrow) in the state identity-needed",
-      "source": "src/main/dapps/dapp-state.js",
-      "states": []
-    },
-    {
-      "id": "state.action.unlock",
-      "text": "Unlock",
-      "surface": [],
-      "where": [
-        {
-          "test": "dapps-banner-go",
-          "as": "tooltip"
-        },
-        {
-          "test": "dapps-banner-go",
-          "as": "accessible name"
-        }
-      ],
-      "when": "the tooltip and accessible name of the banner’s button (an arrow) in the state locked",
-      "source": "src/main/dapps/dapp-state.js",
-      "states": []
-    },
-    {
       "id": "state.action.review",
       "text": "Review",
       "surface": [
         "pane",
         "sheet-update",
+        "sheet-update-failed",
         "sheet-key-change",
         "sheet-remove"
       ],
@@ -748,17 +708,17 @@
           "as": "accessible name"
         }
       ],
-      "when": "the tooltip and accessible name of the banner’s button (an arrow) in the states key-change, update-waiting",
+      "when": "the tooltip and accessible name of the banner’s button (an arrow) in the states key-change, error-reading, update-waiting",
       "source": "src/main/dapps/dapp-state.js",
       "states": [
         "pane/banner-update-waiting",
         "pane/banner-key-change",
+        "pane/banner-error-reading",
         "sheet-update/version-only",
         "sheet-update/build-info-open",
-        "sheet-update/release-note",
-        "sheet-update/release-note-long"
+        "sheet-update/release-note"
       ],
-      "statesMore": 21
+      "statesMore": 26
     },
     {
       "id": "state.action.show",
@@ -1688,7 +1648,7 @@
     },
     {
       "id": "pane.log.header",
-      "text": "Session log",
+      "text": "Activity log",
       "surface": [
         "pane",
         "sheet-consent",
@@ -1736,7 +1696,7 @@
           "as": "text"
         }
       ],
-      "when": "the first line of the Session log, when an earlier session is kept",
+      "when": "the first line of the log, when an earlier session is kept",
       "source": "src/renderer/index.html",
       "states": [
         "pane/rest-locked",
@@ -1826,7 +1786,7 @@
     },
     {
       "id": "pane.settings.agent-read.info",
-      "text": "If allowed, Freedom Agent can list and read all dApp files marked `shared`. It can never directly access a dApp’s private files or Safe. Whatever actions it performs are recorded in the session log.",
+      "text": "If allowed, Freedom Agent can list and read all dApp files marked `shared`. It can never directly access a dApp’s private files or Safe. Whatever actions it performs are recorded in the activity log.",
       "surface": [
         "pane"
       ],
@@ -1916,6 +1876,10 @@
         {
           "test": "tab-dapps",
           "as": "text"
+        },
+        {
+          "test": "dapps-pool-cap",
+          "as": "accessible name"
         }
       ],
       "when": "the third row of Settings, beside the list of figures",
@@ -2486,7 +2450,7 @@
         "pane/developer-off",
         "pane/developer-info"
       ],
-      "statesMore": 85
+      "statesMore": 87
     },
     {
       "id": "note.dismiss",
@@ -3088,7 +3052,7 @@
         "sheet-update/release-note-long-whole",
         "sheet-update/release-note-lines"
       ],
-      "statesMore": 26
+      "statesMore": 28
     },
     {
       "id": "update.action",
@@ -3139,7 +3103,7 @@
         "sheet-update/release-note-long-whole",
         "sheet-update/release-note-lines"
       ],
-      "statesMore": 20
+      "statesMore": 22
     },
     {
       "id": "notice.version",
@@ -3165,7 +3129,7 @@
         "sheet-update/release-note-long-whole",
         "sheet-update/release-note-lines"
       ],
-      "statesMore": 20
+      "statesMore": 22
     },
     {
       "id": "notice.version.unknown",
@@ -3298,7 +3262,7 @@
         "sheet-update/release-note-long-whole",
         "sheet-update/release-note-lines"
       ],
-      "statesMore": 19
+      "statesMore": 21
     },
     {
       "id": "notice.build.info-name",
@@ -3412,6 +3376,8 @@
       "source": "src/renderer/lib/dapps-ui.js",
       "states": [
         "sheet-update-failed/missing",
+        "sheet-update-failed/invalid",
+        "sheet-update-failed/invalid-whole",
         "sheet-update-failed/invalid-not-json"
       ]
     },
@@ -3595,6 +3561,8 @@
       "when": "the red box of Update failed, when the new build’s manifest does not validate",
       "source": "src/renderer/lib/dapps-ui.js",
       "states": [
+        "sheet-update-failed/invalid",
+        "sheet-update-failed/invalid-whole",
         "sheet-update-failed/invalid-not-json"
       ]
     },
@@ -3614,6 +3582,8 @@
       "source": "src/renderer/lib/dapps-ui.js",
       "states": [
         "sheet-update-failed/missing",
+        "sheet-update-failed/invalid",
+        "sheet-update-failed/invalid-whole",
         "sheet-update-failed/invalid-not-json"
       ]
     },
@@ -3633,6 +3603,8 @@
       "source": "src/renderer/lib/dapps-ui.js",
       "states": [
         "sheet-update-failed/missing",
+        "sheet-update-failed/invalid",
+        "sheet-update-failed/invalid-whole",
         "sheet-update-failed/invalid-not-json"
       ]
     },
@@ -3652,6 +3624,8 @@
       "source": "src/renderer/lib/dapps-ui.js",
       "states": [
         "sheet-update-failed/missing",
+        "sheet-update-failed/invalid",
+        "sheet-update-failed/invalid-whole",
         "sheet-update-failed/invalid-not-json"
       ]
     },
@@ -3671,6 +3645,8 @@
       "source": "src/renderer/lib/dapps-ui.js",
       "states": [
         "sheet-update-failed/missing",
+        "sheet-update-failed/invalid",
+        "sheet-update-failed/invalid-whole",
         "sheet-update-failed/invalid-not-json"
       ]
     },
@@ -3689,6 +3665,8 @@
       "when": "the heading over the validator’s lines, when the manifest does not validate",
       "source": "src/renderer/lib/dapps-ui.js",
       "states": [
+        "sheet-update-failed/invalid",
+        "sheet-update-failed/invalid-whole",
         "sheet-update-failed/invalid-not-json"
       ]
     },
@@ -5099,7 +5077,9 @@
       ],
       "when": "the red line under the field after a wrong password",
       "source": "src/renderer/lib/dapps-ui.js",
-      "states": []
+      "states": [
+        "unlock/for-call-error"
+      ]
     },
     {
       "id": "unlock.error.no-vault",
@@ -5115,9 +5095,7 @@
       ],
       "when": "the red line when the vault’s file is gone (the vault’s own words)",
       "source": "src/main/identity/vault.js",
-      "states": [
-        "unlock/for-call-error"
-      ]
+      "states": []
     },
     {
       "id": "unlock.error.other",
@@ -5260,6 +5238,27 @@
       "statesMore": 165
     },
     {
+      "id": "format.time",
+      "text": "{day} {month} {year} {hours}:{minutes}",
+      "surface": [
+        "pane",
+        "details",
+        "files",
+        "log"
+      ],
+      "where": [
+        {
+          "as": "text"
+        },
+        {
+          "as": "tooltip"
+        }
+      ],
+      "when": "a date and time, on every surface and in every tooltip: the day, the month’s first three letters, the year and the 24-hour clock (“2 Nov 2026 09:30”), the same on every computer whatever the system’s language. Where the day is plain from the place the time stands alone (“09:33”, `log.row.time`); a line of another day than its session’s has the day and month before the time (“2 Nov, 09:33”); a date alone is the day and month, with the year once it is another year’s (“2 Nov”, `files.added`)",
+      "source": "src/renderer/pages/scripts/dapp-log-view.js",
+      "states": []
+    },
+    {
       "id": "format.key",
       "text": "{start}…{end}",
       "surface": [
@@ -5304,7 +5303,7 @@
         "sheet-update/release-note-long-whole",
         "sheet-update/release-note-lines"
       ],
-      "statesMore": 19
+      "statesMore": 21
     },
     {
       "id": "format.hex",
@@ -5428,7 +5427,10 @@
       ],
       "when": "a line under Validation errors on the Update failed notice, when the new build’s manifest breaks this rule",
       "source": "src/main/dapps/manifest-validator.js",
-      "states": []
+      "states": [
+        "sheet-update-failed/invalid",
+        "sheet-update-failed/invalid-whole"
+      ]
     },
     {
       "id": "manifest-error.x-must-be-a-string",
@@ -5444,7 +5446,10 @@
       ],
       "when": "a line under Validation errors on the Update failed notice, when the new build’s manifest breaks this rule",
       "source": "src/main/dapps/manifest-validator.js",
-      "states": []
+      "states": [
+        "sheet-update-failed/invalid",
+        "sheet-update-failed/invalid-whole"
+      ]
     },
     {
       "id": "manifest-error.x-must-not-be-empty",
@@ -5460,7 +5465,10 @@
       ],
       "when": "a line under Validation errors on the Update failed notice, when the new build’s manifest breaks this rule",
       "source": "src/main/dapps/manifest-validator.js",
-      "states": []
+      "states": [
+        "sheet-update-failed/invalid",
+        "sheet-update-failed/invalid-whole"
+      ]
     },
     {
       "id": "manifest-error.x-longer-than-x-characters",
@@ -5726,7 +5734,7 @@
       ],
       "where": [
         {
-          "test": "dapp-sheet-body",
+          "test": "dapp-notice-errors",
           "as": "text"
         }
       ],
@@ -5815,7 +5823,10 @@
       ],
       "when": "a line under Validation errors on the Update failed notice, when the new build’s manifest breaks this rule",
       "source": "src/main/dapps/manifest-validator.js",
-      "states": []
+      "states": [
+        "sheet-update-failed/invalid",
+        "sheet-update-failed/invalid-whole"
+      ]
     },
     {
       "id": "manifest-error.schema-must-be-a-string",
@@ -6268,6 +6279,22 @@
       ]
     },
     {
+      "id": "manifest-error.signature-reason",
+      "text": "signature: {reason}",
+      "surface": [
+        "sheet-update-failed"
+      ],
+      "where": [
+        {
+          "test": "dapp-notice-errors",
+          "as": "text"
+        }
+      ],
+      "when": "a line under Validation errors on the Update failed notice, when the new build’s manifest carries a signature that does not verify (SPEC §4.6); {reason} is one of bad_public_key, bad_signature, mismatch, verify_failed",
+      "source": "src/main/dapps/manifest-fetcher.js",
+      "states": []
+    },
+    {
       "id": "launcher.locked.title",
       "text": "Locked",
       "surface": [
@@ -6486,7 +6513,7 @@
     },
     {
       "id": "launcher.log.name",
-      "text": "Session log",
+      "text": "Activity log",
       "surface": [
         "launcher"
       ],
@@ -7555,7 +7582,7 @@
           "as": "tooltip"
         }
       ],
-      "when": "the tooltip of a key’s name: the name whole, and when its value last changed, as the system’s own short date and time, which follows the system’s language (here “11/2/2026, 9:30:24 AM”)",
+      "when": "the tooltip of a key’s name: the name whole, and when its value last changed, written as `format.time` gives (“2 Nov 2026 09:30”)",
       "source": "src/renderer/pages/scripts/dapps.js",
       "states": [
         "details/full",
@@ -7780,6 +7807,22 @@
       ]
     },
     {
+      "id": "details.safe.delete.confirm",
+      "text": "Delete {key}? This cannot be undone.",
+      "surface": [
+        "details"
+      ],
+      "where": [
+        {
+          "test": "safe-delete",
+          "as": "confirm"
+        }
+      ],
+      "when": "the system’s confirm box after a click on a key’s delete",
+      "source": "src/renderer/pages/scripts/dapps.js",
+      "states": []
+    },
+    {
       "id": "details.safe.delete.name",
       "text": "Delete {key}",
       "surface": [
@@ -7830,7 +7873,7 @@
           "as": "text"
         }
       ],
-      "when": "under that title (“1 key” for one); the time as the system’s own short date and time, which follows the system’s language (here “11/2/2026, 9:30:24 AM”)",
+      "when": "under that title (“1 key” for one); the time written as `format.time` gives (“2 Nov 2026 09:30”)",
       "source": "src/renderer/pages/scripts/dapps.js",
       "states": [
         "details/tile-safe-previous-build"
@@ -10454,7 +10497,7 @@
           "as": "tooltip"
         }
       ],
-      "when": "a line of that tooltip: when the file was added, as the system’s own short date and time, which follows the system’s language (here “11/2/2026, 9:30:24 AM”)",
+      "when": "a line of that tooltip: when the file was added, written as `format.time` gives (“2 Nov 2026 09:30”)",
       "source": "src/renderer/pages/scripts/files.js",
       "states": [
         "files/folders-open",
@@ -10557,7 +10600,7 @@
           "as": "tooltip"
         }
       ],
-      "when": "the tooltip of a row’s date: when the entry was added, as the system’s own short date and time, which follows the system’s language (here “11/2/2026, 9:30:24 AM”)",
+      "when": "the tooltip of a row’s date: when the entry was added, written as `format.time` gives (“2 Nov 2026 09:30”)",
       "source": "src/renderer/pages/scripts/files.js",
       "states": [
         "files/folders-open",
@@ -11546,7 +11589,7 @@
         "log/who-open",
         "log/search"
       ],
-      "statesMore": 2
+      "statesMore": 3
     },
     {
       "id": "log.title",
@@ -11570,7 +11613,7 @@
         "log/who-open",
         "log/search"
       ],
-      "statesMore": 2
+      "statesMore": 3
     },
     {
       "id": "log.kept",
@@ -11594,7 +11637,7 @@
         "log/who-open",
         "log/search"
       ],
-      "statesMore": 2
+      "statesMore": 3
     },
     {
       "id": "log.search",
@@ -11618,7 +11661,7 @@
         "log/who-open",
         "log/search"
       ],
-      "statesMore": 2
+      "statesMore": 3
     },
     {
       "id": "log.search.name",
@@ -11642,7 +11685,7 @@
         "log/who-open",
         "log/search"
       ],
-      "statesMore": 2
+      "statesMore": 3
     },
     {
       "id": "log.filter.type",
@@ -11666,7 +11709,7 @@
         "log/who-open",
         "log/search"
       ],
-      "statesMore": 2
+      "statesMore": 3
     },
     {
       "id": "log.filter.who",
@@ -11690,7 +11733,7 @@
         "log/who-open",
         "log/search"
       ],
-      "statesMore": 2
+      "statesMore": 3
     },
     {
       "id": "log.type.all",
@@ -11716,9 +11759,9 @@
         "log/type-open",
         "log/who-open",
         "log/search",
-        "log/cleared"
+        "log/from-history"
       ],
-      "statesMore": 1
+      "statesMore": 2
     },
     {
       "id": "log.type.session",
@@ -11841,7 +11884,7 @@
         "log/who-open",
         "log/search"
       ],
-      "statesMore": 2
+      "statesMore": 3
     },
     {
       "id": "log.who.user",
@@ -11919,7 +11962,7 @@
         "log/who-open",
         "log/search"
       ],
-      "statesMore": 2
+      "statesMore": 3
     },
     {
       "id": "log.clear",
@@ -11943,7 +11986,7 @@
         "log/who-open",
         "log/search"
       ],
-      "statesMore": 2
+      "statesMore": 3
     },
     {
       "id": "log.clear.confirm",
@@ -11977,13 +12020,13 @@
       "source": "src/renderer/pages/dapps.html",
       "states": [
         "log/empty",
+        "log/another-day",
         "log/sessions",
         "log/earlier-open",
         "log/rows-open",
-        "log/type-open",
-        "log/type-session"
+        "log/type-open"
       ],
-      "statesMore": 12
+      "statesMore": 14
     },
     {
       "id": "log.none.filter",
@@ -12002,22 +12045,6 @@
       "states": [
         "log/search-none"
       ]
-    },
-    {
-      "id": "log.none",
-      "text": "Nothing is logged yet",
-      "surface": [
-        "log"
-      ],
-      "where": [
-        {
-          "test": "log-sessions",
-          "as": "text"
-        }
-      ],
-      "when": "in the box, while the log holds no session (not reached: opening the page is within a session)",
-      "source": "src/renderer/pages/scripts/dapps.js",
-      "states": []
     },
     {
       "id": "log.line.dapp-added",
@@ -12042,7 +12069,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 10
+      "statesMore": 12
     },
     {
       "id": "log.line.dapp-added.none",
@@ -12130,7 +12157,25 @@
           "as": "text"
         }
       ],
-      "when": "a line of the log: a dApp was removed from Signing key changed (“…removed too” when they went with it)",
+      "when": "a line of the log: a dApp was removed while its signing-key warning waited (the Remove dApp sheet that Remove… on Signing key changed raises), its shared files kept",
+      "source": "src/renderer/pages/scripts/dapp-log-view.js",
+      "states": []
+    },
+    {
+      "id": "log.line.dapp-removed.key-change.removed",
+      "text": "Removed {dapp} after the signing-key warning; its shared files were removed too",
+      "surface": [
+        "pane",
+        "log",
+        "details"
+      ],
+      "where": [
+        {
+          "test": "dlog-row-head",
+          "as": "text"
+        }
+      ],
+      "when": "a line of the log: the same, its shared files removed with it",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": []
     },
@@ -12211,7 +12256,7 @@
         "log/earlier-open",
         "log/rows-open"
       ],
-      "statesMore": 4
+      "statesMore": 5
     },
     {
       "id": "log.line.capability-paused",
@@ -12326,7 +12371,7 @@
         "pane/banner-key-change",
         "pane/banner-error-reading"
       ],
-      "statesMore": 12
+      "statesMore": 13
     },
     {
       "id": "log.line.dapp-resumed",
@@ -12351,7 +12396,7 @@
         "pane/banner-error-reading",
         "pane/banner-update-freedom"
       ],
-      "statesMore": 10
+      "statesMore": 11
     },
     {
       "id": "log.line.notice-raised.update",
@@ -12376,7 +12421,7 @@
         "pane/everything",
         "log/earlier-open"
       ],
-      "statesMore": 2
+      "statesMore": 3
     },
     {
       "id": "log.line.notice-raised.missing",
@@ -12476,7 +12521,8 @@
       "states": [
         "log/earlier-open",
         "log/type-settings",
-        "log/who-user"
+        "log/who-user",
+        "log/from-history"
       ]
     },
     {
@@ -12717,7 +12763,7 @@
         "log/type-safe",
         "log/who-open"
       ],
-      "statesMore": 1
+      "statesMore": 2
     },
     {
       "id": "log.line.data-exported.dapp",
@@ -12963,7 +13009,7 @@
         "log/type-files",
         "log/who-open"
       ],
-      "statesMore": 1
+      "statesMore": 2
     },
     {
       "id": "log.line.file-copied-to-shared.swarm",
@@ -13289,7 +13335,7 @@
         "log/earlier-open",
         "log/rows-open"
       ],
-      "statesMore": 5
+      "statesMore": 6
     },
     {
       "id": "log.line.agent.conversation.none",
@@ -13332,7 +13378,7 @@
         "log/earlier-open",
         "log/rows-open"
       ],
-      "statesMore": 4
+      "statesMore": 5
     },
     {
       "id": "log.line.session.unlocked",
@@ -13426,7 +13472,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 26
+      "statesMore": 28
     },
     {
       "id": "log.session.rule",
@@ -13451,7 +13497,7 @@
         "pane/banner-connected",
         "pane/banner-paused"
       ],
-      "statesMore": 31
+      "statesMore": 33
     },
     {
       "id": "log.session.new",
@@ -13476,7 +13522,7 @@
         "pane/banner-connected",
         "pane/banner-paused"
       ],
-      "statesMore": 31
+      "statesMore": 33
     },
     {
       "id": "log.session.start",
@@ -13486,6 +13532,10 @@
         "log"
       ],
       "where": [
+        {
+          "test": "dlog-new-session",
+          "as": "tooltip"
+        },
         {
           "test": "dlog-new-session",
           "as": "text"
@@ -13501,7 +13551,7 @@
         "pane/banner-connected",
         "pane/banner-paused"
       ],
-      "statesMore": 31
+      "statesMore": 33
     },
     {
       "id": "log.session.past",
@@ -13525,7 +13575,7 @@
         "log/type-settings",
         "log/type-dapp"
       ],
-      "statesMore": 4
+      "statesMore": 5
     },
     {
       "id": "log.session.span",
@@ -13549,7 +13599,7 @@
         "log/type-settings",
         "log/type-dapp"
       ],
-      "statesMore": 4
+      "statesMore": 5
     },
     {
       "id": "log.session.span.tooltip",
@@ -13563,7 +13613,7 @@
           "as": "tooltip"
         }
       ],
-      "when": "the tooltip of an earlier session’s line: its start and its end, each as the system’s own short date and time, which follows the system’s language (here “11/2/2026, 9:30:24 AM”)",
+      "when": "the tooltip of an earlier session’s line: its start and its end, each written as `format.time` gives (“2 Nov 2026 09:30”)",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": [
         "log/sessions",
@@ -13573,7 +13623,7 @@
         "log/type-settings",
         "log/type-dapp"
       ],
-      "statesMore": 4
+      "statesMore": 5
     },
     {
       "id": "log.time.tooltip",
@@ -13589,6 +13639,10 @@
           "as": "tooltip"
         },
         {
+          "test": "dlog-new-session",
+          "as": "text"
+        },
+        {
           "test": "dlog-row-head",
           "as": "tooltip"
         },
@@ -13597,7 +13651,7 @@
           "as": "tooltip"
         }
       ],
-      "when": "the tooltip of a time: of a line’s, of “new session”’s date, of a line of what Freedom Agent did: the system’s own short date and time, which follows the system’s language (here “11/2/2026, 9:30:24 AM”)",
+      "when": "the tooltip of a time: of a line’s, of “new session”’s date, of a line of what Freedom Agent did: written as `format.time` gives (“2 Nov 2026 09:30”)",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": [
         "pane/banner-not-a-dapp-web",
@@ -13607,7 +13661,7 @@
         "pane/banner-connected",
         "pane/banner-paused"
       ],
-      "statesMore": 38
+      "statesMore": 40
     },
     {
       "id": "log.session.none",
@@ -13676,7 +13730,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 31
+      "statesMore": 33
     },
     {
       "id": "log.row.user",
@@ -13702,7 +13756,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 29
+      "statesMore": 31
     },
     {
       "id": "log.row.agent",
@@ -13720,14 +13774,14 @@
       "when": "the second column of what Freedom Agent did, and of a dApp’s line on a tab it held",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": [
-        "pane/log-rows",
-        "pane/log-rows-open",
-        "pane/log-rows-open-top",
-        "log/sessions",
-        "log/earlier-open",
-        "log/rows-open"
+        "pane/banner-agent",
+        "pane/banner-provider-unavailable",
+        "pane/banner-update-waiting",
+        "pane/banner-key-change",
+        "pane/banner-error-reading",
+        "pane/banner-update-freedom"
       ],
-      "statesMore": 6
+      "statesMore": 14
     },
     {
       "id": "log.row.browser",
@@ -13752,7 +13806,7 @@
         "pane/everything",
         "pane/log-rows"
       ],
-      "statesMore": 10
+      "statesMore": 11
     },
     {
       "id": "log.row.closed",
@@ -13782,7 +13836,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 20
+      "statesMore": 22
     },
     {
       "id": "log.row.open",
@@ -13812,7 +13866,7 @@
         "details/permissions-off",
         "details/no-data"
       ],
-      "statesMore": 10
+      "statesMore": 11
     },
     {
       "id": "log.label.session",
@@ -13862,7 +13916,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 17
+      "statesMore": 19
     },
     {
       "id": "log.label.files",
@@ -13887,7 +13941,7 @@
         "log/earlier-open",
         "log/rows-open"
       ],
-      "statesMore": 7
+      "statesMore": 8
     },
     {
       "id": "log.label.safe",
@@ -13911,7 +13965,7 @@
         "log/type-safe",
         "log/who-open"
       ],
-      "statesMore": 2
+      "statesMore": 3
     },
     {
       "id": "log.row.colon",
@@ -13937,7 +13991,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 31
+      "statesMore": 33
     },
     {
       "id": "log.mark.dev",
@@ -14018,7 +14072,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 26
+      "statesMore": 28
     },
     {
       "id": "log.entry.none",
@@ -14063,7 +14117,7 @@
           "as": "tooltip"
         }
       ],
-      "when": "the tooltip of a call’s line: its provider’s id and when it was made, as the system’s own short date and time, which follows the system’s language (here “11/2/2026, 9:30:24 AM”); “ to {time}” after it when calls were folded into the line",
+      "when": "the tooltip of a call’s line: its provider’s id and when it was made, written as `format.time` gives (“2 Nov 2026 09:30”); “ to {time}” after it when calls were folded into the line",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": [
         "pane/log-rows-open",
@@ -14298,7 +14352,7 @@
     },
     {
       "id": "log.entry.fact.was",
-      "text": "was {mark}",
+      "text": "was {name}",
       "surface": [
         "pane",
         "log",
@@ -14310,7 +14364,7 @@
           "as": "text"
         }
       ],
-      "when": "a fact of an entry’s line, muted, the facts set apart by “ · ”: a change of mark: the mark before",
+      "when": "a fact of an entry’s line, muted, the facts set apart by “ · ”: a rename (`files_rename`): the name before",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": []
     },
@@ -14917,7 +14971,7 @@
     },
     {
       "id": "picker.log",
-      "text": "Export the session log",
+      "text": "Export the activity log",
       "surface": [
         "log"
       ],

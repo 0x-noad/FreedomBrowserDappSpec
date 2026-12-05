@@ -62,7 +62,7 @@ the manifest block (§6) is new in `/2`.
 
 | id | tier | scope shape | always-allow | consent string | (i) line |
 |---|---|---|---|---|---|
-| `radicle:node` | `per-call` | none | eligible, except unseed of a user-seeded repo (never) | "Seed and sync repositories on your node" | "Allows this dApp to maintain local copies of code repositories, share them with peers, and fetch updates." |
+| `radicle:node` | `per-call` | none | eligible, except unseed of a repo this dapp did not seed (never) | "Seed and sync repositories on your node" | "Allows this dApp to maintain local copies of code repositories, share them with peers, and fetch updates." |
 | `radicle:signing` | `per-call` | none | eligible | "Read, write and comment as you" | "Allows this dApp to see your Radicle identity, and to create or update issues and comments signed with it." |
 
 How the unified sheet maps to the shipped grant model:
@@ -83,8 +83,9 @@ How the unified sheet maps to the shipped grant model:
   §6.2), is that auto-approve: with it on, `radicle_seed` and
   `radicle_unseed` run without a per-repo prompt. `radicle_sync` never
   prompts and is limited to already-seeded repos.
-- **Never auto-approvable:** `radicle_unseed` of a repo the **user** seeded
-  by hand (one with no dapp recorded against it, §8). It prompts whatever
+- **Never auto-approvable:** `radicle_unseed` of a repo this dapp did
+  **not** seed: one with no seed record of this dapp's (§8), whether the
+  user seeded it by hand or another dapp did. It prompts whatever
   always-allow says, and its prompt offers no Auto-approve row.
 - `radicle:signing` ticked grants the shipped signing tier
   (`radicle_getIdentity` and every COB write) with the `signing`
@@ -112,7 +113,7 @@ which follows the Swarm table (`SPEC.md` §7.11).
 | `radicle_listSeededRepos` | upstream (node-global list) | connected | never | no | none | 60 s |
 | `radicle_getSeedStatus` | upstream (replication snapshot) | connected | never | no | none | 60 s |
 | `radicle_seed` | upstream (resolves at once; progress via `seedStatus`) | `radicle:node` | per repo unless always-allow | no | host-set write budget, §4.1 | 300 s |
-| `radicle_unseed` | upstream (cancels a fetch in flight) | `radicle:node` | per repo unless always-allow; **always** for a user-seeded repo | no | host-set write budget, §4.1 | 300 s |
+| `radicle_unseed` | upstream (cancels a fetch in flight) | `radicle:node` | per repo unless always-allow; **always** for a repo this dapp did not seed | no | host-set write budget, §4.1 | 300 s |
 | `radicle_sync` | upstream | `radicle:node` | never; seeded repos only (`not_seeded`) | no | host-set write budget, §4.1 | 60 s |
 | `radicle_getIdentity` | upstream (`{ did, nid, alias }`) | `radicle:signing` | never for an added dapp (`4100` without the row, §7); for a site without a record, as shipped, the first call may prompt | no | none | 300 s |
 | `radicle_createIssue`, `radicle_commentIssue`, `radicle_editIssueState`, `radicle_commentPatch` | upstream (announce before returning; irrevocable once gossiped) | `radicle:signing` | per write unless always-allow | no | host-set write budget, §4.1 | 300 s |
@@ -336,10 +337,12 @@ Auto-approve's (i) line: "Allows this dApp to seed and unseed
 repositories without asking each time. Turn it off in this dApp's
 settings."
 
-A `radicle_unseed` of a repository the user seeded by hand always
-prompts (§3). That prompt has no Auto-approve row, and its (i) line has
-a second sentence: "You seeded this repository yourself, so unseeding it
-always asks." `radicle_sync` raises no prompt.
+A `radicle_unseed` of a repository the dapp did not seed always prompts
+(§3). That prompt has no Auto-approve row, and its (i) line has a second
+sentence: "This dApp did not seed this repository, so unseeding it
+always asks." (`infoWhenSeededByHand` in `registry.json`, which keeps
+its name from when the rule covered hand-seeded repositories alone.)
+`radicle_sync` raises no prompt.
 
 **`radicle:signing`**
 
@@ -393,8 +396,9 @@ agent_custody`; elsewhere **Reject** is the shipped `4001`.
 3. The host MUST record the dapp key against each RID a dapp's
    `radicle_seed` is approved for, remove the record on unseed, and never
    attribute a user-seeded repo to a dapp.
-4. The host MUST prompt every `radicle_unseed` of a repo with no dapp
-   record, whatever the `node` always-allow state.
+4. The host MUST prompt every `radicle_unseed` of a repo that has no
+   seed record of the calling dapp's, whatever the `node` always-allow
+   state.
 5. The host MUST show the per-call prompts of an added dapp as sheets of
    the dApps pane (`SPEC.md` §10.2, §10.10), in the words of §9.5 and
    with the rows it lists, and keep the shipped surfaces for non-dapp
@@ -455,9 +459,10 @@ Conformance checklist (`examples/radicle/`):
 - [ ] no Radicle row ticked leaves the key unconnected and
       `radicle_requestAccess` opens the unified sheet again, never the
       shipped connect prompt;
-- [ ] `radicle_unseed` of a repo the user seeded by hand prompts even with
-      `node` always-allow on, with no Auto-approve row and the second
-      sentence of §9.5 in its (i) line;
+- [ ] `radicle_unseed` of a repo the dapp did not seed (seeded by hand,
+      or by another dapp) prompts even with `node` always-allow on, with
+      no Auto-approve row and the second sentence of §9.5 in its (i)
+      line;
 - [ ] the Radicle section's header on the details page shows the
       provider's icon (§1) unaltered;
 - [ ] a dapp-seeded repo appears on the details page with Unseed, and a

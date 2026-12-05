@@ -581,8 +581,8 @@ tier, scope shape, consent string and (i) line, and `registry.json`
 | `per-call` | each use prompts (§10.10), unless the user has set **always-allow** for that capability on the call's own prompt or on the details page (§10.4); the consent sheet never sets it. Anything that leaves the device, costs the user, or is irreversible: Swarm publish, feed writes, messaging sends |
 
 Some capabilities are **never** eligible for always-allow, whatever the
-manifest or the user's toggles say: Radicle unseed of a repo the user
-seeded by hand, and anything a provider document so marks. The wallet's
+manifest or the user's toggles say: Radicle unseed of a repo the dapp
+did not seed, and anything a provider document so marks. The wallet's
 signing and transaction prompts are outside this specification altogether
 (§6.14) and can never be pre-answered by it.
 
@@ -990,7 +990,7 @@ in. The host MUST record at least:
 | pausing | a dapp or a capability paused or resumed |
 | updates | an update notice raised; approved, with the old and new version, any capability added and the release note shown on the notice (§5.3), kept as author text; declined; a manifest found missing or invalid (§5.6) |
 | signing | a signing-key warning raised, with its kind; the dapp re-added or removed after it; a rotation accepted (§5.7) |
-| storage | an allowance changed, and whether through the storage prompt; the pool cap changed; safe values, a held store or files deleted or exported by the user, and a safe value copied to the clipboard from the details page (never naming a safe key); files added, copied to Shared, copied out or published (where a provider offers the verb, §10.5 slot 2) by the user in `freedom://files`, and a node entry deleted there (§10.5 slot 1; also one a dapp put on the node: it is this change and not a provider control). Files added and files deleted fold by action; a copy to Shared and a node entry's delete are each an entry of their own, naming the folder the copy came from ("from {dapp}", "from {dapp} (previous build)", "from Swarm") or the node |
+| storage | an allowance changed, and whether through the storage prompt; the pool cap changed; safe values, a held store or files deleted or exported by the user, and a safe value copied to the clipboard from the details page (never naming a safe key); files added, copied to Shared, copied out or published (where a provider offers the verb, §10.5 slot 2) by the user in `freedom://files`, and a node entry deleted there (§10.5 slot 1; also one a dapp put on the node: it is this change and not a provider control). Files added and files deleted fold by action; a copy to Shared and a node entry's delete are each an entry of their own, naming the folder the copy came from ("from {dapp}", "from {dapp} (previous build)", "from Swarm") or the node; the delete of a file held from a previous build names it the same way and folds with its own kind alone |
 | provider controls | a control the user used in a provider's section of a details page (a Radicle unseed), and a wallet disconnect there |
 | development | the developer setting turned on or off; development data wiped |
 | the log | the whole log cleared (the first entry of the store that follows) |
@@ -1870,7 +1870,9 @@ folders. Its Author is the dapp; its menu has **Copy to Shared**,
 **Export** and **Delete** and nothing else. **Copy to Shared** works as
 on any private file: the copy is the user's own shared file, which every
 dapp that reads shared files can read, the re-added dapp among them, and
-the held file stays where it is. What the page never does is put a held
+the held file stays where it is. A **Delete** is recorded as a
+previous build's ("from {dapp} (previous build)", §6.12) and folds with
+its own kind alone. What the page never does is put a held
 file into the dapp's own folder: no item, and no drag, copies or moves
 one there. In the flat list of a search or a
 filter a held file is listed with the words "previous build" after its

@@ -148,10 +148,6 @@ line by its id in the catalogue.
 | `dapps-open-files` | Files (`launcher.files`), which is also its accessible name | Opens `freedom://files` in another tab, as that page is at rest, with no author chosen; the launcher stays in its own tab. The id is also that of the pane's **Files storage** figure, which `pane.md` describes and which opens the same page | no | none | nothing | |
 | `dapp-tile` | the tile (§3.1) | Shows that dApp's details page in this tab. A tile has no other action (`SPEC.md` §10.3) | no | none | nothing | no tile while no dApp is added, or while the search matches none |
 
-The reference pages give **Log** the accessible name "Session log". They
-predate the rule that the log is called "Activity log" on every surface
-(`SPEC.md` §10.2), which the catalogue follows (`launcher.log.name`).
-
 ## 5. By state
 
 - **No identity; before the first unlock.** The screens of §3.3 stand in

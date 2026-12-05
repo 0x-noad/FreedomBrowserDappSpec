@@ -1,7 +1,20 @@
 {"type":"session","event":"new","session":"1793611800000-000000","time":1793611800000,"end":1793613654000}
+{"type":"visit","session":"1793611800000-000000","id":"v2","time":1793611800000,"end":1793612124000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.4.0"}}
+{"session":"1793611800000-000000","id":"e1","time":1793611800000,"type":"change","event":"dapp-added","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.4.0"},"detail":{"capabilities":["safe:store","files:own","files:read","swarm:publish","swarm:feeds","swarm:signing","swarm:messaging","radicle:node","radicle:signing"]}}
+{"session":"1793611800000-000000","id":"e3","type":"dapp","time":1793611820000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.4.0"},"visit":"v2","provider":"files","action":"files_write","outcome":"ok","via":"grant","target":"march.md","size":2048,"detail":{"mark":"shared","overwritten":false}}
+{"session":"1793611800000-000000","id":"e4","type":"dapp","time":1793611824000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.4.0"},"visit":"v2","provider":"safe","action":"safe_set","outcome":"ok","via":"grant","size":1802}
+{"type":"visit","session":"1793611800000-000000","id":"v6","time":1793612124000,"end":1793613654000,"dapp":{"key":"weatherlog.eth","name":"Weather Log","version":"0.4.0"}}
+{"session":"1793611800000-000000","id":"e5","time":1793612124000,"type":"change","event":"dapp-added","by":"user","dapp":{"key":"weatherlog.eth","name":"Weather Log","version":"0.4.0"},"detail":{"capabilities":["safe:store","files:own"]}}
+{"session":"1793611800000-000000","id":"e7","type":"dapp","time":1793612154000,"dapp":{"key":"weatherlog.eth","name":"Weather Log","version":"0.4.0"},"visit":"v6","provider":"safe","action":"safe_set","outcome":"ok","via":"grant","size":642}
 {"type":"session","event":"new","session":"1793703654000-000000","time":1793703654000,"end":1793704729000}
+{"type":"visit","session":"1793703654000-000000","id":"v1","time":1793703654000,"end":1793703654000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.4.0"}}
+{"session":"1793703654000-000000","id":"e2","time":1793703654000,"type":"change","event":"notice-raised","by":"host","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.4.0"},"detail":{"kind":"update","fromVersion":"1.4.0","toVersion":"1.5.0"}}
+{"type":"visit","session":"1793703654000-000000","id":"v4","time":1793703709000,"end":1793703829000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
+{"session":"1793703654000-000000","id":"e3","time":1793703709000,"type":"change","event":"update-approved","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"detail":{"fromVersion":"1.4.0","toVersion":"1.5.0","releaseNote":{"text":"Search is faster, and a notebook can be exported as one file.","url":"https://fieldnotes.example/releases/1.5.0"}}}
+{"type":"visit","session":"1793703654000-000000","id":"v5","time":1793703829000,"end":1793703829000,"dapp":{"key":"weatherlog.eth","name":"Weather Log","version":"0.4.0"}}
+{"session":"1793703654000-000000","id":"e6","time":1793703829000,"type":"change","event":"notice-raised","by":"host","dapp":{"key":"weatherlog.eth","name":"Weather Log","version":"0.4.0"},"detail":{"kind":"missing","fromVersion":"0.4.0","toVersion":""}}
 {"type":"session","event":"new","session":"1793783929000-000000","time":1793783929000,"end":null}
-{"type":"visit","session":"1793783929000-000000","id":"v1","time":1793783929000,"end":1793784096000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
+{"type":"visit","session":"1793783929000-000000","id":"v1","time":1793783929000,"end":1793784040000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
 {"session":"1793783929000-000000","id":"e2","type":"dapp","time":1793783949000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"visit":"v1","provider":"files","action":"files_write","outcome":"ok","via":"grant","target":"april.md","size":3100,"detail":{"mark":"shared","overwritten":false}}
 {"session":"1793783929000-000000","id":"e3","type":"dapp","time":1793783953000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"visit":"v1","provider":"safe","action":"safe_set","outcome":"ok","via":"grant","size":5709,"count":3,"until":1793783953000}
 {"session":"1793783929000-000000","id":"e4","time":1793783963000,"type":"change","event":"capability-relinquished","by":"dapp","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"detail":{"capabilities":["swarm:messaging"]},"visit":"v1"}
@@ -11,14 +24,16 @@
 {"session":"1793783929000-000000","id":"e8","time":1793784010000,"type":"agent","event":"listed","group":"g7","detail":{"patterns":["text/*"],"files":2}}
 {"session":"1793783929000-000000","id":"e9","type":"agent","time":1793784010000,"event":"read","group":"g7","author":"fieldnotes.eth","name":"march.md","fileType":"text/markdown","size":2048}
 {"session":"1793783929000-000000","id":"ea","type":"agent","time":1793784010000,"event":"added","group":"g7","author":"agent","name":"summary.txt","fileType":"text/plain","size":19}
-{"type":"group","session":"1793783929000-000000","id":"gb","kind":"custody","time":1793784040000,"end":1793784046000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
-{"session":"1793783929000-000000","id":"ec","type":"dapp","time":1793784046000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"visit":"v1","provider":"files","action":"files_write","outcome":"ok","via":"custody","target":"may.md","size":900,"detail":{"mark":"private","overwritten":false},"group":"gb"}
-{"session":"1793783929000-000000","id":"ed","time":1793784096000,"type":"change","event":"dapp-paused","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
-{"type":"visit","session":"1793783929000-000000","id":"vf","time":1793784104000,"end":null,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
-{"session":"1793783929000-000000","id":"ee","time":1793784104000,"type":"change","event":"dapp-resumed","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
-{"session":"1793783929000-000000","id":"eg","time":1793785004000,"type":"session","event":"locked","by":"host","reason":"idle","idleMs":900000}
-{"session":"1793783929000-000000","id":"eh","time":1793785049000,"type":"session","event":"unlocked","by":"user"}
-{"session":"1793783929000-000000","id":"ei","time":1793785109000,"type":"change","event":"safe-copied","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"detail":{"kind":"json","size":1904}}
-{"session":"1793783929000-000000","id":"ej","time":1793785149000,"type":"change","event":"files-added","by":"user","detail":{"files":1,"bytes":1480}}
-{"session":"1793783929000-000000","id":"ek","time":1793785169000,"type":"change","event":"file-copied-to-shared","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"detail":{"name":"may.md","size":900,"from":"private"}}
-{"session":"1793783929000-000000","id":"el","time":1793785189000,"type":"change","event":"node-entry-deleted","by":"user","detail":{"provider":"swarm","name":"allotment-poster.pdf"}}
+{"type":"visit","session":"1793783929000-000000","id":"vb","time":1793784040000,"end":1793784066000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"agent":true}
+{"type":"group","session":"1793783929000-000000","id":"gc","kind":"custody","time":1793784040000,"end":1793784046000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
+{"session":"1793783929000-000000","id":"ed","type":"dapp","time":1793784046000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"visit":"vb","provider":"files","action":"files_write","outcome":"ok","via":"custody","target":"may.md","size":900,"detail":{"mark":"private","overwritten":false},"group":"gc"}
+{"type":"visit","session":"1793783929000-000000","id":"ve","time":1793784066000,"end":1793784096000,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
+{"session":"1793783929000-000000","id":"ef","time":1793784096000,"type":"change","event":"dapp-paused","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
+{"type":"visit","session":"1793783929000-000000","id":"vh","time":1793784104000,"end":null,"dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
+{"session":"1793783929000-000000","id":"eg","time":1793784104000,"type":"change","event":"dapp-resumed","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"}}
+{"session":"1793783929000-000000","id":"ei","time":1793785004000,"type":"session","event":"locked","by":"host","reason":"idle","idleMs":900000}
+{"session":"1793783929000-000000","id":"ej","time":1793785049000,"type":"session","event":"unlocked","by":"user"}
+{"session":"1793783929000-000000","id":"ek","time":1793785109000,"type":"change","event":"safe-copied","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"detail":{"kind":"json","size":1904}}
+{"session":"1793783929000-000000","id":"el","time":1793785149000,"type":"change","event":"files-added","by":"user","detail":{"files":1,"bytes":1480}}
+{"session":"1793783929000-000000","id":"em","time":1793785169000,"type":"change","event":"file-copied-to-shared","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"detail":{"name":"may.md","size":900,"from":"private"}}
+{"session":"1793783929000-000000","id":"en","time":1793785189000,"type":"change","event":"node-entry-deleted","by":"user","detail":{"provider":"swarm","name":"allotment-poster.pdf"}}

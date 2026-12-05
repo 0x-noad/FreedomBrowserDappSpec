@@ -92,13 +92,13 @@
       "surface": "files",
       "title": "freedom://files (SPEC §10.5)",
       "states": 29,
-      "unreached": 3
+      "unreached": 4
     },
     {
       "surface": "log",
       "title": "freedom://dapps/log (SPEC §10.9)",
-      "states": 18,
-      "unreached": 2
+      "states": 20,
+      "unreached": 1
     },
     {
       "surface": "other",
@@ -697,7 +697,7 @@
       "id": "pane/banner-error-reading",
       "surface": "pane",
       "state": "banner-error-reading",
-      "title": "Banner: Error reading this dApp: no helper line and no action (the notice opens from the indicator)",
+      "title": "Banner: Error reading this dApp: the helper line, and Review opens Update failed",
       "reach": "Weather Log (weatherlog.eth), added; its name now serves a build with no freedom-manifest.json; load the dApp again.",
       "files": {
         "dark": "pane/banner-error-reading.dark.png",
@@ -768,7 +768,7 @@
       "id": "pane/rest-empty",
       "surface": "pane",
       "state": "rest-empty",
-      "title": "At rest on a new profile: no dApps, an empty Session log, Settings and Developer settings collapsed",
+      "title": "At rest on a new profile: no dApps, an empty Activity log, Settings and Developer settings collapsed",
       "reach": "A new profile, the identity unlocked, a new tab; open the sidebar on its dApps tab.",
       "files": {
         "dark": "pane/rest-empty.dark.png",
@@ -1040,7 +1040,7 @@
       "surface": "pane",
       "state": "summary-list-few",
       "title": "Summary with figures, and the dApps list with three dApps: the one open in the tab has a purple dot",
-      "reach": "Field Notes (with a 1.8 KB Safe value and two files, 48 KB and 350 KB), Tide Tables and Small Press added; Small Press is open in the tab. The Session log is collapsed.",
+      "reach": "Field Notes (with a 1.8 KB Safe value and two files, 48 KB and 350 KB), Tide Tables and Small Press added; Small Press is open in the tab. The Activity log is collapsed.",
       "files": {
         "dark": "pane/summary-list-few.dark.png",
         "light": "pane/summary-list-few.light.png",
@@ -1062,7 +1062,7 @@
       "surface": "pane",
       "state": "list-dots",
       "title": "The dApps list: a dot in each state’s colour over the icon, none on an idle dApp, a monogram for a dApp with no icon, a DEV row",
-      "reach": "Seven dApps added. Field Notes is open in the tab (purple); Tide Tables is paused (yellow); Small Press has an update waiting (orange); Chorus is signed by another key and Weather Log’s build has no manifest (red); Seed Swap (no icon) and Sketchbook (dev:) are idle. Summary and the Session log are collapsed.",
+      "reach": "Seven dApps added. Field Notes is open in the tab (purple); Tide Tables is paused (yellow); Small Press has an update waiting (orange); Chorus is signed by another key and Weather Log’s build has no manifest (red); Seed Swap (no icon) and Sketchbook (dev:) are idle. Summary and the Activity log are collapsed.",
       "files": {
         "dark": "pane/list-dots.dark.png",
         "light": "pane/list-dots.light.png",
@@ -1153,7 +1153,7 @@
       "id": "pane/log-rows",
       "surface": "pane",
       "state": "log-rows",
-      "title": "The Session log with rows of each kind, the newest at the bottom",
+      "title": "The Activity log with rows of each kind, the newest at the bottom",
       "reach": "Field Notes added and used in one tab: three calls, a permission given up, both Agent switches turned on, an Agent conversation (a listing, a read, a file added), a stretch of the Agent holding the tab with one write the user approved, Pause and Resume, a lock and an unlock. Summary and dApps are collapsed.",
       "files": {
         "dark": "pane/log-rows.dark.png",
@@ -1179,7 +1179,7 @@
       "id": "pane/log-rows-open",
       "surface": "pane",
       "state": "log-rows-open",
-      "title": "The Session log with every row that opens open: a visit, an Agent conversation, an Agent-held stretch",
+      "title": "The Activity log with every row that opens open: a visit, an Agent conversation, an Agent-held stretch",
       "reach": "Field Notes added and used in one tab: three calls, a permission given up, both Agent switches turned on, an Agent conversation (a listing, a read, a file added), a stretch of the Agent holding the tab with one write the user approved, Pause and Resume, a lock and an unlock. Summary and dApps are collapsed. Click each row that has a triangle.",
       "files": {
         "dark": "pane/log-rows-open.dark.png",
@@ -1228,7 +1228,7 @@
       "id": "pane/log-earlier",
       "surface": "pane",
       "state": "log-earlier",
-      "title": "The Session log of a later session: “› view previous session logs” above the new session’s first line",
+      "title": "The Activity log of a later session: “› view previous session logs” above the new session’s first line",
       "reach": "Field Notes added and used in one tab: three calls, a permission given up, both Agent switches turned on, an Agent conversation (a listing, a read, a file added), a stretch of the Agent holding the tab with one write the user approved, Pause and Resume, a lock and an unlock. Summary and dApps are collapsed. Quit Freedom and open it again an hour later; open the sidebar on its dApps tab.",
       "files": {
         "dark": "pane/log-earlier.dark.png",
@@ -1539,7 +1539,7 @@
       "id": "sheet-consent/first-needs-newer",
       "surface": "sheet-consent",
       "state": "first-needs-newer",
-      "title": "Add dApp for a manifest that asks for a newer Freedom: marked, not blocked; a long key cut short",
+      "title": "Add dApp for a manifest that asks for a newer Freedom: marked, not blocked; a long key, whole",
       "reach": "Atlas of Small Places, its manifest saying minSpecVersion \"9\", not added, asks for its three permissions.",
       "files": {
         "dark": "sheet-consent/first-needs-newer.dark.png",
@@ -3641,7 +3641,7 @@
       "id": "prompt-custody/file-write-replaces",
       "surface": "prompt-custody",
       "state": "file-write-replaces",
-      "title": "Write a file over one it already has: the Replaces row, and the visibility as a change",
+      "title": "Write a file over one it already has: the Replaces row, and the new visibility’s mark alone",
       "reach": "Field Notes, added with all nine permissions, open in the tab. Freedom Agent holds the tab (set from the main process). The dApp calls dapp.files.write for the name of a shared file it has, marked private.",
       "files": {
         "dark": "prompt-custody/file-write-replaces.dark.png",
@@ -4155,8 +4155,8 @@
       "id": "unlock/for-call-error",
       "surface": "unlock",
       "state": "for-call-error",
-      "title": "Unlock with its error line under the field, after an unlock that was refused",
-      "reach": "Field Notes, added with all nine permissions, open in the tab. The identity was unlocked once this session and is locked again (set from the main process). The dApp calls dapp.safe.get. Type a password; click Unlock.",
+      "title": "Unlock with its error line under the field, after a wrong password",
+      "reach": "Field Notes, added with all nine permissions, open in the tab. The identity was unlocked once this session and is locked again (set from the main process). The dApp calls dapp.safe.get. Type a wrong password; click Unlock.",
       "files": {
         "dark": "unlock/for-call-error.dark.png",
         "light": "unlock/for-call-error.light.png",
@@ -4172,7 +4172,7 @@
       ],
       "rows": [],
       "variantOf": "unlock/for-call",
-      "note": "The line is the host’s own answer to the attempt. The gallery’s profile has no vault file, so it reads “No vault found. Create one first.”; with a vault and a wrong password it is the host’s “Incorrect password” line."
+      "note": "The line is the host’s own answer to the attempt. The gallery’s profile has no vault file, so the vault’s answer to a wrong password, “Incorrect password”, is given from the main process; with no vault file the host says “No vault found. Create one first.”."
     },
     {
       "id": "unlock/for-call-touch-id",
@@ -5598,7 +5598,7 @@
       "id": "log/empty",
       "surface": "log",
       "state": "empty",
-      "title": "A new profile: the session’s own line, and nothing under it",
+      "title": "A new profile: the session’s own line, and “nothing has happened yet” under it",
       "reach": "A new profile with an identity, unlocked. Open freedom://dapps/log.",
       "files": {
         "dark": "log/empty.dark.png",
@@ -5612,6 +5612,28 @@
       "spec": [
         "SPEC §10.9",
         "SPEC §6.12"
+      ],
+      "rows": []
+    },
+    {
+      "id": "log/another-day",
+      "surface": "log",
+      "state": "another-day",
+      "title": "A session that runs past midnight: a line of another day than the session’s has the day and month before its time",
+      "reach": "A new profile with an identity, unlocked. Add Field Notes at 09:30 on 2 November; leave Freedom open; add Weather Log at 00:33 on the 3rd. Open freedom://dapps/log.",
+      "files": {
+        "dark": "log/another-day.dark.png",
+        "light": "log/another-day.light.png",
+        "html": "log/another-day.html"
+      },
+      "size": [
+        904,
+        560
+      ],
+      "spec": [
+        "SPEC §10.9",
+        "SPEC §6.12",
+        "SPEC §10"
       ],
       "rows": []
     },
@@ -5920,7 +5942,10 @@
         "SPEC §6.12"
       ],
       "rows": [],
-      "variantOf": "log/sessions"
+      "variantOf": "log/sessions",
+      "variants": [
+        "log/from-history"
+      ]
     },
     {
       "id": "log/search-none",
@@ -5942,6 +5967,29 @@
         "SPEC §6.12"
       ],
       "rows": []
+    },
+    {
+      "id": "log/from-history",
+      "surface": "log",
+      "state": "from-history",
+      "title": "Opened by History on a dApp’s details page: the dApp’s name already in the search, and its rows alone",
+      "reach": "Three days, Freedom quit and opened again between them. Day one: Field Notes added and used (two writes), Weather Log added and used. Day two: Field Notes’ name serves 1.5.0 with a release note, the update is reviewed and approved; Weather Log’s name serves a build with no manifest. Day three: Field Notes used (a file written, a Safe value written three times, a permission given up); both Agent switches turned on in the pane’s Settings; Freedom Agent, in a conversation, lists shared text files, reads one and adds one (called from the main process); it holds Field Notes’ tab while a write is approved (its hold set from the main process); Pause and Resume in the pane; the identity locks after 15 idle minutes and is unlocked (the vault’s state set from the main process). Then, on Field Notes’ details page, copy of a Safe value; on freedom://files, Add (one file), Copy to Shared on Field Notes’ private file may.md, and Delete on allotment-poster.pdf in the Swarm folder, a file the user had published (the system’s picker and clipboard, and both nodes, are stood in for). Open freedom://dapps/log. On Field Notes’ details page click History: a new tab opens at freedom://dapps/log/Field%20Notes (the gallery shows that address in its own tab).",
+      "files": {
+        "dark": "log/from-history.dark.png",
+        "light": "log/from-history.light.png",
+        "html": "log/from-history.html"
+      },
+      "size": [
+        1185,
+        838
+      ],
+      "spec": [
+        "SPEC §10.9",
+        "SPEC §6.12",
+        "SPEC §10.4"
+      ],
+      "rows": [],
+      "variantOf": "log/search"
     },
     {
       "id": "log/cleared",
@@ -6055,7 +6103,7 @@
       ],
       "spec": [
         "SPEC §10.6",
-        "providers/swarm.md §4"
+        "providers/swarm.md §9.3"
       ],
       "rows": [],
       "own": [
@@ -6150,8 +6198,8 @@
         222
       ],
       "spec": [
-        "SPEC §9.3",
-        "providers/files.md §8.10"
+        "SPEC §9.1",
+        "providers/files.md §9.4"
       ],
       "rows": [],
       "note": "The card, its heading, Stop task and Don’t allow are upstream’s. The dApps work’s are the question, the line under it and the label of the button that approves.",
@@ -6181,8 +6229,8 @@
         222
       ],
       "spec": [
-        "SPEC §9.3",
-        "providers/files.md §8.10"
+        "SPEC §9.1",
+        "providers/files.md §9.4"
       ],
       "rows": [],
       "variantOf": "other/agent-add-file",
@@ -6199,8 +6247,8 @@
       "id": "pane/banner-locked",
       "surface": "pane",
       "state": "banner-locked",
-      "what": "The banner in the state Locked (“Unlock your identity to use dApps.”) with its Unlock action.",
-      "drawnBy": "renderBanner and BANNER_ACTIONS.unlock (src/renderer/lib/dapps-ui.js); the state is dapp-state.js “locked”",
+      "what": "The banner in the state Locked: its label alone, with no helper and no action.",
+      "drawnBy": "renderBanner (src/renderer/lib/dapps-ui.js); the state is dapp-state.js “locked”",
       "why": "The state holds only before the first unlock of a session, and then the pane shows its unlock screen in place of the banner (showScreen). The label in the address bar does show the state (indicator/locked).",
       "rows": [
         157
@@ -6210,8 +6258,8 @@
       "id": "pane/banner-identity-needed",
       "surface": "pane",
       "state": "banner-identity-needed",
-      "what": "The banner in the state Identity needed (“Create an identity to use dApps.”) with its Create identity action.",
-      "drawnBy": "renderBanner and BANNER_ACTIONS[\"create-identity\"] (src/renderer/lib/dapps-ui.js); the state is dapp-state.js “identity-needed”",
+      "what": "The banner in the state Identity needed: its label alone, with no helper and no action.",
+      "drawnBy": "renderBanner (src/renderer/lib/dapps-ui.js); the state is dapp-state.js “identity-needed”",
       "why": "While no identity exists the pane shows its create identity screen in place of the banner (showScreen). The label in the address bar does show the state (indicator/identity-needed).",
       "rows": [
         157
@@ -6294,7 +6342,15 @@
       "id": "details/confirmations",
       "surface": "details",
       "state": "confirmations",
-      "what": "What the page asks before it deletes (“Delete {name}? This cannot be undone.”, with a second sentence for a shared file and a third for one the Swarm node holds a copy of; “Delete {name} of the previous build? …”; “Delete {name}? This removes it from your Swarm node. …” for a Swarm entry; “Delete {name}? This unseeds the repository on this node.”) and what it says when something is refused or fails (a publish in a private window, a file gone, a file the Swarm node did not give, a clipboard that takes no file, an address or an id that could not be copied, an entry still on the Swarm node, a repository still seeded, a file of the development realm, the files Add could not take).",
+      "what": "What the details page asks before it deletes from a Safe: “Delete {key}? This cannot be undone.” for one value; “Delete everything {dapp} keeps in its safe? This cannot be undone.”; “Delete the safe of the previous build? This cannot be undone.”; “Delete what a previous identity left of this safe? This cannot be undone.”",
+      "drawnBy": "confirmThen in safeTile (src/renderer/pages/scripts/dapps.js), with window.confirm",
+      "why": "Dialogs of the system, outside the page. Their words are in strings.json (details.safe.*.confirm); the run reads and checks the confirmations it raises."
+    },
+    {
+      "id": "files/confirmations",
+      "surface": "files",
+      "state": "confirmations",
+      "what": "What freedom://files asks before it deletes (“Delete {name}? This cannot be undone.”, with a second sentence for a shared file and a third for one the Swarm node holds a copy of; “Delete {name} of the previous build? …”; “Delete {name}? This removes it from your Swarm node. …” for a Swarm entry; “Delete {name}? This unseeds the repository on this node.”) and what it says when something is refused or fails (a publish in a private window, a file gone, a file the Swarm node did not give, a clipboard that takes no file, an address or an id that could not be copied, an entry still on the Swarm node, a repository still seeded, a file of the development realm, the files Add could not take).",
       "drawnBy": "confirmDelete, confirmDeleteHeld, confirmNodeDelete, refusalText, publishToSwarm, copyFile, copyAddress, copyToShared and the Add handler of wire (src/renderer/pages/scripts/files.js), with window.confirm and window.alert",
       "why": "Dialogs of the system, outside the page. Their words are in strings.json; the run reads and checks the confirmations it raises."
     },
@@ -6302,7 +6358,7 @@
       "id": "files/pickers",
       "surface": "files",
       "state": "pickers",
-      "what": "The system’s boxes for choosing files or a folder: “Add files to your shared folder”, “Export files to a folder”; on the details page “Export a safe to a folder”, “Export dApp data to a folder”; on the log page “Export the session log”.",
+      "what": "The system’s boxes for choosing files or a folder: “Add files to your shared folder”, “Export files to a folder”; on the details page “Export a safe to a folder”, “Export dApp data to a folder”; on the log page “Export the activity log”.",
       "drawnBy": "dialog.showOpenDialog and dialog.showSaveDialog, called from src/main/dapps/core.js",
       "why": "Drawn by the system, outside the window. The run answers them with a stand-in; their titles are in strings.json (picker.*)."
     },
@@ -6331,23 +6387,12 @@
       "why": "A dialog of the system, outside the page. The run reads its words and checks them; they are in strings.json."
     },
     {
-      "id": "log/nothing-logged",
-      "surface": "log",
-      "state": "nothing-logged",
-      "what": "The log page reading “Nothing is logged yet”.",
-      "drawnBy": "renderLog (src/renderer/pages/scripts/dapps.js), when the log holds no session",
-      "why": "Opening Freedom starts a session and writes its first line, so the log is never without one: a new profile shows log/empty, and Clear all leaves log/cleared.",
-      "rows": [
-        168
-      ]
-    },
-    {
       "id": "unlock/touch-id-failed",
       "surface": "unlock",
       "state": "touch-id-failed",
       "what": "The unlock prompt’s error line after Touch ID fails (“Touch ID failed”, or the system’s own words).",
       "drawnBy": "the Touch ID button’s handler in showUnlockPrompt (src/renderer/lib/dapps-ui.js)",
-      "why": "It needs the system’s Touch ID sheet, which the harness cannot answer. The same line is captured after a refused password (unlock/for-call-error)."
+      "why": "It needs the system’s Touch ID sheet, which the harness cannot answer. The same line is captured after a wrong password (unlock/for-call-error)."
     }
   ]
 }

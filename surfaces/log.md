@@ -24,8 +24,10 @@ closed, the latest session open, and the newest line in view. From
 **History** it opens narrowed to that dApp: the search field holds the
 dApp's name, both filters read "All", and the box is as a search for
 that name leaves it (§5). Once the field is emptied the whole log is
-back, as the page opens otherwise. The reference pages predate this
-rule: there **History** opens the whole log, with nothing in the field.
+back, as the page opens otherwise. The name comes with the page's
+address and is put in the field once: what the user then types or
+clears is theirs, and how the address carries the name is the host's.
+A dApp whose record has no name opens the log as the pane does.
 
 This description also holds **the log's lines** (§3.4): how a line is
 built, and the words of every line and every entry the log store can
@@ -47,7 +49,8 @@ what is recorded and why; this says what is on the page.
 <!-- generated:states log; do not edit, run tools/check-surfaces.py . --write -->
 | State | What it shows | Page | Pictures |
 |---|---|---|---|
-| `log/empty` | A new profile: the session’s own line, and nothing under it | [page](../mocks/log/empty.html) | [dark](../mocks/log/empty.dark.png), [light](../mocks/log/empty.light.png) |
+| `log/empty` | A new profile: the session’s own line, and “nothing has happened yet” under it | [page](../mocks/log/empty.html) | [dark](../mocks/log/empty.dark.png), [light](../mocks/log/empty.light.png) |
+| `log/another-day` | A session that runs past midnight: a line of another day than the session’s has the day and month before its time | [page](../mocks/log/another-day.html) | [dark](../mocks/log/another-day.dark.png), [light](../mocks/log/another-day.light.png) |
 | `log/sessions` | Three sessions: each earlier one is a line that opens in place; the latest is open, with a row of every kind and of every actor | [page](../mocks/log/sessions.html) | [dark](../mocks/log/sessions.dark.png), [light](../mocks/log/sessions.light.png) |
 | `log/earlier-open` | An earlier session opened in place: its rows under its line | [page](../mocks/log/earlier-open.html) | [dark](../mocks/log/earlier-open.dark.png), [light](../mocks/log/earlier-open.light.png) |
 | `log/rows-open` | The latest session with every row that opens open: a visit’s calls, the Agent’s conversation, the tab it held | [page](../mocks/log/rows-open.html) | [dark](../mocks/log/rows-open.dark.png), [light](../mocks/log/rows-open.light.png) |
@@ -63,6 +66,7 @@ what is recorded and why; this says what is on the page.
 | `log/who-browser` | Who: Browser. The rows that actor made, in the sessions that have one | [page](../mocks/log/who-browser.html) | [dark](../mocks/log/who-browser.dark.png), [light](../mocks/log/who-browser.light.png) |
 | `log/search` | A search: the rows that hold the word, an entry of a closed row counting too | [page](../mocks/log/search.html) | [dark](../mocks/log/search.dark.png), [light](../mocks/log/search.light.png) |
 | `log/search-none` | A search, or a filter, that no row passes: “Nothing matches” | [page](../mocks/log/search-none.html) | [dark](../mocks/log/search-none.dark.png), [light](../mocks/log/search-none.light.png) |
+| `log/from-history` | Opened by History on a dApp’s details page: the dApp’s name already in the search, and its rows alone | [page](../mocks/log/from-history.html) | [dark](../mocks/log/from-history.dark.png), [light](../mocks/log/from-history.light.png) |
 | `log/cleared` | After Clear all: one session, and the line that says the log was cleared | [page](../mocks/log/cleared.html) | [dark](../mocks/log/cleared.dark.png), [light](../mocks/log/cleared.light.png) |
 | `log/changes` | The lines of what the user changes: permissions, Auto-approve, storage, Freedom Agent’s control, deletions, exports, a declined request, a removal | [page](../mocks/log/changes.html) | [dark](../mocks/log/changes.dark.png), [light](../mocks/log/changes.light.png) |
 <!-- /generated:states -->
@@ -174,7 +178,7 @@ A line is `dlog-row`, and what it shows at rest is its head
 
 | Part | Holds |
 |---|---|
-| time | "{hours}:{minutes}" (`log.row.time`): when, by the 24-hour clock, two figures each ("09:18"). A line of another day than the one its session started on has the day and month before it ("5 Nov, 00:12"; `format.time`). A line that stands for several things (a visit, a conversation, a held tab, folded lines) has the time of the first. The time's tooltip is the same moment with its date, written whole as §3.4.3 says (`log.time.tooltip`) |
+| time | "{hours}:{minutes}" (`log.row.time`): when, by the 24-hour clock, two figures each ("09:18"). A line of another day than the one its session started on has the day and month before it ("5 Nov, 00:12"; `log.row.time.other-day`). A line that stands for several things (a visit, a conversation, a held tab, folded lines) has the time of the first. The time's tooltip is the same moment with its date, written whole as §3.4.3 says (`log.time.tooltip`) |
 | who | "User" (`log.row.user`), "Agent" (`log.row.agent`) or "Browser" (`log.row.browser`): who acted (§3.4.2) |
 | mark | on a line that opens only: "▸" (`log.row.closed`) while it is closed, "▾" (`log.row.open`) while it is open |
 | label | "Session" (`log.label.session`), "Settings" (`log.label.settings`), "Files" (`log.label.files`), "Safe" (`log.label.safe`), or on a dApp's own line the dApp's name (§3.4.3); then ":" (`log.row.colon`). On a details page, where every line is a visit of the one dApp, the label is "Visit" (`details.activity.visit`) |
@@ -220,8 +224,9 @@ Freedom Agent held the tab, User otherwise. No visit spans the two.
 Where a hold begins or ends on a tab that has a visit open, that visit
 ends there and another begins, so the calls made before a hold, under it
 and after it are three visits, each with its own who (`SPEC.md` §6.12).
-The reference pages predate this rule: on `log/rows-open` one visit, of
-which Freedom Agent held the tab for a part, reads Agent as a whole.
+The visit that follows is begun only while the dApp is still connected
+on that tab, and it is begun whether or not a call follows: a visit
+with no call under a hold is a line that reads "0 calls,".
 
 #### 3.4.3 Names, marks and figures
 
@@ -260,15 +265,13 @@ which Freedom Agent held the tab for a part, reads Agent as a whole.
   09:18": the day without a leading nought, the month's first three
   letters in English, the year, then the time as a line has it. A line
   of another day than its session's start has "5 Nov, 00:12", the day
-  and month before its time (`format.time`); the reference
-  implementation gives such a line its time alone, and no reference
-  page holds one. A visit has "09:18 to 09:21" (§3.4.6). An idle limit
+  and month before its time (`log.row.time.other-day`;
+  `log/another-day`). A visit has "09:18 to 09:21" (§3.4.6). An idle limit
   is "15 min", or "2 h" when it is whole hours. Every tooltip that
   gives a time gives the date and the time whole in the form of a
   session's start, "4 Nov 2026 09:18" (`format.time`), and so does
   every other dApps surface: a time never follows the platform's
-  language or region (`SPEC.md` §10). The reference pages predate this
-  rule and show the platform's own form in their tooltips.
+  language or region (`SPEC.md` §10).
 - **The author's words.** The release note on the line of an approved
   update is set in quotation marks, kept as it was written, and is
   never read as markup or as a link (`SPEC.md` §11 N12).
@@ -293,7 +296,9 @@ The store folds and never drops (`SPEC.md` §6.12). On a line it reads so:
   one of the same kind with nothing else recorded between them, a
   dApp's call included, by the same hand and for the same dApp (or for
   none), joins it: "Added files (×{count})", "Deleted files from {dapp}
-  (×{count})". The count is of the lines joined, not of files.
+  (×{count})". The count is of the lines joined, not of files. The
+  deletes of a previous build's files are a kind of their own: they
+  join one another and no other delete.
 - **Visits beyond a day's hundred** of one dApp are one line, "{count}
   more visits, {count} calls," (§3.4.6). Its entries are one for each
   method, answer and ending, and name nothing they acted on.
@@ -418,7 +423,7 @@ that two surfaces write is under the first and names the other.
 | `log.line.dapp-readded` | Re-added {dapp} after the signing-key warning; the previous build’s data was set aside | **Re-add…** on Signing key changed |
 | `log.line.dapp-removed.kept` | Removed {dapp}; its shared files were kept | **Remove** on the Remove dApp sheet, its shared files kept |
 | `log.line.dapp-removed.removed` | Removed {dapp}; its shared files were removed too | the same, its shared files removed with it |
-| `log.line.dapp-removed.key-change` | Removed {dapp} after the signing-key warning; its shared files were kept | **Remove** on the Remove dApp sheet that **Remove…** on Signing key changed raised (`sheets.md` §4), its shared files kept: the removal after the warning that `SPEC.md` §6.12 has the log record. The reference implementation predates the line and writes one of the two above |
+| `log.line.dapp-removed.key-change` | Removed {dapp} after the signing-key warning; its shared files were kept | **Remove** on the Remove dApp sheet while the signing-key warning waits unanswered, whether **Remove…** on the warning raised the sheet or **Remove** on the details page did (`sheets.md` §4), its shared files kept: the removal after the warning that `SPEC.md` §6.12 has the log record |
 | `log.line.dapp-removed.key-change.removed` | Removed {dapp} after the signing-key warning; its shared files were removed too | the same, its shared files removed with it |
 
 **The prompts for a call.**
@@ -427,7 +432,7 @@ that two surfaces write is under the first and names the other.
 |---|---|---|
 | `log.line.always-allow.on` | Auto-approve turned on for {permission} in {dapp} | Auto-approve ticked on a per-call prompt that was then allowed, where it was not on already. Also Auto-approve ticked for a permission on the details page. The permission by its id |
 | `log.line.allowance-changed` | Storage allowance set {from} → {to} for {dapp} | a larger allowance accepted on the storage prompt: “, from the storage prompt” follows the dApp’s name. Without those words, the allowance changed on the details page. The figures as §3.4.3 writes a storage figure |
-| `log.line.agent-auto-approve` | Auto-approve adding files under Freedom Agent turned on for {dapp} | Auto-approve ticked on a custody prompt for a file write or copy that was then allowed: “adding” for a write, “copying” for a copy. Also either box under Freedom Agent’s control on the details page, ticked or cleared: “adding” or “copying”, “on” or “off”. An “off” line is also written, before the line of what caused it, for each box that was ticked when Freedom Agent’s control is switched off for the dApp and when its manifest is found missing or invalid, when `files:own` is revoked or relinquished, and on a signing-key change (`SPEC.md` §9.2, §5.6, §5.7). The reference implementation predates the line for `files:own` and for a signing-key change, and writes none there |
+| `log.line.agent-auto-approve` | Auto-approve adding files under Freedom Agent turned on for {dapp} | Auto-approve ticked on a custody prompt for a file write or copy that was then allowed: “adding” for a write, “copying” for a copy. Also either box under Freedom Agent’s control on the details page, ticked or cleared: “adding” or “copying”, “on” or “off”. An “off” line is also written, before the line of what caused it, for each box that was ticked when Freedom Agent’s control is switched off for the dApp and when its manifest is found missing or invalid, when `files:own` is revoked or relinquished, and on a signing-key change (`SPEC.md` §9.2, §5.6, §5.7). None is written when the dApp is removed: its removal line says all |
 
 **The dApps pane.**
 
@@ -465,6 +470,7 @@ that two surfaces write is under the first and names the other.
 |---|---|---|
 | `log.line.files-added` | Added {count} files | **Add**: how many files (“Added 1 file”). Folded: “Added files (×{count})” |
 | `log.line.files-deleted` | Deleted {count} files from {dapp} | **Delete** on a file: “Deleted 1 file”, with “ from {dapp}” when the file was an added dApp’s. Folded: “Deleted files from {dapp} (×{count})” |
+| `log.line.files-deleted.previous-build` | Deleted {count} files from {dapp} (previous build) | **Delete** on a file a previous build left (`files.md` §3.4): “Deleted 1 file from {dapp} (previous build)”. Folded with its own kind alone: “Deleted files from {dapp} (previous build) (×{count})”. The reference implementation predates the line and writes the one above |
 | `log.line.file-copied` | Copied {file} from {dapp} ({mark}, {size}) | **Copy** on a file: its name, “ from {dapp}” when it is an added dApp’s, then its mark and its size in brackets, each when known |
 | `log.line.file-copied-to-shared` | Copied {file} from {dapp} to Shared | **Copy to Shared** on a dApp’s private file. From a previous build’s file: “Copied {file} from {dapp} (previous build) to Shared” |
 | `log.line.file-copied-to-shared.swarm` | Copied {file} from Swarm to Shared | **Copy to Shared** on a Swarm entry |
@@ -576,7 +582,7 @@ catalogue.
 | `log-filter-type-option` | a line of that menu | Keeps the lines with that label and closes the menu; "All" keeps every line. The button then names the line chosen. The search and the two filters hold together: a line is kept when it passes all three | no | none | nothing | |
 | `log-filter-who` | "Who" (`log.filter.who`), then the line chosen | Opens the Who menu (§3.2), or closes it. Opening it closes the Type menu | no | none | nothing | |
 | `log-filter-who-option` | a line of that menu | Keeps the lines of that who and closes the menu; "All" keeps every line. The button then names the line chosen | no | none | nothing | |
-| `log-export` | Export (`log.export`) | Writes the whole log, whatever the search and the filters show, to a file the user names in the platform's save box, titled "Export the activity log" (`picker.log`). The file is JSON lines (below). Nothing is written when the box is dismissed. The reference pages predate the title: there the box reads "Export the session log" | no | none | "Exported the log" (`log.line.data-exported.log`), written after the file, so the file does not hold it; nothing when the box is dismissed or the file could not be written | |
+| `log-export` | Export (`log.export`) | Writes the whole log, whatever the search and the filters show, to a file the user names in the platform's save box, titled "Export the activity log" (`picker.log`). The file is JSON lines (below). Nothing is written when the box is dismissed | no | none | "Exported the log" (`log.line.data-exported.log`), written after the file, so the file does not hold it; nothing when the box is dismissed or the file could not be written | |
 | `log-clear` | Clear all (`log.clear`) | Deletes the whole store: every session, and with them every dApp's activity as its details page lists it. The log then holds one session, with the start of the session that is running, whose first line is the one this writes. A dApp connected in an open tab begins a new visit. The search and the filters stay as they are | no | the platform's confirm: "Clear the whole log? Every session and every dApp’s activity is deleted. This cannot be undone." (`log.clear.confirm`) | "Cleared the log" (`log.line.log-cleared`) | |
 | `dlog-past-session` | "▸", "session", and when it ran; "▾" while open | Opens the earlier session in place to its lines, or closes it. With no filter and no search the page keeps which sessions are open for as long as it stays open, until a search or a filter is cleared (§5) or **Clear all** | no | none | nothing | absent for the latest session, which is always open |
 | `dlog-row-head` | a line that opens (§3.4.1) | Opens the line in place to its entries, or closes it. The page keeps which lines are open through every redraw, a change of the search or of a filter included, until **Clear all** | no | none | nothing | a line with nothing to open is no button |
@@ -634,14 +640,14 @@ and no more: no content, and never a Safe key (§6.12). A sample is
   is closed again, those the user had opened before among them.
 - **Nothing passes** (`log/search-none`). The box holds "Nothing
   matches" and no session.
-- **Opened from a details page's History.** The search field holds
+- **Opened from a details page's History** (`log/from-history`). The
+  search field holds
   that dApp's name and both filters read "All", so the box is as a
   search for the name leaves it: the sessions that have a line of the
   dApp, or one that names it, open with those lines alone, and the
   others left out; "Nothing matches" when there is none. The field is
   the user's to change: emptied, the whole log is back, every earlier
-  session closed. The reference pages predate this rule: there
-  **History** opens the whole log. No reference page holds this state.
+  session closed.
 - **After Clear all** (`log/cleared`). One session, the running one,
   with "Cleared the log" as its first line, and after it a new visit
   for each dApp connected in an open tab. No line is open.
@@ -658,11 +664,11 @@ and no more: no content, and never a Safe key (§6.12). A sample is
   with what is new. Its sessions and lines stay open or closed as they
   were. It stays at its end while it is there, and where the user left
   it when they have scrolled away.
-- **A session that crosses midnight.** A line of the session's first
-  day has its time alone; a line of a later day has the day and month
-  before it, "5 Nov, 00:12" (§3.4.3, `format.time`). The reference
-  implementation gives every line its time alone. No reference page
-  holds this.
+- **A session that crosses midnight** (`log/another-day`). A line of
+  the session's first day has its time alone; a line of a later day has
+  the day and month before it, "3 Nov, 00:33" (§3.4.3,
+  `log.row.time.other-day`). How the columns after a wider time are set
+  is the host's (§6).
 - **A session older than the log keeps.** It is gone from the box.
   The reference implementation drops a session once nothing has been
   written to it for 90 days; it checks at the first unlock after
@@ -705,8 +711,7 @@ is in view again.
 
 A log always holds a session: the page is shown only inside one, and
 Clear all leaves one, so the catalogue has no words for an empty log.
-The reference implementation has some, "Nothing is logged yet", which
-it never shows (§8). It also has words for entries that lack what a
+The reference implementation has words for entries that lack what a
 line needs, which are no part of the catalogue: "a dApp", "a file",
 "an entry", "an item", "a provider". One string of the catalogue is
 the reference implementation's guard and no host need show it:
@@ -719,7 +724,7 @@ the page's script runs outside Freedom.
 | id | Words | Shown as | Where and when |
 |---|---|---|---|
 | `format.size` | {figure} {unit} | text | a size: B, KB, MB, GB or TB, in powers of 1024. On a sheet, a notice or a prompt a whole figure is bare and any other has one decimal below ten and none above (“4.6 KB”, “182 KB”); the pane’s figures keep up to two decimals (“1.76 KB”). A fact of a line of the log keeps one decimal, a whole figure too (“3.0 KB”) |
-| `format.time` | {day} {month} {year} {hours}:{minutes} | text, tooltip | a date and time, on every surface and in every tooltip: the day, the month’s first three letters, the year and the 24-hour clock (“2 Nov 2026 09:30”), the same on every computer whatever the system’s language. Where the day is plain from the place the time stands alone (“09:33”, `log.row.time`); a line of another day than its session’s has the day and month before the time (“2 Nov, 09:33”); a date alone is the day and month, with the year once it is another year’s (“2 Nov”, `files.added`) |
+| `format.time` | {day} {month} {year} {hours}:{minutes} | text, tooltip | a date and time, on every surface and in every tooltip: the day, the month’s first three letters, the year and the 24-hour clock (“2 Nov 2026 09:30”), the same on every computer whatever the system’s language. Where the day is plain from the place the time stands alone (“09:33”, `log.row.time`); a line of another day than its session’s has the day and month before the time (`log.row.time.other-day`); a date alone is the day and month, with the year once it is another year’s (“2 Nov”, `files.added`) |
 | `page.no-api` | freedomAPI is unavailable on this page. | text | the reference implementation’s own guard: the whole page, when its script runs where Freedom’s page API is missing (the file opened outside Freedom). No host need show it |
 | `log.back` | ← All dApps | text | the link over the page |
 | `log.title` | Activity Log | text | the heading of freedom://dapps/log |
@@ -748,7 +753,7 @@ the page's script runs outside Freedom.
 | `log.line.dapp-added.auto` | Added {dapp} with {permissions}; Auto-approve on for {list} | text | a line of the log: a dApp was added with Auto-approve ticked for some permissions. Nothing in the reference raises it now |
 | `log.line.dapp-removed.kept` | Removed {dapp}; its shared files were kept | text | a line of the log: a dApp was removed (dapp-removed) and its shared files kept |
 | `log.line.dapp-removed.removed` | Removed {dapp}; its shared files were removed too | text | a line of the log: a dApp was removed with its shared files |
-| `log.line.dapp-removed.key-change` | Removed {dapp} after the signing-key warning; its shared files were kept | text | a line of the log: a dApp was removed by the Remove dApp sheet that Remove… on Signing key changed raises, its shared files kept |
+| `log.line.dapp-removed.key-change` | Removed {dapp} after the signing-key warning; its shared files were kept | text | a line of the log: a dApp was removed by the Remove dApp sheet while its signing-key warning waited unanswered, its shared files kept |
 | `log.line.dapp-removed.key-change.removed` | Removed {dapp} after the signing-key warning; its shared files were removed too | text | the same, its shared files removed with it |
 | `log.line.dapp-readded` | Re-added {dapp} after the signing-key warning; the previous build’s data was set aside | text | a line of the log: a dApp was re-added from Signing key changed (dapp-readded) |
 | `log.line.capability-granted` | Granted {permissions} to {dapp} | text | a line of the log: permissions were granted: a later request’s sheet, or a switch on the details page (capability-granted) |
@@ -787,7 +792,8 @@ the page's script runs outside Freedom.
 | `log.line.data-exported.log` | Exported the log | text | a line of the log: Export on freedom://dapps/log |
 | `log.line.data-exported.other` | Exported data | text | a line of the log: an export of a kind this Freedom does not name |
 | `log.line.files-deleted.previous-identity` | Deleted the files left by a previous identity | text | a line of the log: kept from an earlier log: Delete on the note freedom://files had for the files of a previous identity (files-deleted). The page no longer has the note, so nothing writes the line now |
-| `log.line.files-deleted` | Deleted {count} files from {dapp} | text | a line of the log: files were deleted on freedom://files: “Deleted 1 file”, with “ from {dapp}” when they were one dApp’s; several such lines in a row fold into “Deleted files (×{count})”, with “ from {dapp}” before the count in the same case |
+| `log.line.files-deleted` | Deleted {count} files from {dapp} | text | a line of the log: files were deleted on freedom://files: “Deleted 1 file”, with “ from {dapp}” when they were one dApp’s; several such lines in a row fold into “Deleted files (×{count})”, with “ from {dapp}” before the count in the same case. A previous build’s file has a line of its own kind (`log.line.files-deleted.previous-build`) |
+| `log.line.files-deleted.previous-build` | Deleted {count} files from {dapp} (previous build) | text | a line of the log: a file a previous build of a dApp left was deleted on freedom://files: “Deleted 1 file from {dapp} (previous build)”; several such lines in a row for one dApp fold into “Deleted files from {dapp} (previous build) (×{count})”, and never with the deletes of the dApp’s own files |
 | `log.line.files-added` | Added {count} files | text | a line of the log: the user added files on freedom://files (files-added): “Added 1 file”; several such lines in a row fold into “Added files (×{count})” |
 | `log.line.file-remarked` | Marked {file} from {dapp} {mark} | text | a line of the log: kept from an earlier log: a file’s mark was changed on freedom://files (file-remarked): the file, its dApp, then `shared` or `private`; several in a row fold into “Re-marked files from {dapp} (×{count})”. The page no longer changes a mark, so nothing writes the line now |
 | `log.line.file-published` | Published {file} from {dapp} to {provider} | text | a line of the log: a file was published from freedom://publish (file-published) |
@@ -826,6 +832,7 @@ the page's script runs outside Freedom.
 | `log.session.none` | nothing has happened yet | text | under “new session”, while the session has no line; also under an earlier session, opened, that has no line |
 | `log.session.none.filter` | nothing matches | text | under a session’s line, when a filter leaves it none (not drawn on freedom://dapps/log, where a session with no match is left out) |
 | `log.row.time` | {hours}:{minutes} | text | the first column of a line: when, by the 24-hour clock |
+| `log.row.time.other-day` | {day} {month}, {hours}:{minutes} | text | the first column of a line of another day than its session’s start: the day and the month’s first three letters before the time (“3 Nov, 00:33”) |
 | `log.row.user` | User | text | the second column of a line the user’s action made, and of a dApp’s visit made while the user used it |
 | `log.row.agent` | Agent | text | the second column of what Freedom Agent did, and of a dApp’s visit made while Freedom Agent held its tab: a visit ends and another begins where a hold begins or ends, so each visit has one who |
 | `log.row.browser` | Browser | text | the second column of what Freedom did by itself: a notice raised, the identity locked by the idle timer |
@@ -884,5 +891,4 @@ the page's script runs outside Freedom.
 | Not captured | What it is | Why |
 |---|---|---|
 | `log/clear-confirm` | The question before Clear all: “Clear the whole log? Every session and every dApp’s activity is deleted. This cannot be undone.” | A dialog of the system, outside the page. The run reads its words and checks them; they are in strings.json. |
-| `log/nothing-logged` | The log page reading “Nothing is logged yet”. | Opening Freedom starts a session and writes its first line, so the log is never without one: a new profile shows log/empty, and Clear all leaves log/cleared. |
 <!-- /generated:unreached -->

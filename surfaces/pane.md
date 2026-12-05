@@ -80,10 +80,10 @@ says what is on the two surfaces.
 | `pane/banner-provider-unavailable` | Banner: Provider unavailable: the helper line names the provider | [page](../mocks/pane/banner-provider-unavailable.html) | [dark](../mocks/pane/banner-provider-unavailable.dark.png), [light](../mocks/pane/banner-provider-unavailable.light.png) |
 | `pane/banner-update-waiting` | Banner: Update waiting: Review opens the notice | [page](../mocks/pane/banner-update-waiting.html) | [dark](../mocks/pane/banner-update-waiting.dark.png), [light](../mocks/pane/banner-update-waiting.light.png) |
 | `pane/banner-key-change` | Banner: Signing key changed: Review opens the warning | [page](../mocks/pane/banner-key-change.html) | [dark](../mocks/pane/banner-key-change.dark.png), [light](../mocks/pane/banner-key-change.light.png) |
-| `pane/banner-error-reading` | Banner: Error reading this dApp: no helper line and no action (the notice opens from the indicator) | [page](../mocks/pane/banner-error-reading.html) | [dark](../mocks/pane/banner-error-reading.dark.png), [light](../mocks/pane/banner-error-reading.light.png) |
+| `pane/banner-error-reading` | Banner: Error reading this dApp: the helper line, and Review opens Update failed | [page](../mocks/pane/banner-error-reading.html) | [dark](../mocks/pane/banner-error-reading.dark.png), [light](../mocks/pane/banner-error-reading.light.png) |
 | `pane/banner-update-freedom` | Banner: Update Freedom, on a dApp that is not added: no Add | [page](../mocks/pane/banner-update-freedom.html) | [dark](../mocks/pane/banner-update-freedom.dark.png), [light](../mocks/pane/banner-update-freedom.light.png) |
 | `pane/banner-dev-connected` | Banner: a dev: dApp, Connected: the DEV tag beside its name, and on the Developer settings header | [page](../mocks/pane/banner-dev-connected.html) | [dark](../mocks/pane/banner-dev-connected.dark.png), [light](../mocks/pane/banner-dev-connected.light.png) |
-| `pane/rest-empty` | At rest on a new profile: no dApps, an empty Session log, Settings and Developer settings collapsed | [page](../mocks/pane/rest-empty.html) | [dark](../mocks/pane/rest-empty.dark.png), [light](../mocks/pane/rest-empty.light.png) |
+| `pane/rest-empty` | At rest on a new profile: no dApps, an empty Activity log, Settings and Developer settings collapsed | [page](../mocks/pane/rest-empty.html) | [dark](../mocks/pane/rest-empty.dark.png), [light](../mocks/pane/rest-empty.light.png) |
 | `pane/sections-collapsed` | Every section collapsed: five headers under the banner | [page](../mocks/pane/sections-collapsed.html) | [dark](../mocks/pane/sections-collapsed.dark.png), [light](../mocks/pane/sections-collapsed.light.png) |
 | `pane/settings` | Settings: both Agent switches off, Total dApp storage at 8 GB, Dismissed messages | [page](../mocks/pane/settings.html) | [dark](../mocks/pane/settings.dark.png), [light](../mocks/pane/settings.light.png) |
 | `pane/settings-info` | Settings: the (i) of each Agent switch open | [page](../mocks/pane/settings-info.html) | [dark](../mocks/pane/settings-info.dark.png), [light](../mocks/pane/settings-info.light.png) |
@@ -100,28 +100,13 @@ says what is on the two surfaces.
 | `pane/list-dots-agent` | The dApps list: a blue dot on the dApp whose tab Freedom Agent holds | [page](../mocks/pane/list-dots-agent.html) | [dark](../mocks/pane/list-dots-agent.dark.png), [light](../mocks/pane/list-dots-agent.light.png) |
 | `pane/list-scroll` | The dApps list with eleven dApps: the list scrolls in its own box | [page](../mocks/pane/list-scroll.html) | [dark](../mocks/pane/list-scroll.dark.png), [light](../mocks/pane/list-scroll.light.png) |
 | `pane/everything` | The whole pane in one piece: every section open, on a window 1,500 px tall | [page](../mocks/pane/everything.html) | [dark](../mocks/pane/everything.dark.png), [light](../mocks/pane/everything.light.png) |
-| `pane/log-rows` | The Session log with rows of each kind, the newest at the bottom | [page](../mocks/pane/log-rows.html) | [dark](../mocks/pane/log-rows.dark.png), [light](../mocks/pane/log-rows.light.png) |
-| `pane/log-rows-open` | The Session log with every row that opens open: a visit, an Agent conversation, an Agent-held stretch | [page](../mocks/pane/log-rows-open.html) | [dark](../mocks/pane/log-rows-open.dark.png), [light](../mocks/pane/log-rows-open.light.png) |
+| `pane/log-rows` | The Activity log with rows of each kind, the newest at the bottom | [page](../mocks/pane/log-rows.html) | [dark](../mocks/pane/log-rows.dark.png), [light](../mocks/pane/log-rows.light.png) |
+| `pane/log-rows-open` | The Activity log with every row that opens open: a visit, an Agent conversation, an Agent-held stretch | [page](../mocks/pane/log-rows-open.html) | [dark](../mocks/pane/log-rows-open.dark.png), [light](../mocks/pane/log-rows-open.light.png) |
 | `pane/log-rows-open-top` | The same log, scrolled to its first lines | [page](../mocks/pane/log-rows-open-top.html) | [dark](../mocks/pane/log-rows-open-top.dark.png), [light](../mocks/pane/log-rows-open-top.light.png) |
-| `pane/log-earlier` | The Session log of a later session: “› view previous session logs” above the new session’s first line | [page](../mocks/pane/log-earlier.html) | [dark](../mocks/pane/log-earlier.dark.png), [light](../mocks/pane/log-earlier.light.png) |
+| `pane/log-earlier` | The Activity log of a later session: “› view previous session logs” above the new session’s first line | [page](../mocks/pane/log-earlier.html) | [dark](../mocks/pane/log-earlier.dark.png), [light](../mocks/pane/log-earlier.light.png) |
 <!-- /generated:states -->
 
 ## 3. Elements
-
-Four rules were settled after the reference pages were captured, and
-the pages predate them. This description follows the rules:
-
-- the log is called "Activity log" (`pane.log.header`). The pages have
-  "Session log" on the section's header and as the accessible name of
-  its box, and "recorded in the session log." at the end of the first
-  Settings note (§3.8, §3.9);
-- a date and time in a tooltip is written as on the surface, "2 Nov
-  2026 09:30" (`format.time`). The pages' tooltips have the platform's
-  own form, "11/2/2026, 9:30:00 AM" (§3.8);
-- in the state "Error reading this dApp" the banner has a helper line
-  and the action **Review** (§3.5). The pages have neither there
-  (`pane/banner-error-reading`);
-- in the log a visit has one who (`log.md` §3.4).
 
 ### 3.1 The indicator
 
@@ -285,9 +270,7 @@ What the table's words mean:
 - **error-reading** has **Review**, which opens the notice of the build
   that cannot be read, Update failed (`sheets.md` §3.5), as it opens the
   notice in **update-waiting** and the warning in **key-change**; the
-  indicator opens it too (§4). The reference pages predate this:
-  `pane/banner-error-reading` has no helper line and no action, and
-  there the notice opens from the indicator alone.
+  indicator opens it too (§4).
 - **identity-needed** and **locked** are shown by the indicator and by
   the screen that stands in place of the pane (§3.3), whose title is
   the state's label; no banner is drawn in either (§5).
@@ -410,8 +393,9 @@ A row here is a label at the left and its control at the right.
    freedom://files page." (`pane.settings.agent-add.info`), in which
    "freedom://files" is a link (`dapps-note-files-link`).
 3. "Total dApp storage" (`pane.settings.storage`) and a list to choose
-   from (`dapps-pool-cap`): "4 GB", "8 GB", "16 GB" and "32 GB", with
-   the figure in force chosen. When the figure in force is none of the
+   from (`dapps-pool-cap`), whose accessible name is the row's words:
+   "4 GB", "8 GB", "16 GB" and "32 GB", with the figure in force
+   chosen. When the figure in force is none of the
    four it is a fifth line, "{size} (custom)"
    (`pane.settings.storage.custom`), in its place by size.
 4. "Dismissed messages" (`pane.settings.dismissed`) and the button
@@ -491,7 +475,7 @@ one that already shows that page, if there is one, else a new one.
 | `dapps-banner-details` | an icon; tooltip and accessible name "Details" (`pane.banner.details`) | Opens the dApp's details page, `freedom://dapps/<key>` | no | none | nothing | absent on a page that is not a dApp; greyed until the dApp is added |
 | `dapps-banner-pause` | an icon; tooltip and accessible name "Pause" (`pane.banner.pause`), and "Resume" (`pane.banner.resume`) while the dApp is paused | **Pause** switches the whole dApp off without removing anything: its calls are refused and its wallet connection ends (`SPEC.md` §6.9). **Resume** switches it on again. The banner, the indicator and the dApp's row in the list change at once | Resume: yes, with the reason "Resume the dApp" (`unlock.reason.resume-dapp`). Pause: no | none | "Paused {dapp}" (`log.line.dapp-paused`); "Resumed {dapp}" (`log.line.dapp-resumed`) | absent on a page that is not a dApp; greyed until the dApp is added |
 | `dapps-banner-files` | an icon; tooltip and accessible name "Files" (`pane.banner.files`) | Opens `freedom://files` with this dApp chosen as the author in its Filter (`files.md` §1) | no | none | nothing | absent on a page that is not a dApp; greyed until the dApp is added |
-| `dapps-banner-go` | an icon; tooltip and accessible name: the state's action, "Add" (`state.action.add`), "Show" (`state.action.show`) or "Review" (`state.action.review`) | **Add** (Not connected): asks the host for the Add dApp sheet with every permission the manifest names. **Show** (Action required): shows the prompt that waits. **Review** (Update waiting, Signing key changed, Error reading this dApp): opens the notice that is unanswered, which is the update notice, the signing-key warning or Update failed (`sheets.md` §3.4 to §3.6). The reference pages predate **Review** in Error reading this dApp (§3.5) | no. The sheet that **Add** opens asks on its own **Add**, and a notice that **Review** opens on its own answer, as `sheets.md` §4 says | none | nothing itself: the answer to what it opens is what is logged | absent in the states with no action (§3.5); greyed from a click on **Add** until the sheet it opened is answered |
+| `dapps-banner-go` | an icon; tooltip and accessible name: the state's action, "Add" (`state.action.add`), "Show" (`state.action.show`) or "Review" (`state.action.review`) | **Add** (Not connected): asks the host for the Add dApp sheet with every permission the manifest names. **Show** (Action required): shows the prompt that waits. **Review** (Update waiting, Signing key changed, Error reading this dApp): opens the notice that is unanswered, which is the update notice, the signing-key warning or Update failed (`sheets.md` §3.4 to §3.6). | no. The sheet that **Add** opens asks on its own **Add**, and a notice that **Review** opens on its own answer, as `sheets.md` §4 says | none | nothing itself: the answer to what it opens is what is logged | absent in the states with no action (§3.5); greyed from a click on **Add** until the sheet it opened is answered |
 | `dapps-header-summary` | Summary (`pane.summary.header`) | Collapses its section, or opens it. The host keeps each section's state for the profile. Open at first use | no | none | nothing | |
 | `dapps-header-dapps` | dApps (`pane.tab`) | The same. Open at first use | no | none | nothing | |
 | `dapps-header-log` | Activity log (`pane.log.header`) | The same. Open at first use | no | none | nothing | |
@@ -562,8 +546,8 @@ by the lock but the ones the table names: every header, figure, row and
   are that row's. Nothing else on the pane changes with the state but
   the dApp's row in the list (§3.7).
 - **Error reading this dApp.** The banner has the helper line "Review
-  the update that failed." and **Review** (§3.5). The reference pages
-  predate this and show neither: `pane/banner-error-reading`.
+  the update that failed." and **Review** (§3.5):
+  `pane/banner-error-reading`.
 - **A prompt waits on a dApp in a red state.** The indicator and the
   banner keep the red state (§3.5); the banner has that state's action
   or none, and the indicator shows the prompt. No reference page holds
@@ -726,7 +710,7 @@ a letter in a ring and its note as a tinted box with a glyph; a key over
 | `pane.settings.agent-add` | Agent can add shared files | text, accessible name | the second row of Settings, and the accessible name of its switch |
 | `pane.settings.agent-add.info-name` | About files Freedom Agent adds | accessible name | the accessible name of that row’s (i) |
 | `pane.settings.agent-add.info` | Files added by the agent are given the `agent` author tag, and can be managed on the freedom://files page. | text | under the row, once its (i) is clicked; freedom://files is a link that opens the page |
-| `pane.settings.storage` | Total dApp storage | text | the third row of Settings, beside the list of figures |
+| `pane.settings.storage` | Total dApp storage | text, accessible name | the third row of Settings, beside the list of figures, and that list’s accessible name |
 | `pane.settings.storage.custom` | {size} (custom) | text | an option of that list, when the figure in force is none of 4 GB, 8 GB, 16 GB and 32 GB |
 | `pane.settings.dismissed` | Dismissed messages | text | the fourth row of Settings |
 | `pane.settings.dismissed.restore` | Restore | text | the button of that row |
@@ -742,7 +726,7 @@ a letter in a ring and its note as a tinted box with a glyph; a key over
 | `pane.dev.wipe.confirm` | Wipe every development-realm dApp, its grants and its files? | confirm | the system’s confirmation after Wipe dev data |
 | `info.glyph` | i | text | the letter in every (i) button; the button’s accessible name says what it opens |
 | `format.size` | {figure} {unit} | text | a size: B, KB, MB, GB or TB, in powers of 1024. On a sheet, a notice or a prompt a whole figure is bare and any other has one decimal below ten and none above (“4.6 KB”, “182 KB”); the pane’s figures keep up to two decimals (“1.76 KB”). A fact of a line of the log keeps one decimal, a whole figure too (“3.0 KB”) |
-| `format.time` | {day} {month} {year} {hours}:{minutes} | text, tooltip | a date and time, on every surface and in every tooltip: the day, the month’s first three letters, the year and the 24-hour clock (“2 Nov 2026 09:30”), the same on every computer whatever the system’s language. Where the day is plain from the place the time stands alone (“09:33”, `log.row.time`); a line of another day than its session’s has the day and month before the time (“2 Nov, 09:33”); a date alone is the day and month, with the year once it is another year’s (“2 Nov”, `files.added`) |
+| `format.time` | {day} {month} {year} {hours}:{minutes} | text, tooltip | a date and time, on every surface and in every tooltip: the day, the month’s first three letters, the year and the 24-hour clock (“2 Nov 2026 09:30”), the same on every computer whatever the system’s language. Where the day is plain from the place the time stands alone (“09:33”, `log.row.time`); a line of another day than its session’s has the day and month before the time (`log.row.time.other-day`); a date alone is the day and month, with the year once it is another year’s (“2 Nov”, `files.added`) |
 | `format.key` | {start}…{end} | text | a key longer than 42 characters: its first 24 and its last 12, whole in the tooltip |
 | `format.monogram` | {letter} | text | in place of the icon of a dApp that has none: the first letter of its name in upper case, “?” for no name |
 | `format.count` | {count} | text | a count as digits (the first figure of Summary) |
@@ -751,7 +735,7 @@ a letter in a ring and its note as a tinted box with a glyph; a key over
 | `log.line.dapp-added.auto` | Added {dapp} with {permissions}; Auto-approve on for {list} | text | a line of the log: a dApp was added with Auto-approve ticked for some permissions. Nothing in the reference raises it now |
 | `log.line.dapp-removed.kept` | Removed {dapp}; its shared files were kept | text | a line of the log: a dApp was removed (dapp-removed) and its shared files kept |
 | `log.line.dapp-removed.removed` | Removed {dapp}; its shared files were removed too | text | a line of the log: a dApp was removed with its shared files |
-| `log.line.dapp-removed.key-change` | Removed {dapp} after the signing-key warning; its shared files were kept | text | a line of the log: a dApp was removed by the Remove dApp sheet that Remove… on Signing key changed raises, its shared files kept |
+| `log.line.dapp-removed.key-change` | Removed {dapp} after the signing-key warning; its shared files were kept | text | a line of the log: a dApp was removed by the Remove dApp sheet while its signing-key warning waited unanswered, its shared files kept |
 | `log.line.dapp-removed.key-change.removed` | Removed {dapp} after the signing-key warning; its shared files were removed too | text | the same, its shared files removed with it |
 | `log.line.dapp-readded` | Re-added {dapp} after the signing-key warning; the previous build’s data was set aside | text | a line of the log: a dApp was re-added from Signing key changed (dapp-readded) |
 | `log.line.capability-granted` | Granted {permissions} to {dapp} | text | a line of the log: permissions were granted: a later request’s sheet, or a switch on the details page (capability-granted) |
@@ -790,7 +774,8 @@ a letter in a ring and its note as a tinted box with a glyph; a key over
 | `log.line.data-exported.log` | Exported the log | text | a line of the log: Export on freedom://dapps/log |
 | `log.line.data-exported.other` | Exported data | text | a line of the log: an export of a kind this Freedom does not name |
 | `log.line.files-deleted.previous-identity` | Deleted the files left by a previous identity | text | a line of the log: kept from an earlier log: Delete on the note freedom://files had for the files of a previous identity (files-deleted). The page no longer has the note, so nothing writes the line now |
-| `log.line.files-deleted` | Deleted {count} files from {dapp} | text | a line of the log: files were deleted on freedom://files: “Deleted 1 file”, with “ from {dapp}” when they were one dApp’s; several such lines in a row fold into “Deleted files (×{count})”, with “ from {dapp}” before the count in the same case |
+| `log.line.files-deleted` | Deleted {count} files from {dapp} | text | a line of the log: files were deleted on freedom://files: “Deleted 1 file”, with “ from {dapp}” when they were one dApp’s; several such lines in a row fold into “Deleted files (×{count})”, with “ from {dapp}” before the count in the same case. A previous build’s file has a line of its own kind (`log.line.files-deleted.previous-build`) |
+| `log.line.files-deleted.previous-build` | Deleted {count} files from {dapp} (previous build) | text | a line of the log: a file a previous build of a dApp left was deleted on freedom://files: “Deleted 1 file from {dapp} (previous build)”; several such lines in a row for one dApp fold into “Deleted files from {dapp} (previous build) (×{count})”, and never with the deletes of the dApp’s own files |
 | `log.line.files-added` | Added {count} files | text | a line of the log: the user added files on freedom://files (files-added): “Added 1 file”; several such lines in a row fold into “Added files (×{count})” |
 | `log.line.file-remarked` | Marked {file} from {dapp} {mark} | text | a line of the log: kept from an earlier log: a file’s mark was changed on freedom://files (file-remarked): the file, its dApp, then `shared` or `private`; several in a row fold into “Re-marked files from {dapp} (×{count})”. The page no longer changes a mark, so nothing writes the line now |
 | `log.line.file-published` | Published {file} from {dapp} to {provider} | text | a line of the log: a file was published from freedom://publish (file-published) |
@@ -826,6 +811,7 @@ a letter in a ring and its note as a tinted box with a glyph; a key over
 | `log.session.none` | nothing has happened yet | text | under “new session”, while the session has no line; also under an earlier session, opened, that has no line |
 | `log.session.none.filter` | nothing matches | text | under a session’s line, when a filter leaves it none (not drawn on freedom://dapps/log, where a session with no match is left out) |
 | `log.row.time` | {hours}:{minutes} | text | the first column of a line: when, by the 24-hour clock |
+| `log.row.time.other-day` | {day} {month}, {hours}:{minutes} | text | the first column of a line of another day than its session’s start: the day and the month’s first three letters before the time (“3 Nov, 00:33”) |
 | `log.row.user` | User | text | the second column of a line the user’s action made, and of a dApp’s visit made while the user used it |
 | `log.row.agent` | Agent | text | the second column of what Freedom Agent did, and of a dApp’s visit made while Freedom Agent held its tab: a visit ends and another begins where a hold begins or ends, so each visit has one who |
 | `log.row.browser` | Browser | text | the second column of what Freedom did by itself: a notice raised, the identity locked by the idle timer |
@@ -882,8 +868,8 @@ a letter in a ring and its note as a tinted box with a glyph; a key over
 <!-- generated:unreached pane; do not edit, run tools/check-surfaces.py . --write -->
 | Not captured | What it is | Why |
 |---|---|---|
-| `pane/banner-locked` | The banner in the state Locked (“Unlock your identity to use dApps.”) with its Unlock action. | The state holds only before the first unlock of a session, and then the pane shows its unlock screen in place of the banner (showScreen). The label in the address bar does show the state (indicator/locked). |
-| `pane/banner-identity-needed` | The banner in the state Identity needed (“Create an identity to use dApps.”) with its Create identity action. | While no identity exists the pane shows its create identity screen in place of the banner (showScreen). The label in the address bar does show the state (indicator/identity-needed). |
+| `pane/banner-locked` | The banner in the state Locked: its label alone, with no helper and no action. | The state holds only before the first unlock of a session, and then the pane shows its unlock screen in place of the banner (showScreen). The label in the address bar does show the state (indicator/locked). |
+| `pane/banner-identity-needed` | The banner in the state Identity needed: its label alone, with no helper and no action. | While no identity exists the pane shows its create identity screen in place of the banner (showScreen). The label in the address bar does show the state (indicator/identity-needed). |
 | `pane/wipe-dev-confirm` | The confirmation of Wipe dev data: “Wipe every development-realm dApp, its grants and its files?” | A dialog of the system, outside the page: it has no DOM to save and a screenshot of the window does not hold it. Its words are in strings.json. |
 | `pane/settings-storage-open` | Total dApp storage with its list open: 4 GB, 8 GB, 16 GB, 32 GB, and a fifth figure when the cap was set to another elsewhere. | The open list is drawn by the system, outside the page. Its options are in the saved page of pane/settings and in strings.json. |
 | `pane/settings-restored` | Dismissed messages, its button reading “Restored” after a click. | It lasts 1.2 seconds and nothing holds it: a capture takes longer. The word is in strings.json. |
