@@ -309,9 +309,10 @@ pinned:
   tell what it is, going no further into a manifest than its second file:
   one file (named by the file name the manifest gives, with its path where
   it is not at the root, else by the reference), a folder of files (named
-  by the reference), or neither, which is not listed. A root that cannot
-  be read in a few seconds is tried again at a later look at the page, not
-  at every one. Such an entry's author is User, with the tooltip "Added
+  by the reference), or neither, which is not listed. A root that could
+  not be read is tried again later, not at every look at the page; one
+  that was only slow, its read ended after a few seconds, is tried again
+  at the next look. Such an entry's author is User, with the tooltip "Added
   outside Freedom"; it has no date and no size.
 - **Clearing the publish history** (the host's own control on its publish
   page) therefore turns the host's own pins into such entries: User,
@@ -363,12 +364,15 @@ pinned:
 **Verb.** **Publish to Swarm**, in the menu of a file in Shared that the node
 does not hold. A dapp's private file is published by copying it to Shared first,
 and the host refuses to stage a private file whatever asks (`SPEC.md` §10.5 slot
-2). The host stages a decrypted copy of the file in the main process under an
-opaque single-use id, good for ten minutes, and opens its publish page in a new
-tab with that file chosen. Nothing is uploaded until the user publishes there,
-with that page's own postage and identity choices. When the publish succeeds and
-the file's CID has not changed since, the host writes the file's
-`publications.swarm` with `verified: true`, on the user's authority
+2): the file's mark decides, not its author or its realm, and the refusal comes
+before any of its bytes are read, so nothing is decrypted and no unlock is asked
+for. While the pool cannot be read at all (§2) that is the answer instead, since
+the mark is not known. The host stages a decrypted copy of the file in the main
+process under an opaque single-use id, good for ten minutes, and opens its
+publish page in a new tab with that file chosen. Nothing is uploaded until the
+user publishes there, with that page's own postage and identity choices. When
+the publish succeeds and the file's CID has not changed since, the host writes
+the file's `publications.swarm` with `verified: true`, on the user's authority
 (`providers/files.md` §8.6). The pin's author is User, whoever authored the
 file. The verb is unavailable in a private window.
 
