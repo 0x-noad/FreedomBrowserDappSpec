@@ -549,13 +549,15 @@ dapp's name; the folders are the page's own and change nothing in the pool
 holds the file (`SPEC.md` §10.5).
 
 - **Add** adds with author `user`, shared, under §8.3, §8.4 and the pool
-  cap.
+  cap. A file whose name the user's files already have is refused
+  (`exists`) and named in the page's alert: **Add** never renames.
 - **Export** writes a decrypted copy with an `index.json` that maps each
   written file to its `name`, author, mark, type and CID (on-disk file
   names are the host's choice where authors' names collide).
 - **Copy to Shared**, in the menu of a dapp's private file, adds a copy
-  of it to Shared with author `user`, exactly as **Add** would: a name the
-  user's files already have gains a numeric suffix, the copy counts
+  of it to Shared with author `user`, under the rules **Add** adds
+  under, except that a name the user's files already have gains a numeric
+  suffix where **Add** would refuse it; the copy counts
   against the pool only, it carries no publication record, and readers of
   shared files receive `created`. The private file is untouched and its
   author receives nothing. It needs the vault unlocked (`SPEC.md` §6.11),

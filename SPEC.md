@@ -969,7 +969,7 @@ a dapp's own `dapp_relinquish`. The host MUST record at least:
 | pausing | a dapp or a capability paused or resumed |
 | updates | an update notice raised; approved, with the old and new version, any capability added and the release note shown on the notice (§5.3), kept as author text; declined; a manifest found missing or invalid (§5.6) |
 | signing | a signing-key warning raised, with its kind; the dapp re-added or removed after it; a rotation accepted (§5.7) |
-| storage | an allowance changed, and whether through the storage prompt; the pool cap changed; safe values, a held store or files deleted or exported by the user (never naming a safe key); files added, copied to Shared, copied out or published (where a provider offers the verb, §10.5 slot 2) by the user in `freedom://files`, and a node entry deleted there (§10.5 slot 1), folded by action |
+| storage | an allowance changed, and whether through the storage prompt; the pool cap changed; safe values, a held store or files deleted or exported by the user (never naming a safe key); files added, copied to Shared, copied out or published (where a provider offers the verb, §10.5 slot 2) by the user in `freedom://files`, and a node entry deleted there (§10.5 slot 1; also one a dapp put on the node: it is this change and not a provider control). Files added and files deleted fold by action; a copy to Shared and a node entry's delete are each an entry of their own, naming the folder the copy came from ("from {dapp}", "from {dapp} (previous build)", "from Swarm") or the node |
 | provider controls | a control the user used in a provider's section of a details page (a Radicle unseed), and a wallet disconnect there |
 | development | the developer setting turned on or off; development data wiped |
 | the log | a dapp's activity list cleared on its details page; the whole log cleared (the first entry of the store that follows) |
@@ -1630,7 +1630,9 @@ this order:
 2. One folder for each provider that fills slot 1, under the provider's
    display name ("Swarm", "Radicle") and in the order of §12.1: every
    entry of that node. The folder is listed while the host has the
-   provider (§12.4), empty or not.
+   provider (§12.4), empty or not, and also while the provider is
+   switched off in the host's settings: it then reads as a node that is
+   not running (below).
 3. One folder for each dapp that holds a private file or has private
    files held from a previous build (§5.7), under the dapp's name and
    ordered by name: that dapp's private files. A dapp that has neither
@@ -1644,7 +1646,9 @@ holds them. The held files are never listed among the dapp's own.
 A folder opens and closes in place: its entries are rows of the same
 table, set one step in beneath it, and those of a previous-build folder a
 second step in. Every folder is closed each time the page opens, and the
-host keeps no record of which were open. A folder's row shows its icon
+host keeps no record of which were open. An open folder with nothing in
+it shows one line ("No files yet" under Shared, "Empty" under a node that
+runs). A folder's row shows its icon
 and name, for a dapp's folder and a previous-build folder the dapp in the
 Author column, and for Shared, a dapp's folder and a previous-build folder
 the total size of what is in it; it has no Location, no date and no menu.
@@ -1665,8 +1669,9 @@ node is listed a second time, in that node's folder, as the node's entry.
 **Columns.** An icon for the entry's kind, then:
 
 - **Name.** A Files entry's name; a node entry's as its provider says
-  (slot 1). An entry of the development realm carries the **DEV** tag
-  (§10.8).
+  (slot 1). No name in the table is a link: an entry is opened from its
+  menu. An entry of the development realm carries the **DEV** tag
+  (§10.8), and so does the folder of a `dev:` dapp.
 - **Author.** An icon and one word. **dApp**, with the dapp's icon, for
   what a dapp added, published or seeded, whether or not Freedom Agent
   held the tab; the dapp's name, and "(DEV)" for a `dev:` dapp, is the
@@ -1680,7 +1685,16 @@ node is listed a second time, in that node's folder, as the node's entry.
   on a grey ground, its tooltip the dapp's name as the host last had it
   (else its key) followed by "(removed)", and the cell opens nothing. A
   provider whose record of the dapp goes with the dapp says so in its
-  document, and its entries are then User's.
+  document, and its entries are then User's. For that tooltip the host
+  keeps a removed dapp's last name by its key, with its dapp records and
+  in the clear as they are, until the dapp is added again. One more case
+  reads **dApp**: a site that published or seeded through a shipped
+  provider's own connection (§10.6) and was never added. Its icon is a
+  question mark in a darker grey on a grey ground, its tooltip the site's
+  address as the provider's record holds it followed by "(not added)",
+  and the cell opens nothing. A change to the list of dapps (one removed,
+  one added again) shows in this column at once, from the host's own
+  records: no node is asked for it.
 - **Location.** Which node holds the entry, and nothing else: the
   provider's icon (§12.2) with the provider's tooltip ("On Swarm"). A
   Files entry that is on no node has an empty Location, since its folder
@@ -1697,7 +1711,10 @@ A column's heading sorts the entries inside each folder; the folders keep
 their order.
 
 **Asking the nodes.** The host asks each node what it holds when the page
-opens and when the page regains focus, and never on a timer. A node entry
+opens and when the page regains focus, and never on a timer. It asks once
+more when a Files entry gains a verified record whose reference the node's
+last answer did not hold: the user who published from the page in another
+tab of the same window comes back to it with no change of focus. A node entry
 the node no longer holds is no longer listed; a Files entry whose copy the
 node no longer holds loses its Location icon and stays. While a node is
 not running, which the host checks each time it would ask, there is
@@ -1711,20 +1728,25 @@ put there. Once the node runs again the icon is the node's answer.
 
 **Search and filter.** Above the table: a search over names and authors,
 and one **Filter** (All; each author that has an entry, which is each
-such dapp by name, Agent and User; each place: Files (shared), Files
-(private), and each slot 1 provider; one author and one place can be on
+such dapp by name, a site that was never added by its tooltip's words,
+Agent and User, worded as the Author column words them; each place: Files
+(shared), Files (private), and each slot 1 provider, which also matches a
+Files entry whose icon is dimmed; one author and one place can be on
 together). While a search is typed or a filter is chosen
 the folders give way to one flat list of the matching entries of every
 folder. There a node entry tied to a Files entry (slot 1) is not listed
-apart: the Files entry stands for both, with its Location icon and its
-own menu, and it matches that provider's place as well as its own.
+apart: the Files entry stands for both, with its own author, its
+Location icon and its own menu, and it matches that provider's place as
+well as its own.
 Clearing both brings the folders back.
 
 **The pool's controls.** Above the table, beside the search: the pool's
 usage line (its files, and their size of the **pool cap**, §10.2; the
 development pool's beside it, §10.8), **Add** (an operating-system open
 dialog; the files are added with author `user`, shared, under
-`providers/files.md` §8.3, §8.4 and the pool cap) and **Export** (a
+`providers/files.md` §8.3, §8.4 and the pool cap; a file whose name the
+user's files already have is refused and named in an alert, since Add
+never renames) and **Export** (a
 decrypted copy of every Files entry, or of those shown, to a user-chosen
 location, with an `index.json` naming each file's author, mark, type and
 CID). All three concern Files entries only: a node entry counts toward no
@@ -1752,10 +1774,11 @@ The page changes no mark. Only a dapp marks its own files
 (`providers/files.md` §8.1), so the way to share a dapp's private file is
 to copy it, and the way to publish one is to copy it and publish the copy.
 
-**Copy to Shared** adds a new file to Shared with author `user`, as
-**Add** would: under the entry's name (a name the user's files already
-have gains a numeric suffix), under `providers/files.md` §8.3 and §8.4,
-the per-file cap and the pool cap. The entry it was made from is left as
+**Copy to Shared** adds a new file to Shared with author `user`, under
+the rules **Add** adds under (`providers/files.md` §8.3 and §8.4, the
+per-file cap and the pool cap), with one difference: it is given the
+entry's name, and a name the user's files already have gains a numeric
+suffix where **Add** would refuse it. The entry it was made from is left as
 it is, and its author dapp is told nothing: the copy is the user's, a
 snapshot that later changes to the original do not reach. Copying a
 private file makes its content readable by other dapps, so it needs the
@@ -1769,9 +1792,15 @@ user's.
 
 **Delete** removes an entry from the place whose folder it is in, and from
 nowhere else, and its confirm says so. Deleting a Files entry leaves any
-copy on a node, which stays listed in that node's folder. Deleting a node
-entry removes it from the node and leaves the file in Files, which loses
-its Location icon.
+copy on a node, which stays listed in that node's folder, and the confirm
+adds that in the provider's words ("The copy on your Swarm node stays.").
+Deleting a node entry removes it from the node and leaves the file in
+Files, which loses its Location icon. The host carries a node entry's
+Delete out only for an entry that node's folder lists at that moment, and
+names it in the log as the folder does. Where the node turns out no
+longer to hold the entry, the page says nothing and the row goes with the
+node's next answer; an alert is for a node that could not or did not
+answer.
 
 The facts of an entry that have no column (a file's type, CID and dates,
 and each publication record with its reference and whether a dapp reported
@@ -1815,8 +1844,11 @@ copying a private file to Shared (§6.11).
    own action in the same sense, with the provider's own prompts (postage,
    identity, unlock). Where it produces a reference the host writes the
    publication record with `verified: true`. The verb is absent while the
-   provider is unavailable (§12.4), and absent on an entry the provider's
-   node already holds.
+   provider is unavailable (§12.4: its node not running, or the provider
+   switched off), and absent on an entry the provider's node already
+   holds. What the host refuses to offer it refuses to do: a call that
+   would carry a verb out on a file outside Shared fails, whatever made
+   it.
 
 Column names, verbs and labels are the host's wording, apart from the
 strings a provider's §9 gives. A provider with nothing to contribute says
@@ -2254,15 +2286,17 @@ v0.8.8 each part of the core naturally lands.
   address-bar indicator; `src/renderer/lib/sidebar.js` `openForPrompt`
   opens the pane for a prompt.
 - **Stores.** `dapps.json` (per dapp key: manifest record, enabled flag,
-  dev-realm entries) and `files-grants.json` (per dapp key: the Safe and Files
-  sub-objects) beside the shipped `swarm-permissions.json`,
-  `radicle-permissions.json` and the wallet's `dapp-permissions.json` (that
-  name is the wallet connection store and is taken). A read-only index in main
-  joins all of them by dapp key (`src/shared/origin-utils.js`
-  `getPermissionKey`, which emits `dev:<label>:<port>` for a `*.localhost`
-  origin while the developer setting is on, §3.6) for the launcher, the
-  details page (`freedom://dapps/<encodeURIComponent(key)>`) and the pane; it
-  is the seam along which the stores are folded into one in a later revision.
+  dev-realm entries; and, by key, the last name of each removed dapp with when
+  it was removed, for §10.5's "(removed)") and `files-grants.json` (per dapp
+  key: the Safe and Files sub-objects) beside the shipped
+  `swarm-permissions.json`, `radicle-permissions.json` and the wallet's
+  `dapp-permissions.json` (that name is the wallet connection store and is
+  taken). A read-only index in main joins all of them by dapp key
+  (`src/shared/origin-utils.js` `getPermissionKey`, which emits
+  `dev:<label>:<port>` for a `*.localhost` origin while the developer setting is
+  on, §3.6) for the launcher, the details page
+  (`freedom://dapps/<encodeURIComponent(key)>`) and the pane; it is the seam
+  along which the stores are folded into one in a later revision.
 - **Manifest fetcher.** `src/main/swarm/permission-manifests.js`
   generalised to `freedom-manifest/2` on all four schemes (inline on
   `web3://`), recording the root reference, feeding the unified sheet, and

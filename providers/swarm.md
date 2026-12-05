@@ -286,21 +286,43 @@ pinned:
 - **Asking the node.** The host reads the node's list of pins when the
   page opens and when it regains focus. A pin that is gone is no longer
   listed.
-- **What the host keeps.** The publish history of §8 already holds, for
-  each publish the host made, the reference, name, size and time; the host
-  keeps the same for a publish the user makes on the host's publish page
-  and for one Freedom Agent makes with a tool of its own, each with who
-  made it. From it an entry takes its **Name**, **Author**, **Added** and
-  **Size**. A pin the history does not know was put on the node outside
-  the host: its name is the file name its root gives, else its reference;
-  its author is User, with the tooltip "Added outside Freedom"; it has no
-  date and no size. Where several publishes gave one reference there is
-  one entry, under the first that was recorded, and its Author tooltip
-  names the others.
+- **What the host keeps.** The publish history of §8 is the one record
+  of who published what, and the host keeps no other for this page. It
+  holds, for each publish made through the host, the reference, what kind
+  of thing was published, its name, size and time, and where the publish
+  came from: the host's publish page (User), a tool of Freedom Agent's
+  (Agent), or any other origin (the dapp of that key, or a site that was
+  never added). From the first publish of a reference an entry takes its
+  **Name**, **Added**, **Size** and **Author**; later publishers of the
+  same reference are named in the Author tooltip ("Also: …"). A reference
+  whose every entry in the history is a chunk, a single-owner chunk or a
+  feed update is not listed. An entry's author is who published it, which
+  need not be whose file it is: a dapp's shared file that the user
+  publishes from `freedom://files` is User's in this folder, and carries
+  no **DEV** tag even when the file is a `dev:` dapp's.
+- **A site that was never added.** A site can publish through the shipped
+  Swarm connection without being a dapp (`SPEC.md` §10.6). Its entries
+  read **dApp** with the grey question mark and the tooltip "{address}
+  (not added)", the address as the history holds it (`SPEC.md` §10.5).
+- **A pin the history does not know** was put on the node outside the
+  host, or the history has been cleared. The host reads its root once to
+  tell what it is, going no further into a manifest than its second file:
+  one file (named by the file name the manifest gives, with its path where
+  it is not at the root, else by the reference), a folder of files (named
+  by the reference), or neither, which is not listed. A root that cannot
+  be read in a few seconds is tried again at a later look at the page, not
+  at every one. Such an entry's author is User, with the tooltip "Added
+  outside Freedom"; it has no date and no size.
+- **Clearing the publish history** (the host's own control on its publish
+  page) therefore turns the host's own pins into such entries: User,
+  "Added outside Freedom", no date, no size. A file in Files keeps its
+  Swarm icon, since that tie is the file's verified record and not the
+  history.
 - **Tied to a Files entry.** A pin is a Files entry's own when that file
   carries a verified `publications.swarm` (`providers/files.md` §8.6)
   whose `ref` is the pin's reference. That file then shows the Swarm icon
-  in its Location; a dapp-reported record ties nothing.
+  in its Location; a dapp-reported record ties nothing. The confirm for
+  deleting such a file ends "The copy on your Swarm node stays.".
 - **Publication record.** `publications.swarm` (`providers/files.md`
   §8.6). A valid `ref` is a Swarm reference, 64 hexadecimal characters;
   `files_setPublication` refuses anything else (`invalid_reference`). The
@@ -317,10 +339,20 @@ pinned:
   a folder: the pool has no folders. The host reads the file from the
   node, adds it to Shared as `SPEC.md` §10.5 says, and writes the copy's
   `publications.swarm` with the entry's reference and `verified: true`.
-  The copy's name and type are settled as **Add** settles them for a file
-  from disk, the type from the content type the node gives where it gives
-  one; what **Add** would refuse is refused the same way, and nothing is
-  added.
+  The copy is named as its row is, made a valid name of
+  `providers/files.md` §8.3: the last part of a path, the characters that
+  section refuses taken out, composed, cut to 255 bytes. A row that has
+  only its reference to show takes the node's name for the file, else the
+  reference. The node's own file name is never preferred to the row's
+  (text published on the publish page is listed under its own name, not
+  the "data" it was uploaded as). The copy's type is the content type the
+  node gives, where it gives one. The host reads no further than the
+  per-file cap: a file that passes it is refused (`file_too_large`)
+  without being read whole, and what the pool cap or §8.4 refuses is
+  refused too, with nothing added. An entry that was published encrypted
+  is copied like any other, read with the whole reference the history
+  holds; the record written on the copy carries the pin's address, the
+  half of the reference the node pins, and never the key.
   It is absent on a pin that is the own pin of a file already in Shared.
 - **Open** opens `bzz://<ref>/` in a new tab. **Copy** puts that address
   on the clipboard as text. **Delete** unpins the reference on the user's
@@ -328,16 +360,17 @@ pinned:
   Its confirm: "Delete {name}? This removes it from your Swarm node. It
   stays on the Swarm network until its postage runs out."
 
-**Verb.** **Publish to Swarm**, in the menu of a file in Shared that the
-node does not hold. A dapp's private file is published by copying it to
-Shared first. The host stages a decrypted copy of the file in the main process
-under an opaque single-use id, good for ten minutes, and opens its publish
-page in a new tab with that file chosen. Nothing is uploaded until the
-user publishes there, with that page's own postage and identity choices.
-When the publish succeeds and the file's CID has not changed since, the
-host writes the file's `publications.swarm` with `verified: true`, on the
-user's authority (`providers/files.md` §8.6). The pin's author is User,
-whoever authored the file. The verb is unavailable in a private window.
+**Verb.** **Publish to Swarm**, in the menu of a file in Shared that the node
+does not hold. A dapp's private file is published by copying it to Shared first,
+and the host refuses to stage a private file whatever asks (`SPEC.md` §10.5 slot
+2). The host stages a decrypted copy of the file in the main process under an
+opaque single-use id, good for ten minutes, and opens its publish page in a new
+tab with that file chosen. Nothing is uploaded until the user publishes there,
+with that page's own postage and identity choices. When the publish succeeds and
+the file's CID has not changed since, the host writes the file's
+`publications.swarm` with `verified: true`, on the user's authority
+(`providers/files.md` §8.6). The pin's author is User, whoever authored the
+file. The verb is unavailable in a private window.
 
 ### 9.5 Activity log
 

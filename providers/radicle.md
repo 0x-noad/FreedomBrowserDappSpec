@@ -263,11 +263,17 @@ the user's own.
 - **Asking the node.** The host reads the node's list of seeded
   repositories when the page opens and when it regains focus. A repository
   the node no longer seeds is no longer listed.
-- **Name and kind.** The repository's RID, drawn as a folder in Radicle's
-  colour. It has no date and no size: a seed record keeps neither.
+- **Name and kind.** The repository's name where the node gives one,
+  with its RID as the tooltip, else its RID; drawn as a folder in
+  Radicle's colour. The name is not a link (`SPEC.md` §10.5). The search
+  reads the name and the RID. It has no date and no size: a seed record
+  keeps neither.
 - **Author.** The dapp whose seed record names the repository (§8); where
   several dapps seeded it, the first recorded, the others named in the
-  tooltip. A repository with no seed record is User's: the user's own,
+  tooltip. A seed record can also be a site's that connected the shipped
+  way and was never added (`SPEC.md` §10.6): its repository reads **dApp**
+  with the grey question mark and "{address} (not added)", as `SPEC.md`
+  §10.5 says. A repository with no seed record is User's: the user's own,
   one seeded by hand, and one kept when its dapp was removed (§8). The
   host cannot tell where such a repository was seeded, so it carries no
   "Added outside Freedom" tooltip.
@@ -280,7 +286,8 @@ the user's own.
   the RID on the clipboard as text. **Delete** unseeds the repository, as
   **Unseed** on a details page does (§9.2), and removes every seed record
   of it (§8); for a repository seeded by hand it is the user's own unseed.
-  Its confirm: "Delete {name}? This unseeds the repository on this node."
+  Its confirm names the repository as its row does: "Delete {name}? This
+  unseeds the repository on this node."
 
 **Verb.** None: no stored file is published to Radicle in this revision.
 
