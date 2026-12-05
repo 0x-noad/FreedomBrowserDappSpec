@@ -39,14 +39,14 @@
   <section class="card">
     <h2>Manual checks</h2>
     <ol class="manual">
-      <li>The consent sheet showed two Radicle rows with always-allow toggles, and the <code>signing</code> row said the dapp will author content as you and that writes cannot be recalled.</li>
-      <li>With <code>node</code> always-allow <b>on</b>: the run’s seed showed no prompt. With it <b>off</b>: seed and unseed each prompted in the dApps pane naming the RID.</li>
-      <li>Seed a repository yourself (outside this dapp), enter its RID above and run: the unseed step prompts even with always-allow on, and the prompt says you seeded it yourself.</li>
+      <li>The consent sheet showed two rows tagged Radicle, with the strings and (i) lines of <code>providers/radicle.md</code> §3 and no Auto-approve control.</li>
+      <li>Seed and unseed each prompted in the dApps pane as <code>providers/radicle.md</code> §9.5 gives it, naming the RID; each signed write’s prompt showed every parameter, its text, and that it cannot be recalled. After <b>Allow</b> with <b>Auto-approve</b> on for <code>node</code>, the next run’s seed showed no prompt.</li>
+      <li>Seed a repository yourself (outside this dapp), enter its RID above and run: the unseed step prompts even with Auto-approve on, its prompt has no Auto-approve row, and its (i) says “You seeded this repository yourself, so unseeding it always asks.”</li>
       <li>While the run holds the seed, the details page lists the repository under this dapp with an <b>Unseed</b> action; a repository you seeded yourself is not listed there.</li>
       <li>The header of the details page links <code>source</code> to the internal repo page.</li>
       <li>Revoking <code>radicle:node</code> leaves the repository seeded; removing the dapp offers to unseed it with <i>keep</i> selected.</li>
       <li>On a tab Freedom Agent holds, <b>Write one issue</b> prompts with the issue’s content, and refusing it shows <code>4100 agent_custody</code>.</li>
-      <li>After restarting Freedom and before unlocking: the <b>dApp</b> label was orange, the run’s first step showed the unlock overlay over the dApps pane, and after unlocking the label turned purple and the run completed, always-allow or not.</li>
+      <li>After restarting Freedom and before unlocking: the <b>dApp</b> label was orange, the run’s first step showed the unlock overlay over the dApps pane, and after unlocking the label turned purple and the run completed, Auto-approve on or not.</li>
     </ol>
   </section>
 

@@ -22,6 +22,7 @@ Everything not stated here is inherited from `SPEC.md` §7 and bound by
 |---|---|
 | id | `safe` |
 | display name | Safe |
+| icon | none (`SPEC.md` §12.2) |
 | surface | `window.dapp` (`window.dapp.safe.*`) |
 | status | `stable` |
 | since | core `specVersion` `1` |
@@ -47,9 +48,9 @@ Everything not stated here is inherited from `SPEC.md` §7 and bound by
 
 ## 3. Capabilities
 
-| id | tier | scope shape | always-allow | consent-sheet string |
-|---|---|---|---|---|
-| `safe:store` | `consent` | none | not applicable | "Keep private data for this dApp, locked with your identity" |
+| id | tier | scope shape | always-allow | consent string | (i) line |
+|---|---|---|---|---|---|
+| `safe:store` | `consent` | none | not applicable | "Store private data for this dApp" | "Allows this dApp to store its own private data. Data stays encrypted on this device, visible only to you." |
 
 `safe:store` unlocks every method on the calling dapp's own safe. There is
 no capability that reads another dapp's safe. Nothing here is `per-call`:
@@ -267,8 +268,8 @@ the dapp is removed (§8.6).
 
 ### 9.1 Consent sheet
 
-One row, with the string in §3 and the manifest `why` beneath. No
-always-allow toggle.
+One row, tagged **Safe**, with the consent string and the (i) line of §3
+and the manifest `why` beneath (`SPEC.md` §6.5).
 
 ### 9.2 Details page
 
@@ -316,6 +317,39 @@ how often and how much, and nothing a locked safe holds. A value or a
 key the user deletes on the details page is a change entry that names no
 key either.
 
+### 9.6 Prompts
+
+The Safe raises no prompt of its own: `safe:store` is a `consent`
+capability, silent once granted, and nothing here can be auto-approved.
+On a tab Freedom Agent holds, its writes and its first read are prompted
+(`SPEC.md` §9.2). Each of the three prompts is built as `SPEC.md` §10.10
+says: the header with the title and the line below; then **Provider**,
+which reads **Safe**; then **Action**, with "*with Freedom Agent in
+control" beneath it and the (i) line behind an (i); then the rows; then
+**Reject** and **Allow**.
+
+| call | title | line | Action | Action's (i) line | rows |
+|---|---|---|---|---|---|
+| `safe_set` | Safe write | wants to write to its Safe | Write a value | "Freedom Agent can't see the key or the value being written, only the size." | Size |
+| `safe_delete` | Safe delete | wants to delete from its Safe | Delete a value | "Freedom Agent can't see the key of the value being deleted." | none |
+| the first `safe_get` or `safe_keys` of a document | Safe read | wants to read its Safe | Read values | "If granted, reads are allowed until this page is closed or Freedom Agent lets go of the tab." | none |
+
+No prompt shows a key or a value. The **Safe read** prompt carries this
+warning between its table and its buttons, verbatim, each sentence on a
+line of its own:
+
+> If a dApp reads and displays data from its Safe **while the tab is
+> under Freedom Agent control**, Freedom Agent may be able to view the
+> data.
+>
+> If this dApp displays sensitive data on-screen, it is recommended that
+> you reject this request.
+
+**Reject** on a write rejects that write, `4100 agent_custody`. **Reject**
+on the read prompt rejects every safe read of the document the same way,
+without asking again, until it unloads or Freedom Agent lets go of the
+tab; **Allow** lets them run for as long (`SPEC.md` §9.2).
+
 ## 10. Host implementation requirements
 
 1. The host MUST derive the dapp key for every call in the main process and
@@ -339,13 +373,15 @@ key either.
 7. On a tab Freedom Agent holds (`SPEC.md` §9.2) the host MUST prompt
    every `safe_set` and `safe_delete`, never answering it from the grant
    and naming the action and the size, never the key or the value;
-   **Don't allow** is `4100 agent_custody`. It MUST also prompt before the
-   first `safe_get` or `safe_keys` of a document, with the warning of
-   `SPEC.md` §9.2 verbatim. The answer holds for that document until it
-   unloads or the Agent releases the tab: after **Allow** its safe reads
-   run; after **Don't allow** they reject `4100 agent_custody` without
-   asking again. Until the user allows, the host MUST deliver no
-   `safe:changed` to that document.
+   **Reject** is `4100 agent_custody`. It MUST also prompt before the
+   first `safe_get` or `safe_keys` of a document, with the **Safe read**
+   prompt of §9.6 and its warning verbatim. The answer holds for that
+   document until it unloads or the Agent releases the tab: after
+   **Allow** its safe reads run; after **Reject** they reject `4100
+   agent_custody` without asking again. Until the user allows, the host
+   MUST deliver no `safe:changed` to that document. While the dapp's
+   custody setting is off, all of these reject `4100 agent_custody` with
+   no prompt (`SPEC.md` §9.2).
 8. The host MUST reject every safe call while an update notice is pending
    for the dapp (`4100 update_pending`, `SPEC.md` §5.4), except
    `safe_getQuota`.
@@ -405,12 +441,17 @@ Conformance checklist (`examples/safe/`):
       locked, and the key list with **Delete** and **Export** while
       unlocked;
 - [ ] the activity log shows safe writes without key names;
-- [ ] on a tab Freedom Agent holds, the first safe read shows the warning
-      prompt, **Allow** covers the document and **Don't allow** is `4100
-      agent_custody`; safe writes prompt with action and size only;
+- [ ] on a tab Freedom Agent holds, the first safe read shows the **Safe
+      read** prompt with its warning, **Allow** covers the document and
+      **Reject** is `4100 agent_custody`; safe writes prompt with action
+      and size only; each prompt shows the title, line, action and (i)
+      line of §9.6 as written;
+- [ ] with **Allow Freedom Agent control** off for the dapp, a safe read
+      or write on such a tab is `4100 agent_custody` and no prompt shows;
 - [ ] after a signing-key change the re-added dapp's safe is empty and the
       previous build's is listed for export or deletion only;
-- [ ] the consent string appears verbatim; revocation ends subscriptions
+- [ ] the consent string and its (i) line appear as written, on the
+      sheet and on the details page; revocation ends subscriptions
       and deletes nothing; removal follows §8.6 including the export
       offer, and wipes the safe even while the vault is locked;
 - [ ] `ifMatch` on an absent key is `conflict`; rewriting an identical

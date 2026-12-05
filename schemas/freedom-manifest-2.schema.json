@@ -44,6 +44,28 @@
     "capabilities": {
       "$ref": "#/$defs/capabilities"
     },
+    "releaseNote": {
+      "description": "The author's note on this build. Shown on the update notice as author text when its text differs from the note of the build the user last approved (SPEC.md \u00a74.2, \u00a75.3).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "text": {
+          "description": "Plain text with at least one character that is not white space; line breaks are kept, nothing is rendered as markup or as a link.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "\\S"
+        },
+        "url": {
+          "description": "Where the full notes are. Opened only when the user clicks the notice's link to it, and only for a scheme a host opens (SPEC.md \u00a74.2, Author URLs).",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^[a-z][a-z0-9+.-]*://[^\\s]+$",
+          "maxLength": 256
+        }
+      }
+    },
     "homepage": {
       "type": "string",
       "format": "uri",

@@ -93,6 +93,7 @@ async function main() {
   d.on("updatePending", (e) => { void e.toVersion; });
   const m: FreedomDapp.Manifest = {
     schema: "freedom-manifest/2", name: "x", description: "y", icon: "./i.png", version: "1",
+    releaseNote: { text: "What changed." },
     capabilities: { safe: { store: { why: "s" } }, files: { own: { why: "w" } }, swarm: { publish: { why: "p" } } },
   };
   // @ts-expect-error unknown method

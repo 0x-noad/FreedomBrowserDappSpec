@@ -13,6 +13,7 @@
 |---|---|
 | id | `<id>` — the method prefix (`<id>_<verb>`), the manifest key (`capabilities.<id>`), the capability prefix (`<id>:<name>`) and the event prefix (`<id>:<event>`) |
 | display name | <Name shown on the consent sheet and the details page> |
+| icon | `providers/icons/<id>.svg`, the icon a host MUST use wherever it marks this provider with one (`SPEC.md` §12.2), or none |
 | surface | `window.dapp` (this specification) or `window.<global>` (as shipped) |
 | status | `experimental` \| `stable` |
 | since | core `specVersion` `<n>` |
@@ -37,9 +38,14 @@
 
 ## 3. Capabilities
 
-| id | tier | scope shape | always-allow eligible | consent-sheet string |
-|---|---|---|---|---|
-| `<id>:<name>` | `public` \| `consent` \| `per-call` | `none` or a JSON shape | yes \| no \| never | "<plain words the sheet shows above the manifest `why`>" |
+| id | tier | scope shape | always-allow eligible | consent string | (i) line |
+|---|---|---|---|---|---|
+| `<id>:<name>` | `public` \| `consent` \| `per-call` | `none` or a JSON shape | yes \| no \| never | "<a few plain words: what the dapp may do>" | "<one or two sentences behind the row's (i): what that allows and what it costs or exposes>" |
+
+Both strings are required for every capability and are shown as written
+on the consent sheet and the details page (`SPEC.md` §6.5, §10.4).
+Neither names the provider: the host shows the provider's tag beside
+them (`SPEC.md` §12.2).
 
 Notes: <what each capability unlocks; which are never auto-approvable
 (`SPEC.md` §6.2); how scopes narrow results (`SPEC.md` §6.3).>
@@ -125,18 +131,22 @@ Binary or other conventions that differ from `SPEC.md` §7: <state them, or
 
 ## 9. Surfaces
 
-- **Consent sheet**: the rows this provider contributes, any mandatory
-  wording (for example a disclosure the row must carry), and which prompts
-  it raises later (per-call prompts, with the material facts they name).
+- **Consent sheet**: the rows this provider contributes, with the
+  strings of §3, and anything the sheet must do for them beyond
+  `SPEC.md` §6.5.
 - **Details page**: what this provider's own section MUST show
-  (`SPEC.md` §10.4): at least its capability rows with enabled,
-  always-allow where eligible and revoke; the dapp's usage and facts under
-  the provider; and every control it has for this dapp (unseed,
-  allowance, delete, export, …). Nothing outside its section.
+  (`SPEC.md` §10.4): at least its capability rows with their strings,
+  enabled, Auto-approve where eligible and revoke; the dapp's usage and
+  facts under the provider; and every control it has for this dapp
+  (unseed, allowance, delete, export, …). Nothing outside its section.
 - **`freedom://files`**: what this provider puts in each of the
-  explorer's four slots (`SPEC.md` §10.5): its publication record (the
-  `ref` format and when the host writes one), inspector facts, a per-file
-  verb, a panel; or "none".
+  explorer's two slots (`SPEC.md` §10.5): its node entries (what of the
+  user's node is listed, how the host asks, what ties an entry to a stored
+  file, the Location tooltips, which entries offer Copy to Shared, and
+  what Open, Copy and Delete do), and a verb in the menu of a file in
+  Shared; or "none". A provider that writes
+  publication records says here when the host writes one and what a
+  valid `ref` is (`providers/files.md` §8.6).
 - **Other pages**: any page or pane section this provider owns.
 - **Activity log**: a table with one row per method the host records in
   the dapp activity log (`SPEC.md` §6.12): every write, every action that
@@ -144,6 +154,21 @@ Binary or other conventions that differ from `SPEC.md` §7: <state them, or
   reaches what another dapp stored on this device. For each: its `target`, its
   `size`, any `detail`, and what MUST NOT be recorded (a secret name, any
   content). "None" only for a provider with no such method.
+- **Prompts**: every prompt a call of this provider can raise, built as
+  `SPEC.md` §10.10 says. One table per capability, a row per method (or
+  per case of a method, where the action differs by parameter):
+
+  | method | title | line | Action | Action's (i) line | rows |
+  |---|---|---|---|---|---|
+  | `<id>_<verb>` | <the sheet's title> | <"wants to …", read after the dapp's name> | <the action, as a noun phrase> | "<what this one action does and costs>", or none | <the fact rows, in order, and a content block where the call carries text> |
+
+  Under each `per-call` capability eligible for always-allow, its
+  **Auto-approve (i) line**: what switching it on allows, and where it
+  is switched off. Then: what each row's value is; any standing note or
+  warning a prompt carries, verbatim; which calls raise no prompt; what
+  differs on a tab Freedom Agent holds (`SPEC.md` §9.2), including the
+  custody prompts of a provider whose capabilities are not `per-call`.
+  "None" only for a provider no call of which is ever put to the user.
 
 ## 10. Host implementation requirements
 
@@ -168,6 +193,9 @@ under `examples/<id>/`):
       observable;
 - [ ] every `data.reason` in §7 is produced by the stated condition;
 - [ ] quota and caps in §8 are enforced and reported;
-- [ ] the consent-sheet strings in §9 appear verbatim;
+- [ ] the consent strings and (i) lines of §3 appear as written, on the
+      sheet and on the details page;
+- [ ] every prompt of §9 shows its title, line, action, (i) line and rows
+      as written, with **Reject** and **Allow**;
 - [ ] revoke and remove behave as §8 says;
 - [ ] …

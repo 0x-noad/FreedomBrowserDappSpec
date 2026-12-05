@@ -160,7 +160,7 @@ namespace FreedomDapp {
     ref: string;
     /** ms since epoch. */
     at: number;
-    /** true when the host matched the published bytes to this file; false when the dapp reported it. */
+    /** true when the host recorded it itself (it matched the published bytes to this file, or published or copied them itself); false when the dapp reported it. */
     verified: boolean;
   }
 
@@ -704,6 +704,8 @@ namespace FreedomDapp {
     icon: string;
     /** ≤ 32 characters. */
     version: string;
+    /** The author's note on this build: `text` ≤ 500 characters, plain. SPEC.md §4.2, §5.3. */
+    releaseNote?: { text: string; url?: string };
     capabilities: {
       safe?: SafeManifestBlock;
       files?: FilesManifestBlock;

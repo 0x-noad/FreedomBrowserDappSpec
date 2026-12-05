@@ -15,12 +15,13 @@ written against upstream Freedom v0.8.8.
 | [`providers/files.md`](providers/files.md) | the Files provider: one pool of files, each marked shared or private, fourteen methods, the Freedom Agent controls, `freedom://files` |
 | [`providers/swarm.md`](providers/swarm.md) | `window.swarm` as shipped, plus its integration points |
 | [`providers/radicle.md`](providers/radicle.md) | `window.radicle` as shipped, plus its integration points and seed records |
+| [`providers/icons/`](providers/icons/) | the icons hosts must use for Swarm and Radicle (`SPEC.md` §12.2). They are those projects' own marks and are not covered by this repository's CC0 dedication |
 | [`schemas/`](schemas/) | `freedom-manifest-2.schema.json`, composed from one schema per provider |
-| [`registry.json`](registry.json) | every capability: id, tier, scope, methods, consent string |
+| [`registry.json`](registry.json) | every capability: id, tier, scope, methods, and the words shown for it; every prompt a call can raise, with its wording |
 | [`types/dapp.d.ts`](types/dapp.d.ts) | page-facing TypeScript types for `window.dapp` |
 | [`examples/`](examples/README.md) | one runnable conformance fixture per provider, with `serve.js` (one `<folder>.localhost` origin per fixture) |
 | [`AUTHORING.md`](AUTHORING.md) | the guide for dapp authors |
-| [`tools/`](tools/) | `check-schemas.py` (schema compile, compose, accept/reject cases, example manifests), `check-types.ts` with `tsconfig.json` (strict type-check fixture), and `sign-manifest.js` (sign, verify or keygen for §4.6; no dependencies) |
+| [`tools/`](tools/) | `check-schemas.py` (schema compile, compose, accept/reject cases, example manifests, the files the registry names, and the registry's wording against the provider documents), `check-types.ts` with `tsconfig.json` (strict type-check fixture), and `sign-manifest.js` (sign, verify or keygen for §4.6; no dependencies) |
 | [`LICENSE`](LICENSE) | CC0 1.0: no rights reserved |
 
 Checks:

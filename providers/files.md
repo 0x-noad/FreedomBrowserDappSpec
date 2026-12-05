@@ -23,6 +23,7 @@ Everything not stated here is inherited from `SPEC.md` §7 and bound by
 |---|---|
 | id | `files` |
 | display name | Files |
+| icon | none (`SPEC.md` §12.2) |
 | surface | `window.dapp` (`window.dapp.files.*`) |
 | status | `stable` |
 | since | core `specVersion` `1` |
@@ -46,9 +47,11 @@ Everything not stated here is inherited from `SPEC.md` §7 and bound by
   dapp is connected, and every method except `files_getQuota` and
   `files_unsubscribe` waits on the unlock prompt as `SPEC.md` §6.11 says
   (`4100 locked` on dismiss or when the wait ends). Once unsealed, no
-  Files call is gated by a later lock, whatever the file's mark; the one
-  place a later lock is felt is the storage prompt, whose accept needs
-  unlock (§8.8). No Files capability needs the vault for signing.
+  Files call is gated by a later lock, whatever the file's mark; a later
+  lock is felt in two places only, both the user's: the storage prompt,
+  whose accept needs unlock (§8.8), and **Copy to Shared** on a private
+  file in `freedom://files` (§9.3). No Files capability needs the vault
+  for signing.
 - **Offline.** Everything works offline.
 - **Other providers.** Any provider that publishes bytes may hold a
   **publication record** on a file (§8.6; the annotation pattern of
@@ -58,19 +61,17 @@ Everything not stated here is inherited from `SPEC.md` §7 and bound by
 
 ## 3. Capabilities
 
-| id | tier | scope shape | always-allow | consent-sheet string |
-|---|---|---|---|---|
-| `files:own` | `consent` | none | not applicable | "Store files on this device" |
-| `files:read` | `consent` | none | not applicable | "Read files other dApps shared" |
+| id | tier | scope shape | always-allow | consent string | (i) line |
+|---|---|---|---|---|---|
+| `files:own` | `consent` | none | not applicable | "Store files on this device" | "Allows this dApp to create and manage its own files. Files are `shared` (visible to your other dApps) unless the dApp marks them `private` (visible only to you)." |
+| `files:read` | `consent` | none | not applicable | "Read files other dApps shared" | "Allows this dApp to read `shared` files added by you, your other dApps or Freedom Agent. It cannot read other dApps' `private` files." |
 
 - **`files:own`** unlocks every method on the dapp's **own** files, shared
   or private: `list` and `subscribe` with `author: "self"`, `read`,
   `stat`, `readJson`, `write`, `writeJson`, `delete`, `rename`, `copy`
   into its own files, `setVisibility`, `setPublication`. A file a dapp
-  writes is **shared unless the dapp marks it private** (§4), so the row
-  MUST carry this line, verbatim: *"Files this dApp stores go in your
-  shared folder, where dApps you allow can read them, unless the dApp
-  marks them private."*
+  writes is **shared unless the dapp marks it private** (§4), which is
+  what the row's (i) line tells the user.
 - **`files:read`** unlocks reads (`list`, `read`, `stat`, `readJson`,
   `subscribe`, and `copy` as a source) of **shared files of every
   author**. The grant is broad and carries no scope; what bounds a dapp is
@@ -79,10 +80,7 @@ Everything not stated here is inherited from `SPEC.md` §7 and bound by
   shared folder in one call, which only `freedom://files` does. A private
   file of another author does not exist for the caller. The dapp's own
   shared files are shared files like any other and need nothing more to
-  be read. The row MUST carry
-  this disclosure, verbatim: *"Everything in your shared folder, including
-  which dApp added each file, is visible to every dApp you allow to read
-  it."*
+  be read.
 
 A dapp that only keeps its own files asks for `files:own` alone; one that
 only reads what others shared asks for `files:read` alone. Neither is
@@ -302,14 +300,14 @@ while the pool cap needs the user (§8.8). Conventions differing from
 
 There is one pool per profile. The development realm (`SPEC.md` §3.6) has
 its own, fully walled off: the same cap and allowance figures apply to it
-separately, and Freedom Agent's tools and the explorer's **Add files**
+separately, and Freedom Agent's tools and the explorer's **Add**
 never reach it (`SPEC.md` §10.8).
 
 | | a **shared** file | a **private** file |
 |---|---|---|
 | who reads | its author; every dapp holding `files:read`, by type-named queries; the user; Freedom Agent under its grant (§9.4) | its author and the user |
 | who writes | its author (a dapp holding `files:own`, the user, or Freedom Agent under its add grant) | its author |
-| who may mark it | its author; the user in `freedom://files`, when the author is a dapp | the same |
+| who may mark it | its author alone; `freedom://files` changes no mark (the user copies a private file to Shared instead, §9.3) | the same |
 | while the vault is locked | readable (once unsealed) | readable to its author (once unsealed) |
 
 Every file carries its `author`: a dapp key, `user` or `agent`. Files the
@@ -397,12 +395,24 @@ stored file.
 
 - **Verified.** The host writes the record itself, in the provider's
   main-process publish path, when it can match the published bytes to a
-  file authored by the same dapp (by CID, §8.5). `verified: true`. One
-  such check per publish; the provider's own API is untouched.
+  file authored by the same dapp (by CID, §8.5); when the user publishes
+  the file from `freedom://files` with a provider's verb; and when the
+  user copies a node's entry to Shared there, the host having read the
+  bytes from that reference itself (`SPEC.md` §10.5). `verified: true`.
+  One such check per publish; the provider's own API is untouched.
 - **dApp-reported.** The dapp calls `files_setPublication` on its own file
   (for a bundle whose single reference covers many files, say). The record
-  carries `verified: false` and `freedom://files` labels it
-  "dApp-reported".
+  carries `verified: false`.
+
+A record says that a publication **was made**: by whom, to what reference
+and when. It does not say the bytes can still be had there, and the host
+never withdraws one because a provider's node has stopped holding them.
+`freedom://files` therefore does not go by records for its Location
+column, which shows only what the user's node holds now (`SPEC.md`
+§10.5); a verified record's one use there is the dimmed icon while the
+node is not running and cannot be asked. The page shows a record among
+the file's facts, a dapp-reported one marked
+"dApp-reported".
 
 Writing a record of either kind emits `files:changed` with `kind: "published"`
 and the record as `publication` with its `provider`. A record is replaced,
@@ -441,28 +451,29 @@ not fail at once when raising the allowance would let it through. It applies
 to every call that adds bytes under the dapp's author: `write`, `writeJson`
 and `copy`; `rename`, `setVisibility` and `setPublication` add none and never
 prompt. When the allowance is below the pool cap and the write fits the pool,
-the host shows a prompt in the dApps pane (`SPEC.md` §10.2), "<name> needs
-more storage", with the allowance, the usage, the size of the write and the
+the host shows the storage prompt in the dApps pane (`SPEC.md` §10.2), in the
+words of §9.7. It shows the current allowance, what the write needs, and the
 figures the user may pick: the presets above the current allowance that are
 enough for the write, and the cap itself when it is not a preset. When no
-figure under the cap is enough there is no prompt, just `4300 dapp_quota`. One
-tap sets the allowance and the write proceeds, returning its normal result;
-the call waits as any prompting call does (`SPEC.md` §7.11, 300 s). The prompt
-is bound to its tab like a sheet (`SPEC.md` §6.7): raised from a background
-tab, or while the sidebar is closed, it waits, recallable from the address-bar
-indicator, until its tab is fronted and the sidebar open or the wait ends.
-**Not now**, the end of the wait, or closing the sidebar while the prompt is
-on screen rejects the write `4300 dapp_quota` exactly as if nothing had been
-asked, and the decline is cached for the document like a consent decline
-(`SPEC.md` §6.6): further over-allowance writes reject at once until reload.
-No prompt when the write would also exceed the pool cap (the cap is set in the
-pane), under Freedom Agent custody (`SPEC.md` §9.2), or on a call without a
-user gesture in the last 60 s. While the identity vault is locked the prompt
-is shown as usual and its accept raises a figure, so the unlock prompt follows
-it (`SPEC.md` §6.11); a dismissed unlock is the same `4300 dapp_quota` as
-**Not now**. The dapp needs no new call: it wraps the write and treats `4300`
-as "no room". The prompt is the user setting a figure, not a grant: nothing is
-recorded beyond the new allowance.
+figure under the cap is enough there is no prompt, just `4300 dapp_quota`.
+**Allow** sets the allowance to the figure picked and the write proceeds,
+returning its normal result; the call waits as any prompting call does
+(`SPEC.md` §7.11, 300 s). The prompt is bound to its tab like a sheet
+(`SPEC.md` §6.7): raised from a background tab, or while the sidebar is
+closed, it waits, recallable from the address-bar indicator, until its tab is
+fronted and the sidebar open or the wait ends. **Reject**, the end of the
+wait, or closing the sidebar while the prompt is on screen rejects the write
+`4300 dapp_quota` exactly as if nothing had been asked, and the decline is
+cached for the document like a consent decline (`SPEC.md` §6.6): further
+over-allowance writes reject at once until reload. No prompt when the write
+would also exceed the pool cap (the cap is set in the pane), under Freedom
+Agent custody (`SPEC.md` §9.2), or on a call without a user gesture in the
+last 60 s. While the identity vault is locked the prompt is shown as usual
+and its **Allow** raises a figure, so the unlock prompt follows it (`SPEC.md`
+§6.11); a dismissed unlock is the same `4300 dapp_quota` as **Reject**. The
+dapp needs no new call: it wraps the write and treats `4300` as "no room".
+The prompt is the user setting a figure, not a grant: nothing is recorded
+beyond the new allowance.
 
 ### 8.9 On revoke
 
@@ -492,8 +503,11 @@ offer.
 - Its **private** files are **held** for the user alone. They carry no
   author a dapp can name: no listing, read, copy or event of any dapp
   reaches them, `author: "self"` included, and the re-added dapp may reuse
-  their names freely. `freedom://files` lists them apart as "previous
-  build" with **Export** and **Delete** only (no re-mark). They count
+  their names freely. `freedom://files` lists them inside the dapp's
+  folder, in a folder of their own named after the dapp with "(previous
+  build)", with **Copy to Shared**, **Export** and **Delete** only and
+  no way to copy one into the dapp's own folder (`SPEC.md` §10.5). They
+  count
   against the pool cap and against no allowance, and they are deleted
   when the dapp is removed (§8.10).
 - Its **shared** files stay in the shared folder, re-attributed to author
@@ -506,14 +520,11 @@ offer.
 
 ### 9.1 Consent sheet
 
-Up to two rows, with the strings in §3. The `files:own` row carries, beneath its
-words, verbatim: *"Files this dApp stores go in your shared folder, where
-dApps you allow can read them, unless the dApp marks them private."* The
-`files:read` row carries, verbatim: *"Everything in your shared folder,
-including which dApp added each file, is visible to every dApp you allow
-to read it."* Neither row has a scope to show, and the host's wording MUST
-NOT suggest one. The `why` sits beneath as always. No Files row has an
-always-allow toggle.
+Up to two rows, each tagged **Files**, with the consent strings and the
+(i) lines of §3 (`SPEC.md` §6.5). In an (i) line the two marks, `shared`
+and `private`, are drawn as code. Neither row has a scope to show, and
+the host's wording MUST NOT suggest one. The `why` sits beneath as
+always.
 
 ### 9.2 Details page
 
@@ -523,27 +534,49 @@ The **Files** section (`SPEC.md` §10.4) MUST show:
   the file count of each;
 - the **allowance** control (1 GB, 2 GB, 4 GB, 8 GB, §8.8);
 - a link into `freedom://files` filtered to this dapp's files;
-- the capability rows the dapp declares, each with enabled and revoke.
+- the capability rows the dapp declares, each with its consent string
+  and (i) line (§3), enabled and revoke.
 
 ### 9.3 `freedom://files`
 
-The explorer is a core surface (`SPEC.md` §10.5). Files supplies what it
-shows: every file in the pool, of every author and either mark, with the facts
-in `entry`, plus the Agent controls of §9.4. The user sees private files too:
-the mark keeps a file from other dapps, not from its owner's user. **Add
-files** adds with author `user`, shared, under §8.3, §8.4 and the pool cap;
-**Export** writes a decrypted copy with an `index.json` that maps each written
-file to its `name`, author, mark, type and CID (on-disk file names are the
-host's choice where authors' names collide); **Delete** removes the file with
-its publication records (§8.6) and raises `deleted` for its readers (§5). The
-user may change the mark of a dapp's file there (files of `user` and `agent`
-are always shared; marking a file shared needs the vault unlocked, `SPEC.md`
-§6.11); the author dapp receives `visibility`. Private files held from a
-previous build (§8.11) are listed apart with **Export** and **Delete** only,
-and a pool left unreadable by a change of identity is one "from a previous
-identity" entry with its size and **Delete** (`SPEC.md` §6.11). Files fills
-none of the four provider slots: the publication column reads the records of
-§8.6, which other providers write.
+The explorer is a core surface (`SPEC.md` §10.5). Files supplies its Files
+entries: every file in the pool, of every author and either mark, with the
+facts in `entry`. The user sees private files too: the mark keeps a file
+from other dapps, not from its owner's user. Shared files are listed in the
+**Shared** folder and a dapp's private files in the folder under that
+dapp's name; the folders are the page's own and change nothing in the pool
+(§8.3). A Files entry's Location is empty unless one of the user's nodes
+holds the file (`SPEC.md` §10.5).
+
+- **Add** adds with author `user`, shared, under §8.3, §8.4 and the pool
+  cap.
+- **Export** writes a decrypted copy with an `index.json` that maps each
+  written file to its `name`, author, mark, type and CID (on-disk file
+  names are the host's choice where authors' names collide).
+- **Copy to Shared**, in the menu of a dapp's private file, adds a copy
+  of it to Shared with author `user`, exactly as **Add** would: a name the
+  user's files already have gains a numeric suffix, the copy counts
+  against the pool only, it carries no publication record, and readers of
+  shared files receive `created`. The private file is untouched and its
+  author receives nothing. It needs the vault unlocked (`SPEC.md` §6.11),
+  and it is absent on a file of the development realm, whose pool **Add**
+  never reaches (§8.1).
+  The page changes no mark: files of `user` and `agent` are always shared,
+  and a dapp's file is marked by that dapp alone (§8.1).
+- **Copy** puts the file itself on the system clipboard.
+- **Delete** removes the file with its publication records (§8.6) and
+  raises `deleted` for its readers (§5). A copy a node holds is not
+  touched: it stays listed in that node's folder.
+- A provider's verb (**Publish to Swarm**) is offered on files in Shared
+  only.
+
+Private files held from a previous build (§8.11) are listed in the
+previous-build folder inside their dapp's folder, with **Copy to
+Shared** (as on any private file, above), **Export** and **Delete** only:
+nothing puts one among the dapp's own files. A pool left unreadable by a
+change of identity is not listed at all (`SPEC.md` §6.11). Files fills
+neither provider slot: the node entries and the verbs are other
+providers'.
 
 ### 9.4 Freedom Agent
 
@@ -575,8 +608,7 @@ reads or lists a private file.
   of that name and no one else's. The tools surface the Files errors of §7 to
   the Agent as tool errors. While the vault is sealed they fail with `locked`:
   the Agent cannot raise the unlock prompt.
-- **Where.** Both switches live in `freedom://files` and in the dApps
-  pane's Settings, as one record.
+- **Where.** Both switches live in the dApps pane's Settings.
 - **Detection.** An Agent read raises no `files:changed`, appears in no
   listing and moves no counter: dapps cannot detect it and are told to
   treat the shared folder as published. An Agent add is an ordinary change
@@ -591,7 +623,7 @@ reads or lists a private file.
 
 ### 9.5 Other pages
 
-None beyond the Agent controls of §9.4.
+None. The Agent controls of §9.4 are in the dApps pane's Settings.
 
 ### 9.6 Activity log
 
@@ -626,9 +658,74 @@ away. Other details are the last call's.
 
 The storage prompt (§8.8) asks about the allowance, not about the call.
 A write it was shown for is recorded as any other: `limited` with
-`dapp_quota` when the user answered **Not now** or the wait ended, and
-with the `via` it would have had when they accepted. The accepted figure
+`dapp_quota` when the user answered **Reject** or the wait ended, and
+with the `via` it would have had when they allowed it. The accepted figure
 is a change entry of its own (`SPEC.md` §6.12).
+
+### 9.7 Prompts
+
+Both capabilities are `consent` ones, silent once granted, and nothing
+here is `per-call`. Files raises two kinds of prompt all the same: the
+storage prompt (§8.8), and a custody prompt for every write on a tab
+Freedom Agent holds (`SPEC.md` §9.2). Each is built as `SPEC.md` §10.10
+says: the header with the title and the line below; then **Provider**,
+which reads **Files**; then **Action**; then the rows; then **Reject**
+and **Allow**. No Files action has an (i) line.
+
+**Custody prompts.** The Action carries "*with Freedom Agent in control"
+beneath it.
+
+| method | title | line | Action | rows | Auto-approve |
+|---|---|---|---|---|---|
+| `files_write`, `files_writeJson` | Write a file | wants to write a file | Write a file | File, Replaces, Type, Size, Visibility; content block **Content** | adding files |
+| `files_delete` | Delete a file | wants to delete a file | Delete a file | File, Size, Visibility | none |
+| `files_rename` | Rename a file | wants to rename one of its files | Rename a file | From, To | none |
+| `files_copy` | Copy a file | wants to copy a file | Copy a file | From, File, Replaces, Type, Size, Visibility | copying files |
+| `files_setVisibility` | Change visibility | wants to change who can read a file | Change a file's visibility | File, Visibility | none |
+| `files_setPublication` | Record a publication | wants to record a publication | Record a publication on a file | File, Publication | none |
+
+- **File**, **From** and **To** are names. The **From** of a copy is the
+  source's name, with its author before it (`author/name`) when the
+  source is another author's file.
+- **Replaces** is shown only when the write or the copy overwrites a
+  file the dapp already has under that name, so that **Allow** is never
+  the unseen end of an existing file. It reads "Existing file (1.2 MB)",
+  with that file's size. It is not shown for a call that carries
+  `ifNoneMatch: "*"` (§4): such a call fails `exists` and replaces
+  nothing, whatever the user answers.
+- **Visibility** is the mark the file will carry, drawn as code:
+  `shared` or `private`. On *Change a file's visibility* it shows the
+  change, the mark the file carries now first: `shared` → `private`.
+- **Publication** is the record's provider and reference
+  (`swarm: bzz://…`).
+- The **Content** block shows a write's text or JSON as `SPEC.md` §9.2
+  says; for any other bytes there is no block, and Type and Size speak
+  for them.
+- *Change a file's visibility* carries a standing note above its
+  buttons: "A dApp can only change the visibility of its own files."
+
+The **Auto-approve** row is offered on the two prompts the table marks,
+with these (i) lines:
+
+| setting | (i) line |
+|---|---|
+| Auto-approve adding files | "Allows this dApp to add files without asking while Freedom Agent is in control. Turn it off in this dApp's settings." |
+| Auto-approve copying files | "Allows this dApp to copy files without asking while Freedom Agent is in control. Turn it off in this dApp's settings." |
+
+**Allow** with the row on sets that setting for the dapp (`SPEC.md`
+§9.2). **Reject** on any of these prompts is `4100 agent_custody`.
+
+**The storage prompt** (§8.8). Title **More storage**; line "needs more
+storage"; Action **Increase storage**. Under the table the heading
+**Storage allowance** carries an (i) with the line "Total dApp storage
+is 8 GB. Raise it in the dApps pane, under Settings.", the pool cap as
+its figure. Beneath it the user picks the new allowance from the figures
+§8.8 allows. The prompt marks the current allowance "current" and the
+cap, where it is offered, "max", and says what the write needs ("needs
+1.2 GB"). It opens on the smallest figure that lets the write through,
+and **Allow** is unavailable while no figure above the current allowance
+is picked. **Allow** sets the allowance and runs the write; **Reject**
+is `4300 dapp_quota`. There is no Auto-approve row.
 
 ## 10. Host implementation requirements
 
@@ -659,16 +756,22 @@ is a change entry of its own (`SPEC.md` §6.12).
    or `deleted` (§5), MUST deliver nothing while `SPEC.md` §7.5 withholds
    events, and MUST NOT deliver anything for an Agent read.
 8. The host MUST keep publication records as §8.6 says: written with
-   `verified: true` only from a provider's own main-process publish path
-   on a CID match, with `verified: false` from `files_setPublication`,
-   one per provider per file, each emitting `published`.
+   `verified: true` only by the host itself (a provider's own main-process
+   publish path on a CID match, a provider's verb in `freedom://files`,
+   a copy of a node's entry to Shared), with `verified: false` from
+   `files_setPublication`, one per provider per file, each emitting
+   `published`, and never withdrawn.
 9. The host MUST record every write, delete, rename, copy, setVisibility
    and setPublication, and every read, listing and subscription that
    reaches the shared folder, in the dapp activity log as §9.6 says
    (`SPEC.md` §6.12).
-10. On a tab Freedom Agent holds, the host MUST prompt every Files write with
-    its content, never answering it from the grant; **Don't allow** is `4100
-    agent_custody` (`SPEC.md` §9.2).
+10. On a tab Freedom Agent holds, the host MUST prompt every Files write
+    with its content, in the words of §9.7, never answering it from the
+    grant; **Reject** is `4100 agent_custody` (`SPEC.md` §9.2). The two
+    exceptions are that section's: while the dapp's custody setting is
+    off the write rejects with no prompt, and while **Auto-approve
+    adding files** or **Auto-approve copying files** is on, a write or a
+    copy runs unasked and is recorded `via: "always-allow"`.
 11. The host MUST reject every Files call while an update notice is
     pending for the dapp (`4100 update_pending`, `SPEC.md` §5.4), except
     `files_getQuota`.
@@ -687,8 +790,8 @@ item 5).
 ## 11. Security considerations and conformance checklist
 
 - **Cross-dapp disclosure.** The shared folder is the one place a dapp
-  learns of other dapps. A dapp's files are shared by default and both
-  consent rows say so verbatim; authorship is always on. The type-named
+  learns of other dapps. A dapp's files are shared by default and the
+  `files:own` row's (i) line says so; authorship is always on. The type-named
   query rule (§4) is friction against indiscriminate scraping and a nudge
   towards relevance, not confidentiality: a dapp that holds `files:read`
   can enumerate types one by one and can read any shared file it knows by
@@ -707,8 +810,9 @@ item 5).
 - **Hostile writes.** No dapp can alter, delete or re-mark another author's
   file: the write methods take no `author`, so every write addresses the
   caller's own files and another author's name is simply not there
-  (`not_found`). The user can do anything to a dapp's file from
-  `freedom://files`.
+  (`not_found`). From `freedom://files` the user can copy a dapp's file
+  out, copy it to Shared and delete it; nobody but its author changes it
+  or its mark.
 - **Data at rest.** A copied profile folder or a stolen disk yields
   ciphertext without the recovery phrase (§8.7).
 - **Agent.** The Agent is a reader and adder of shared files only, under
@@ -760,8 +864,8 @@ Conformance checklist (`examples/files/`):
       §8.10: private files go, shared files are asked about, export is
       offered; after a signing-key change the re-added dapp owns no files
       (§8.11);
-- [ ] the two consent strings and the two verbatim lines appear as
-      written;
+- [ ] the two consent strings and their (i) lines appear as written, on
+      the sheet and on the details page;
 - [ ] while the vault is sealed a call shows the unlock prompt and
       completes on unlock; after that, locking the vault changes nothing
       for any Files call, private files included, except that accepting
@@ -781,13 +885,27 @@ Conformance checklist (`examples/files/`):
       while a notice is unanswered or the dapp is paused; a rename reaches
       a subscription whose `prefix` or `suffix` only the old name passes;
 - [ ] on a tab Freedom Agent holds, every write is prompted with its
-      content and **Don't allow** is `4100 agent_custody`;
-- [ ] the user can re-mark a dapp's file and not a `user` or `agent` file;
+      content, under the title, line, action and rows of §9.7, and
+      **Reject** is `4100 agent_custody`; a write or a copy onto a name
+      the dapp already has shows the **Replaces** row, and one onto a
+      new name, or one that carries `ifNoneMatch: "*"`, does not;
+- [ ] **Allow** on such a prompt with Auto-approve on lets the next
+      write (or copy) on such a tab run unasked, recorded `via:
+      "always-allow"`; a delete, a rename, a change of mark and a
+      publication record still ask; switching **Allow Freedom Agent
+      control** off clears both settings and refuses every write there
+      with no prompt;
+- [ ] the storage prompt reads as §9.7 says, **Allow** raises the
+      allowance and runs the write, and **Reject** is `4300 dapp_quota`;
+- [ ] `freedom://files` changes no file's mark; **Copy to Shared** on a
+      dapp's private file adds a shared copy with author `user`, leaves
+      the private file as it was and sends its author nothing;
 - [ ] after a signing-key change the previous build's private files are
-      listed apart for export or deletion only and its shared files are
-      the user's (§8.11);
+      listed in a previous-build folder inside the dapp's folder, with
+      Copy to Shared, Export and Delete only and no way to copy one into
+      the dapp's own folder, and its shared files are the user's (§8.11);
 - [ ] exports carry `index.json`; the development pool is closed to the
-      Agent and to **Add files**;
+      Agent and to **Add**;
 - [ ] the dapp activity log carries each write with the file's mark and a
       copy's or rename's source, and each shared-folder read, listing and
       subscription folded per visit and type with no file name (§9.6);

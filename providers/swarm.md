@@ -19,6 +19,7 @@ to `window.dapp`, and from the upstream document where it applies to
 |---|---|
 | id | `swarm` |
 | display name | Swarm |
+| icon | [`providers/icons/swarm.svg`](icons/swarm.svg); a host MUST use it, unaltered, wherever it marks this provider with an icon (`SPEC.md` §12.2) |
 | surface | `window.swarm` (as shipped); nothing is added to `window.dapp.swarm` |
 | status | `stable` |
 | since | core `specVersion` `1` (API unchanged since Freedom's `swarm_getCapabilities` `specVersion: '1.0'`) |
@@ -47,20 +48,23 @@ to `window.dapp`, and from the upstream document where it applies to
   the node; everything else needs it and fails fast with `4900`.
 - **Other providers.** `files`, optional, by the annotation pattern of
   `SPEC.md` §12.5: a publish of a stored file's bytes writes a Swarm
-  publication record on the file (§9.4, §10). Without Files nothing is
-  recorded and Swarm is unaffected.
+  publication record on the file (§10 item 5; `providers/files.md` §8.6).
+  And by the slot pattern, in `freedom://files` (§9.4): the host itself
+  reads a shared file's bytes for **Publish to Swarm** and adds a file to
+  the pool for **Copy to Shared**; Swarm's own code touches no file.
+  Without Files nothing is recorded or listed and Swarm is unaffected.
 
 ## 3. Capabilities
 
 The four keys of the shipped manifest block are this provider's
 capabilities. Their tiers are upstream's.
 
-| id | tier | scope shape | always-allow | consent-sheet string |
-|---|---|---|---|---|
-| `swarm:publish` | `per-call` | none | eligible | "Publish data to Swarm using your postage" |
-| `swarm:feeds` | `per-call` | none | eligible | "Create and update Swarm feeds signed by an identity for this dApp" |
-| `swarm:signing` | `per-call` | none | eligible | "Sign Swarm chunks with an identity for this dApp" |
-| `swarm:messaging` | `per-call` | none | eligible | "Send and receive Swarm messages" |
+| id | tier | scope shape | always-allow | consent string | (i) line |
+|---|---|---|---|---|---|
+| `swarm:publish` | `per-call` | none | eligible | "Publish from your node" | "Allows this dApp to upload files to the Swarm network through your node. Spends your Swarm postage." |
+| `swarm:feeds` | `per-call` | none | eligible | "Create and update Feeds" | "Allows this dApp to maintain an address that points to changing content. Spends your Swarm postage." |
+| `swarm:signing` | `per-call` | none | eligible | "Sign chunks with an identity for this dApp" | "Allows this dApp to sign and publish data, so others can verify who published it. Spends your Swarm postage." |
+| `swarm:messaging` | `per-call` | none | eligible | "Send and receive messages" | "Allows this dApp to exchange messages with other participants over Swarm. Spends your Swarm postage." |
 
 How the unified sheet maps to the shipped grant model:
 
@@ -72,11 +76,12 @@ How the unified sheet maps to the shipped grant model:
   prompt, and MUST reject `4100 not_in_manifest` when the manifest declares
   none, so the Swarm store and the dapp record never disagree. The shipped
   connect prompt is for sites without a record (`SPEC.md` §4.8).
-- A ticked row with **always-allow on** grants the tier and its
-  `autoApprove.<tier>` flag (upstream's *Allow all* for that tier). A ticked
-  row with always-allow **off** grants the tier without the flag (upstream's
-  *Connect, but ask each time*): each publish, feed write, signing or
-  messaging action still prompts.
+- A ticked row grants the tier **without** its `autoApprove.<tier>` flag
+  (upstream's *Connect, but ask each time*): each publish, feed write,
+  signing or messaging action prompts (§9.6). The flag (upstream's *Allow
+  all* for that tier) is the row's always-allow, which the user sets on a
+  call's prompt or on the details page and never on the sheet (`SPEC.md`
+  §6.2).
 - `swarm:feeds` and `swarm:signing` share **one** feed grant and one
   app-scoped publisher identity, created on first grant if the key has
   none; they differ only in which auto-approve flag applies.
@@ -236,19 +241,14 @@ rate_limited` rather than `-32005`; the `-32002` code exists; `connect`,
 
 ### 9.1 Consent sheet
 
-Up to four rows with the strings in §3, each `per-call` with an
-always-allow toggle, off by default. The sheet adds one line under the
-Swarm rows: *"Publishing spends your Swarm postage."* The sheet's **Add**
+Up to four rows, each tagged **Swarm**, with the consent strings and the
+(i) lines of §3 (`SPEC.md` §6.5). Each row's (i) line says it spends the
+user's postage; the sheet adds no line of its own. The sheet's **Add**
 itself needs the vault unlocked (`SPEC.md` §6.11), so no row is granted
 while locked; when the vault locks later, a feeds or signing write shows
-the unlock prompt (`SPEC.md` §6.11).
-
-Per-call prompts for rows granted through the unified sheet keep the shipped
-prompt screens and render in the sidebar with the dApps tab active
-(`SPEC.md` §10.2). They name: for a publish, the size and content
-type (or file count and total size); for a feed write, the feed name and
-payload size; for a SOC write, the identifier and size; for a send, the
-kind, topic and payload size. The address-bar indicator shows the waiting state.
+the unlock prompt (`SPEC.md` §6.11). The prompts these rows lead to are
+§9.6; while one waits, the address-bar indicator shows the waiting
+state.
 
 ### 9.2 Details page
 
@@ -258,8 +258,9 @@ The **Swarm** section (`SPEC.md` §10.4) MUST show:
 - its **feeds** (name, topic, last index, last update, with the `bzz://`
   manifest link);
 - its **publish history** (reference, size, time);
-- the capability rows the dapp declares, each with enabled, always-allow
-  and revoke.
+- the capability rows the dapp declares, each with its consent string
+  and (i) line (§3), enabled, **Auto-approve** (the row's always-allow)
+  with the (i) line of §9.6, and revoke.
 
 Nothing new is stored for this; the index reads the three Swarm stores.
 
@@ -272,18 +273,71 @@ record.
 
 ### 9.4 `freedom://files`
 
-The explorer's four slots (`SPEC.md` §10.5):
+The explorer's two slots (`SPEC.md` §10.5).
 
-- **Publication record.** `publications.swarm`, `ref` a Swarm reference
-  (64 hexadecimal characters). The host writes it with `verified: true`
-  when `swarm_publishData`'s payload hashes to the CID of a file of the
-  same dapp (§10 item 5); a dapp records a `swarm_publishFiles` bundle's
-  root reference itself with `files_setPublication({ provider: "swarm",
-  ref })`, shown dApp-reported.
-- **Inspector.** The reference, and a `bzz://<ref>/` link.
-- **Verb.** None in this revision (a user-started publish would spend
-  postage and pick an identity; left for a later revision).
-- **Panel.** None.
+**Node entries.** The **Swarm** folder lists what the user's node has
+pinned:
+
+- **Listed.** Each pin whose root the host can read as a file or as a
+  folder of files (a site, a `swarm_publishFiles` bundle). **Not listed:**
+  a single chunk, a single-owner chunk and a feed update, which dapps pin
+  in numbers through the signing and feed methods and which have no name;
+  and whatever the node merely caches or stores for others.
+- **Asking the node.** The host reads the node's list of pins when the
+  page opens and when it regains focus. A pin that is gone is no longer
+  listed.
+- **What the host keeps.** The publish history of §8 already holds, for
+  each publish the host made, the reference, name, size and time; the host
+  keeps the same for a publish the user makes on the host's publish page
+  and for one Freedom Agent makes with a tool of its own, each with who
+  made it. From it an entry takes its **Name**, **Author**, **Added** and
+  **Size**. A pin the history does not know was put on the node outside
+  the host: its name is the file name its root gives, else its reference;
+  its author is User, with the tooltip "Added outside Freedom"; it has no
+  date and no size. Where several publishes gave one reference there is
+  one entry, under the first that was recorded, and its Author tooltip
+  names the others.
+- **Tied to a Files entry.** A pin is a Files entry's own when that file
+  carries a verified `publications.swarm` (`providers/files.md` §8.6)
+  whose `ref` is the pin's reference. That file then shows the Swarm icon
+  in its Location; a dapp-reported record ties nothing.
+- **Publication record.** `publications.swarm` (`providers/files.md`
+  §8.6). A valid `ref` is a Swarm reference, 64 hexadecimal characters;
+  `files_setPublication` refuses anything else (`invalid_reference`). The
+  host writes the record, `verified: true`, on a CID match in the publish
+  path (§10 item 5), after **Publish to Swarm** and for a copy to Shared
+  (both below). What a dapp publishes some other way, a bundle of
+  `swarm_publishFiles` for one, it reports itself with
+  `files_setPublication`.
+- **Location.** The Swarm icon, tooltip "On Swarm". While the node is not
+  running: the folder's one line, "Swarm node is not running", and the
+  icon dimmed on each Files entry with a verified `publications.swarm`,
+  that line as its tooltip.
+- **Copy to Shared** is offered on an entry that is one file, and not on
+  a folder: the pool has no folders. The host reads the file from the
+  node, adds it to Shared as `SPEC.md` §10.5 says, and writes the copy's
+  `publications.swarm` with the entry's reference and `verified: true`.
+  The copy's name and type are settled as **Add** settles them for a file
+  from disk, the type from the content type the node gives where it gives
+  one; what **Add** would refuse is refused the same way, and nothing is
+  added.
+  It is absent on a pin that is the own pin of a file already in Shared.
+- **Open** opens `bzz://<ref>/` in a new tab. **Copy** puts that address
+  on the clipboard as text. **Delete** unpins the reference on the user's
+  node and changes nothing else: no publication record, no feed, no file.
+  Its confirm: "Delete {name}? This removes it from your Swarm node. It
+  stays on the Swarm network until its postage runs out."
+
+**Verb.** **Publish to Swarm**, in the menu of a file in Shared that the
+node does not hold. A dapp's private file is published by copying it to
+Shared first. The host stages a decrypted copy of the file in the main process
+under an opaque single-use id, good for ten minutes, and opens its publish
+page in a new tab with that file chosen. Nothing is uploaded until the
+user publishes there, with that page's own postage and identity choices.
+When the publish succeeds and the file's CID has not changed since, the
+host writes the file's `publications.swarm` with `verified: true`, on the
+user's authority (`providers/files.md` §8.6). The pin's author is User,
+whoever authored the file. The verb is unavailable in a private window.
 
 ### 9.5 Activity log
 
@@ -305,30 +359,108 @@ they reach is the network's, not another dapp's data on this device. The
 publish history of §9.2 is the shipped store and is kept as it is; the log
 is the record this specification adds.
 
+### 9.6 Prompts
+
+For an added dapp each call below raises a per-call prompt in the dApps
+pane, unless its capability's always-allow is on; on a tab Freedom Agent
+holds it is prompted whatever always-allow says (`SPEC.md` §9.2). A site
+without a record keeps the shipped screens. Each prompt is built as
+`SPEC.md` §10.10 says: the header with the title and the line below;
+then **Provider**, which reads **Swarm** with the icon of §1; then
+**Action**, with its (i) line behind an (i); then the rows, each shown
+when the call has that value; then **Auto-approve**, with the (i) line
+given under each capability; then **Reject** and **Allow**.
+
+**`swarm:publish`**
+
+| method | title | line | Action | Action's (i) line | rows |
+|---|---|---|---|---|---|
+| `swarm_publishData` | Confirm publish | wants to publish | Publish a file when the call gives a `name`, else Publish data | "Uploads data to the Swarm network through your node. Spends your Swarm postage." | Name, Type, Size |
+| `swarm_publishFiles` | Confirm publish | wants to publish | Publish files | "Uploads these files to the Swarm network through your node. Spends your Swarm postage." | Files, Paths, Index, Size |
+| `swarm_publishChunk` | Confirm publish | wants to publish | Publish a chunk | "Uploads data to the Swarm network through your node. Spends your Swarm postage." | Type, Size |
+
+Auto-approve's (i) line: "Allows this dApp to upload to the Swarm network
+without asking each time. Turn it off in this dApp's settings."
+
+**`swarm:feeds`**
+
+| method | title | line | Action | Action's (i) line | rows |
+|---|---|---|---|---|---|
+| `swarm_createFeed` | Confirm feed | wants to create a Feed | Create a Feed | "Creates a static address that points to this dApp's latest content. Spends your Swarm postage." | Feed |
+| `swarm_updateFeed` | Confirm feed | wants to update a Feed | Update a Feed | "Points the Feed at this reference, so the Feed's address shows the new content. Spends your Swarm postage." | Feed, Reference |
+| `swarm_writeFeedEntry` | Confirm feed | wants to write to a Feed | Write a Feed entry | "Adds this data to the Feed as a new entry. Spends your Swarm postage." | Feed, Index, Size |
+
+Auto-approve's (i) line: "Allows this dApp to create and update its Feeds
+without asking each time. Turn it off in this dApp's settings."
+
+**`swarm:signing`**
+
+| method | title | line | Action | Action's (i) line | rows |
+|---|---|---|---|---|---|
+| `swarm_writeSingleOwnerChunk` | Confirm signing | wants to sign a chunk | Sign a chunk | "Signs data with this dApp's signing identity and publishes it, so others can verify who published it. Spends your Swarm postage." | Identifier, Size |
+| `swarm_getSigningIdentity` | Confirm signing | wants to read its signing identity | Read the signing identity | "Tells the dApp the public address of its own signing identity." | none |
+
+Auto-approve's (i) line: "Allows this dApp to sign and publish data
+without asking each time. Turn it off in this dApp's settings."
+
+**`swarm:messaging`**
+
+| method | title | line | Action | Action's (i) line | rows |
+|---|---|---|---|---|---|
+| `swarm_sendPss` | Confirm message | wants to send a message | Send a private message | "Sends this data over Swarm to one recipient, encrypted for them. Spends your Swarm postage." | Topic, Recipient, Targets, Size |
+| `swarm_sendGsoc` | Confirm message | wants to send a message | Broadcast a message | "Sends this data over Swarm to everyone listening on the topic. Spends your Swarm postage." | Topic, Size |
+
+Auto-approve's (i) line: "Allows this dApp to send messages over Swarm
+without asking each time. Turn it off in this dApp's settings."
+
+`swarm_getMessagingIdentity` and `swarm_subscribe` raise no prompt for an
+added dapp (§4).
+
+**The rows.**
+
+- **Name** is the call's `name`. **Type** is its `contentType`, or
+  "unknown" when it gives none; for a chunk it reads "Swarm chunk".
+- **Size** is the payload's bytes; for `swarm_publishFiles`, the total.
+- **Files** is the count ("3 files"); **Paths** the first three paths
+  and then "…and 4 more"; **Index** the `indexDocument`.
+- **Feed** is the feed's name, or its id where the call gives no name.
+  **Reference**, **Identifier**, **Topic**, **Recipient** and
+  **Targets** are the call's own values.
+
+No Swarm prompt has a content block, a note or a warning: a payload is
+named by its type and size and is never shown.
+
+On a tab Freedom Agent holds the Action carries "*with Freedom Agent in
+control", no Auto-approve row is offered, and **Reject** is `4100
+agent_custody`; elsewhere **Reject** is the shipped `4001`. While the
+vault is locked a feed or signing prompt follows the unlock prompt
+(§9.1).
+
 ## 10. Host implementation requirements
 
 1. The host MUST leave `window.swarm`'s API, tiers, limits and stores as
    shipped; nothing in this specification changes a Swarm method's
    parameters, return shape or error.
 2. On **Add** with Swarm rows ticked, the host MUST write the corresponding
-   connection, grants and auto-approve flags into the Swarm store for the
-   dapp key exactly as the shipped manifest sheet would, so that
+   connection and grants into the Swarm store for the dapp key exactly as
+   the shipped manifest sheet would with every auto-approve flag off, and
+   MUST write a flag when the user sets that row's always-allow, so that
    `swarm_requestAccess` resolves without a prompt and the tier methods
    behave as after a shipped grant.
 3. The host MUST fetch and validate the `/2` manifest's `swarm` block with
    the shipped validator and fingerprint, on all four schemes, through the
    core fetcher (`SPEC.md` §4.7), and MUST keep the shipped `/1` path for
    `/1` sites.
-4. The host MUST show per-call prompts for unified-sheet grants on the
-   shipped prompt screens with the sidebar switched to the dApps tab
-   (`SPEC.md` §10.2), with the material facts of §9.1, and MUST keep the
-   shipped prompt surfaces for `/1` sites.
+4. The host MUST show the per-call prompts of an added dapp as sheets of
+   the dApps pane (`SPEC.md` §10.2, §10.10), in the words of §9.6 and
+   with the rows it lists, and MUST keep the shipped prompt surfaces for
+   `/1` sites.
 5. The host MUST, in the main-process `swarm_publishData` path and
    without touching the provider API, hash the payload to a CIDv1
    (`providers/files.md` §8.5) and look it up in the Files sidecar index
    (`providers/files.md` §8.7); when a file authored by the same dapp, of
    either mark, has that CID, the host writes the Swarm publication record
-   on it with `verified: true` (`providers/files.md` §8.6; §9.4 above). One hash
+   on it with `verified: true` (`providers/files.md` §8.6). One hash
    per publish. An added dapp's publish never runs while the vault is
    sealed (item 12), so the index is readable whenever the match is made.
    Safe values are never matched: a safe holds no files.
@@ -369,9 +501,9 @@ publication-record CID match, §10 item 5),
 
 ## 11. Security considerations and conformance checklist
 
-- **Postage spend.** Every write spends the user's postage; the sheet says
-  so and every write is per-call unless the user chose always-allow against
-  a fetchable manifest (N5).
+- **Postage spend.** Every write spends the user's postage; the rows' (i)
+  lines and each prompt's say so, and every write is per-call unless the
+  user chose always-allow against a fetchable manifest (N5).
 - **Identity linkage.** App-scoped identities are per key and unlinkable;
   `bee-wallet` and `ethereum-wallet` modes link origins and are the user's
   explicit choice, shown on the details page.
@@ -386,11 +518,16 @@ publication-record CID match, §10 item 5),
 
 Conformance checklist (`examples/swarm/`):
 
-- [ ] a `/2` manifest with all four Swarm rows, all ticked with always-allow
-      on, makes `swarm_requestAccess` resolve without a prompt and
+- [ ] a `/2` manifest with all four Swarm rows, all ticked, makes
+      `swarm_requestAccess` resolve without a prompt and
       `swarm_getCapabilities` report the granted state;
-- [ ] the same with always-allow off makes each tier method prompt on the
-      shipped screen with the dApps tab active, with the facts of §9.1;
+- [ ] each tier method then prompts in the dApps pane, under the title,
+      line, action, (i) line and rows of §9.6, with **Reject** and
+      **Allow**; the four consent strings and their (i) lines appear as
+      written;
+- [ ] **Allow** with Auto-approve on sets that row's always-allow, the
+      next call of that tier shows no prompt, and the details page shows
+      it and switches it off;
 - [ ] no Swarm row ticked leaves the key unconnected and
       `swarm_requestAccess` opens the unified sheet again, never the
       shipped connect prompt;
@@ -406,10 +543,19 @@ Conformance checklist (`examples/swarm/`):
       agent_custody` for an added dapp;
 - [ ] `swarm_publishData` of a stored file's bytes writes
       `publications.swarm` with `verified: true` and the file reads
-      `location: "published"` (§9.4, §10 item 5);
+      `location: "published"` (§10 item 5);
+- [ ] `freedom://files` lists in its **Swarm** folder the files and
+      folders pinned on the node, including one pinned outside the host,
+      and no single chunk or feed update; a file of the pool shows the
+      Swarm icon only while the node holds its verified reference, and
+      never for a dapp-reported record; **Delete** there unpins and
+      leaves the file and its record; **Copy to Shared** on a pinned file
+      adds it to Shared with a verified record, and **Publish to Swarm**
+      is offered on files in Shared only (§9.4);
 - [ ] revoking a row removes its grant and auto-approve and keeps the
       identity and feed records; removing the dapp does the same;
-- [ ] the details page lists identity, feeds and publish history;
+- [ ] the details page lists identity, feeds and publish history, under a
+      header that shows the provider's icon (§1) unaltered;
 - [ ] the Wallet-tab Swarm row is unchanged for the added dapp and for a
       `/1` site;
 - [ ] an update that removes the `publish` key withdraws that grant on

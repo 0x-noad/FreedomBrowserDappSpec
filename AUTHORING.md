@@ -63,6 +63,7 @@ checked; `/.well-known/` is not.
       "publish": { "why": "Publishes a note as a page when you ask." }
     }
   },
+  "releaseNote": { "text": "Notes now sync between your devices." },
   "homepage": "https://notebook.example",
   "source": "rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5",
   "author": { "name": "Ada" }
@@ -89,6 +90,21 @@ Rules that bite:
   capability not in the manifest fails with `4100 not_in_manifest`. You may
   request a subset at any time, so declaring more than you ask for up front
   is fine; asking for more than you declared is not.
+- **`releaseNote` is your message on an update.** Optional: `text` (plain, ≤
+  500 characters and not blank, line breaks kept) and a `url` to the full
+  notes. Freedom shows it on the update notice, in the row "Release notes",
+  when the text differs from the last build the user approved, so change it
+  with each release you want to explain, and leave it alone otherwise. It is
+  shown as your words, never as Freedom's, links in it are not clickable, and
+  it cannot change what the notice asks. Your `url` is offered beneath it as
+  the link "More from the author". It is not shown when the signing key changes
+  without the old key's endorsement (below): that warning carries Freedom's
+  words only, so a `rotation` is also what keeps your note in front of your
+  users.
+- **Your URLs open only for some schemes.** `homepage`, `author.url`,
+  `releaseNote.url` and a `source` URL open on the user's click when they are
+  `https`, `bzz`, `ipfs`, `ipns`, `web3` or `rad` (`http` too while you develop
+  on `localhost`). Any other is valid in the manifest and is shown as text.
 - **`name` is display only.** The consent sheet and every page name your
   dapp by its key first, your name second. Pick a name that matches what
   users will see in the address bar.
@@ -162,13 +178,19 @@ swap it, so keep the tool, not the maths, in your build.
 | `safe:store` | consent | your own key-value **safe**: JSON or bytes under keys you choose, 64 MB in all, 8 MB per value, 1 000 keys; locked whenever the user's identity is |
 | `files:own` | consent | store, read, mark, rename and delete **your own** files (default 1 GB of an 8 GB pool; the user can raise either, to 8 GB and 32 GB; 512 MB per file). They are in the user's shared folder unless you mark them private |
 | `files:read` | consent | read the files **other dapps shared**, listing them by file type (never all at once) |
-| `swarm:publish`, `swarm:feeds`, `swarm:signing`, `swarm:messaging` | per-call | the shipped `window.swarm` tiers; each use prompts unless the user set always-allow |
+| `swarm:publish`, `swarm:feeds`, `swarm:signing`, `swarm:messaging` | per-call | the shipped `window.swarm` tiers; each use prompts unless the user switched on Auto-approve for it |
 | `radicle:node`, `radicle:signing` | per-call | the shipped `window.radicle` tiers |
 
 **Consent** means the user is asked once, when they add your dapp, and never
 again for that capability. **Per-call** means every use prompts unless the
-user chose always-allow on the sheet or the details page. The safe and
-files never prompt per call: nothing leaves the device.
+user switched on **Auto-approve** for that capability, which they can do
+on one of its prompts or on your dapp's details page and nowhere else:
+the consent sheet has no such switch, so expect a prompt on first use.
+`dapp_getCapabilities` reports it as `alwaysAllow`. The words of every
+prompt are the browser's (the provider documents list them); what you
+supply is the call's own values, so name files and feeds as you would
+want a user to read them. The safe and files never prompt per call:
+nothing leaves the device.
 
 The wallet is not a capability. Call `eth_requestAccounts` as you would on
 any site; the user sees the wallet's own prompt. Signatures and transactions
@@ -305,9 +327,11 @@ Things to know:
   `ArrayBuffer` or `Blob`.
 - On a tab Freedom Agent is driving, the user is warned before your first
   safe read, because the Agent can see what you then display; if they
-  decline you get `4100 agent_custody` for as long as the Agent holds the
-  tab. Show a plain "not available while Freedom Agent is in control"
-  state.
+  reject it you get `4100 agent_custody` until the page reloads or the
+  Agent lets go of the tab. Every write there is put to the user too, and
+  a user can switch Freedom Agent control off for your dapp altogether,
+  which answers all of these `4100 agent_custody` at once. Show a plain
+  "not available while Freedom Agent is in control" state.
 
 ### Files in practice
 
@@ -421,9 +445,12 @@ Freedom notices that those bytes were one of your files and records the
 reference on it as `publications.swarm`, verified; `files:changed` fires
 with `kind: 'published'` and the record as `publication`. For a multi-file
 `publishFiles` bundle, record the root reference yourself with
-`files.setPublication({ name, provider: 'swarm', ref })`; it shows in
-`freedom://files` as dApp-reported. A future provider that publishes (IPFS,
-say) gets its own key beside `swarm`; your code never has to change for it.
+`files.setPublication({ name, provider: 'swarm', ref })`; the user sees it
+among the file's facts as dApp-reported. A record says a publication was
+made, not that the bytes are still there: the Location column of
+`freedom://files` shows only what the user's own node holds now, and never
+goes by a record. A future provider that publishes (IPFS, say) gets its own
+key beside `swarm`; your code never has to change for it.
 
 ### Errors
 
@@ -460,8 +487,8 @@ so edits to your capabilities reach the sheet. Everything else behaves as
 in production: the manifest, the sheet, prompts, limits. If you serve
 several dapps at once, give each its own label: `examples/serve.js` does
 that for one folder per label. Bare `localhost`,
-IP addresses and `https` are refused. Dev dapps sit under a Development
-heading on every page and can be wiped in one action.
+IP addresses and `https` are refused. Dev dapps carry a **DEV** tag on
+every page and can be wiped in one action.
 
 `examples/` has four runnable fixtures you can copy from.
 
@@ -479,8 +506,9 @@ grant.
 
 **When you ship a new build** under a name, Freedom notices the root reference
 changed and shows an **update notice** before the new build may use anything:
-old and new `version`, any new capabilities (unticked; the user ticks them),
-and whether the signing key is the same. Until the user approves, every call
+old and new `version`, your `releaseNote` when its text is new, any new
+capabilities (unticked; the user ticks them), and whether the signing key is
+the same. Until the user approves, every call
 beyond the public tier (discovery, `getCapabilities`, `getManifest`,
 `safe.getQuota`, `files.getQuota`) rejects `4100 update_pending`. Handle it:
 show "update waiting for approval" rather than an error. `updatePending` and

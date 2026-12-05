@@ -26,6 +26,7 @@ to `window.dapp`, and from the upstream document where it applies to
 |---|---|
 | id | `radicle` |
 | display name | Radicle |
+| icon | [`providers/icons/radicle.svg`](icons/radicle.svg); a host MUST use it, unaltered, wherever it marks this provider with an icon (`SPEC.md` §12.2). It is pixel art on a grid of eleven squares a side |
 | surface | `window.radicle` (as shipped); nothing is added to `window.dapp.radicle` |
 | status | `stable` |
 | since | core `specVersion` `1` |
@@ -59,10 +60,10 @@ to `window.dapp`, and from the upstream document where it applies to
 The two shipped tiers beyond connection are this provider's capabilities;
 the manifest block (§6) is new in `/2`.
 
-| id | tier | scope shape | always-allow | consent-sheet string |
-|---|---|---|---|---|
-| `radicle:node` | `per-call` | none | eligible, except unseed of a user-seeded repo (never) | "Seed and sync Radicle repositories on your node" |
-| `radicle:signing` | `per-call` | none | eligible | "Act as you on Radicle: read your identity and write issues and comments in your name" |
+| id | tier | scope shape | always-allow | consent string | (i) line |
+|---|---|---|---|---|---|
+| `radicle:node` | `per-call` | none | eligible, except unseed of a user-seeded repo (never) | "Seed and sync repositories on your node" | "Allows this dApp to maintain local copies of code repositories, share them with peers, and fetch updates." |
+| `radicle:signing` | `per-call` | none | eligible | "Read, write and comment as you" | "Allows this dApp to see your Radicle identity, and to create or update issues and comments signed with it." |
 
 How the unified sheet maps to the shipped grant model:
 
@@ -75,19 +76,23 @@ How the unified sheet maps to the shipped grant model:
   rows instead of the shipped connect prompt, and MUST reject `4100
   not_in_manifest` when the manifest declares none. The shipped connect
   prompt is for sites without a record (`SPEC.md` §4.8).
-- `radicle:node` ticked with always-allow **on** sets the shipped `node`
-  auto-approve: `radicle_seed` and `radicle_unseed` run without a per-repo
-  prompt. With always-allow **off**, each seed and unseed prompts per
-  repository, as shipped. `radicle_sync` never prompts and is limited to
-  already-seeded repos.
+- `radicle:node` ticked grants the tier with the shipped `node`
+  auto-approve **off**: each seed and unseed prompts per repository, as
+  shipped (§9.5). The row's always-allow, which the user sets on a
+  call's prompt or on the details page and never on the sheet (`SPEC.md`
+  §6.2), is that auto-approve: with it on, `radicle_seed` and
+  `radicle_unseed` run without a per-repo prompt. `radicle_sync` never
+  prompts and is limited to already-seeded repos.
 - **Never auto-approvable:** `radicle_unseed` of a repo the **user** seeded
   by hand (one with no dapp recorded against it, §8). It prompts whatever
-  the toggle says.
+  always-allow says, and its prompt offers no Auto-approve row.
 - `radicle:signing` ticked grants the shipped signing tier
-  (`radicle_getIdentity` and every COB write); always-allow **on** sets the
-  `signing` auto-approve so writes do not prompt. The row's string says in
-  words that the dapp will author content as the user; the identity is the
-  user's one Radicle identity, with no per-dapp sub-identity (§11).
+  (`radicle_getIdentity` and every COB write) with the `signing`
+  auto-approve off; the row's always-allow is that auto-approve, so with
+  it on writes do not prompt. The row's string says the dapp acts as the
+  user, and each write's prompt says the write cannot be recalled; the
+  identity is the user's one Radicle identity, with no per-dapp
+  sub-identity (§11).
 
 ## 4. Methods
 
@@ -228,17 +233,9 @@ exception: the limit is new and uses the core `-32005`.
 
 ### 9.1 Consent sheet
 
-Up to two rows with the strings in §3, each `per-call` with an
-always-allow toggle, off by default. The `radicle:signing` row MUST carry
-this disclosure, verbatim: *"This dApp will author content as you on the
-Radicle network. Writes cannot be recalled once announced."*
-
-Per-call prompts for rows granted through the unified sheet keep the shipped
-prompt screens and render in the sidebar with the dApps tab active
-(`SPEC.md` §10.2). They name: for a seed or unseed, the RID and the
-repo's name where known, and for an unseed of a user-seeded repo the words
-"you seeded this yourself"; for a write, the kind (issue, comment, state
-change, patch comment), the RID and the content.
+Up to two rows, each tagged **Radicle**, with the consent strings and the
+(i) lines of §3 (`SPEC.md` §6.5). The prompts these rows lead to are
+§9.5; each signed write's prompt says there that it cannot be recalled.
 
 ### 9.2 Details page
 
@@ -246,8 +243,9 @@ The **Radicle** section (`SPEC.md` §10.4) MUST show:
 
 - **Seeded repositories**: the repos this dapp seeded (RID, name,
   replication state from `radicle_getSeedStatus`), each with **Unseed**;
-- the capability rows the dapp declares, each with enabled, always-allow
-  and revoke.
+- the capability rows the dapp declares, each with its consent string
+  and (i) line (§3), enabled, **Auto-approve** (the row's always-allow)
+  with the (i) line of §9.5, and revoke.
 
 The user's Radicle identity is not shown here: it is the user's, not the
 dapp's. When the manifest's `source` is a Radicle RID (`rad:z…`), the
@@ -256,8 +254,35 @@ repository page (`SPEC.md` §10.4).
 
 ### 9.3 `freedom://files`
 
-None: Radicle holds no stored-file records, verbs or panel
-(`SPEC.md` §10.5).
+The explorer's two slots (`SPEC.md` §10.5).
+
+**Node entries.** The **Radicle** folder lists every repository the
+user's node seeds: those a dapp seeded, those the user seeded by hand and
+the user's own.
+
+- **Asking the node.** The host reads the node's list of seeded
+  repositories when the page opens and when it regains focus. A repository
+  the node no longer seeds is no longer listed.
+- **Name and kind.** The repository's RID, drawn as a folder in Radicle's
+  colour. It has no date and no size: a seed record keeps neither.
+- **Author.** The dapp whose seed record names the repository (§8); where
+  several dapps seeded it, the first recorded, the others named in the
+  tooltip. A repository with no seed record is User's: the user's own,
+  one seeded by hand, and one kept when its dapp was removed (§8). The
+  host cannot tell where such a repository was seeded, so it carries no
+  "Added outside Freedom" tooltip.
+- **Tied to a Files entry.** None: no stored file is a repository.
+- **Location.** The Radicle icon, tooltip "On Radicle". While the node is
+  not running: the folder's one line, "Radicle node is not running" (no
+  Files entry carries this icon, so none is dimmed).
+- **Copy to Shared** is not offered: a repository is not a file.
+- **Open** opens the host's repository page in a new tab. **Copy** puts
+  the RID on the clipboard as text. **Delete** unseeds the repository, as
+  **Unseed** on a details page does (§9.2), and removes every seed record
+  of it (§8); for a repository seeded by hand it is the user's own unseed.
+  Its confirm: "Delete {name}? This unseeds the repository on this node."
+
+**Verb.** None: no stored file is published to Radicle in this revision.
 
 ### 9.4 Activity log
 
@@ -279,23 +304,93 @@ never prompts, so its `via` is `grant`. A COB write that rejects
 `announce_failed` is recorded with outcome `failed` although its code is
 `-32602`: the write was made before announcing it failed.
 
+### 9.5 Prompts
+
+For an added dapp each call below raises a per-call prompt in the dApps
+pane, unless its capability's always-allow is on; on a tab Freedom Agent
+holds it is prompted whatever always-allow says (`SPEC.md` §9.2). A site
+without a record keeps the shipped screens. Each prompt is built as
+`SPEC.md` §10.10 says: the header with the title and the line below;
+then **Provider**, which reads **Radicle** with the icon of §1; then
+**Action**, with its (i) line behind an (i); then the rows, each shown
+when the call has that value; then **Auto-approve**, with the (i) line
+given under each capability; then the content block, where there is one;
+then **Reject** and **Allow**.
+
+**`radicle:node`**
+
+| method | title | line | Action | Action's (i) line | rows |
+|---|---|---|---|---|---|
+| `radicle_seed` | Confirm seeding | wants to seed a repository | Seed a repository | "Keeps a copy of this repository on your node, shares it with other peers and fetches its updates. Uses your device's storage and bandwidth." | Repository |
+| `radicle_unseed` | Confirm unseeding | wants to unseed a repository | Unseed a repository | "Your node stops sharing this repository and stops fetching its updates." | Repository |
+
+Auto-approve's (i) line: "Allows this dApp to seed and unseed
+repositories without asking each time. Turn it off in this dApp's
+settings."
+
+A `radicle_unseed` of a repository the user seeded by hand always
+prompts (§3). That prompt has no Auto-approve row, and its (i) line has
+a second sentence: "You seeded this repository yourself, so unseeding it
+always asks." `radicle_sync` raises no prompt.
+
+**`radicle:signing`**
+
+| method | title | line | Action | Action's (i) line | rows |
+|---|---|---|---|---|---|
+| `radicle_createIssue` | Confirm issue | wants to open an issue as you | Open an issue | "Opens an issue on the repository, signed with your Radicle identity. It can't be recalled once announced." | Repository, Title, Labels; content block **Description** |
+| `radicle_commentIssue` | Confirm comment | wants to comment as you | Comment on an issue | "Posts a comment on the issue, signed with your Radicle identity. It can't be recalled once announced." | Repository, Issue, In reply to; content block **Comment** |
+| `radicle_editIssueState` | Confirm change | wants to change an issue as you | Change an issue's state | "Changes an issue's state, signed with your Radicle identity. The change can't be recalled once announced." | Repository, Issue, New state |
+| `radicle_commentPatch` | Confirm comment | wants to comment as you | Comment on a patch | "Posts a comment on a patch, signed with your Radicle identity. It can't be recalled once announced." | Repository, Patch, Revision; content block **Comment** |
+
+Auto-approve's (i) line: "Allows this dApp to create or update issues
+and comments as you without asking each time. Turn it off in this dApp's
+settings."
+
+`radicle_getIdentity` raises no prompt for an added dapp (§4).
+
+**The rows.** **Repository** is the RID. **Issue**, **Patch**,
+**Revision** and **In reply to** are the ids the call gives; **Labels**
+are listed with commas; **New state** is the state asked for. The
+content block holds the text the user is putting their name to: the
+issue's description or the comment's body.
+
+**Every parameter is shown.** A signed write's prompt MUST show every
+parameter the write is signed with: one the prompt left out is one the
+page could steer unseen. The host SHOULD show the content whole, and
+MUST caption it when it is cut (`SPEC.md` §10.10). A signed write this table
+has no row for is still prompted: title **Confirm write**, line "wants to write
+as you", the method's name as the Action with no (i) line, the Repository row,
+and a content block **Parameters** holding the call's parameters as JSON. This
+is the fallback of a host whose shipped Radicle provider is newer than its copy
+of the registry: a method that provider treats as a signed write and the
+registry does not list falls under `radicle:signing` and is asked this way,
+never run unasked and never refused for want of a row. A host that takes its
+methods from the registry alone never raises it, and no listed method does:
+`radicle_getIdentity` raises no prompt.
+
+On a tab Freedom Agent holds the Action carries "*with Freedom Agent in
+control", no Auto-approve row is offered, and **Reject** is `4100
+agent_custody`; elsewhere **Reject** is the shipped `4001`.
+
 ## 10. Host implementation requirements
 
 1. The host MUST leave `window.radicle`'s API, tiers and errors as
    shipped.
 2. On **Add** with Radicle rows ticked, the host MUST write the
-   corresponding connection, grants and auto-approve flags into the Radicle
-   store for the dapp key, so that `radicle_requestAccess` resolves without
-   a prompt and the tier methods behave as after a shipped grant.
+   corresponding connection and grants into the Radicle store for the
+   dapp key with both auto-approve flags off, and MUST write a flag when
+   the user sets that row's always-allow, so that
+   `radicle_requestAccess` resolves without a prompt and the tier methods
+   behave as after a shipped grant.
 3. The host MUST record the dapp key against each RID a dapp's
    `radicle_seed` is approved for, remove the record on unseed, and never
    attribute a user-seeded repo to a dapp.
 4. The host MUST prompt every `radicle_unseed` of a repo with no dapp
    record, whatever the `node` always-allow state.
-5. The host MUST show per-call prompts for unified-sheet grants on the
-   shipped prompt screens with the sidebar switched to the dApps tab
-   (`SPEC.md` §10.2), with the facts of §9.1, and keep the shipped surfaces
-   for non-dapp origins. The dapp key is the Radicle permission key in the
+5. The host MUST show the per-call prompts of an added dapp as sheets of
+   the dApps pane (`SPEC.md` §10.2, §10.10), in the words of §9.5 and
+   with the rows it lists, and keep the shipped surfaces for non-dapp
+   origins. The dapp key is the Radicle permission key in the
    development realm too (`SPEC.md` §3.6).
 6. The host MUST validate RIDs and COB ids before crossing the addon
    boundary, as shipped.
@@ -328,7 +423,8 @@ in the renderer for `/2` dapps.
   identifier and is disclosed only behind that grant; `radicle_getNodeStatus`
   withholds the NID until then.
 - **Irrevocable writes.** COB writes are announced before returning and
-  cannot be recalled; the row string and every per-call prompt say so.
+  cannot be recalled; every write's prompt says so, and shows every
+  parameter the write is signed with (§9.5).
 - **Disk and bandwidth.** Seeding is a standing commitment; it is consented
   per repository unless the user chose always-allow, and a dapp can never
   silently drop a policy the user made (§3).
@@ -338,17 +434,24 @@ in the renderer for `/2` dapps.
 
 Conformance checklist (`examples/radicle/`):
 
-- [ ] a `/2` manifest with both rows, ticked with always-allow on, makes
-      `radicle_requestAccess` resolve without a prompt, `radicle_seed` run
-      without a per-repo prompt, and `radicle_createIssue` write without a
-      prompt;
-- [ ] with always-allow off, seed, unseed and each write prompt on the
-      shipped screen with the dApps tab active, with the facts of §9.1;
+- [ ] a `/2` manifest with both rows ticked makes `radicle_requestAccess`
+      resolve without a prompt;
+- [ ] seed, unseed and each write then prompt in the dApps pane, under
+      the title, line, action, (i) line and rows of §9.5, with **Reject**
+      and **Allow**; the two consent strings and their (i) lines appear
+      as written;
+- [ ] **Allow** with Auto-approve on sets that row's always-allow:
+      `radicle_seed` then runs without a per-repo prompt, or
+      `radicle_createIssue` writes without one, and the details page
+      shows it and switches it off;
 - [ ] no Radicle row ticked leaves the key unconnected and
       `radicle_requestAccess` opens the unified sheet again, never the
       shipped connect prompt;
 - [ ] `radicle_unseed` of a repo the user seeded by hand prompts even with
-      `node` always-allow on;
+      `node` always-allow on, with no Auto-approve row and the second
+      sentence of §9.5 in its (i) line;
+- [ ] the Radicle section's header on the details page shows the
+      provider's icon (§1) unaltered;
 - [ ] a dapp-seeded repo appears on the details page with Unseed, and a
       user-seeded one does not;
 - [ ] revoking `radicle:node` leaves the repos seeded and the Unseed
@@ -357,7 +460,8 @@ Conformance checklist (`examples/radicle/`):
 - [ ] `radicle_sync` of an unseeded RID is `-32602 not_seeded`;
 - [ ] `radicle_disconnect` drops connection, signing and auto-approves and
       emits `disconnect`;
-- [ ] the signing row's disclosure sentence (§9.1) appears verbatim;
+- [ ] each signed write's prompt shows every parameter of the call, its
+      content block, and the sentence that it cannot be recalled;
 - [ ] on an Agent-held tab a seed, an unseed and a COB write each prompt
       whatever the always-allow state, and a refused one is `4100
       agent_custody` for an added dapp;
