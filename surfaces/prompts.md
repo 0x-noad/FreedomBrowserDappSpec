@@ -79,8 +79,8 @@ everything under it.
 | `prompt-per-call/swarm-publish-file-agent` | Confirm publish on a tab Freedom Agent holds: “*with Freedom Agent in control”, no Auto-approve row | [page](../mocks/prompt-per-call/swarm-publish-file-agent.html) | [dark](../mocks/prompt-per-call/swarm-publish-file-agent.dark.png), [light](../mocks/prompt-per-call/swarm-publish-file-agent.light.png) |
 | `prompt-per-call/radicle-seed` | Confirm seeding | [page](../mocks/prompt-per-call/radicle-seed.html) | [dark](../mocks/prompt-per-call/radicle-seed.dark.png), [light](../mocks/prompt-per-call/radicle-seed.light.png) |
 | `prompt-per-call/radicle-unseed` | Confirm unseeding a repository this dApp seeded | [page](../mocks/prompt-per-call/radicle-unseed.html) | [dark](../mocks/prompt-per-call/radicle-unseed.dark.png), [light](../mocks/prompt-per-call/radicle-unseed.light.png) |
-| `prompt-per-call/radicle-unseed-by-hand` | Confirm unseeding a repository the user seeded by hand: no Auto-approve row | [page](../mocks/prompt-per-call/radicle-unseed-by-hand.html) | [dark](../mocks/prompt-per-call/radicle-unseed-by-hand.dark.png), [light](../mocks/prompt-per-call/radicle-unseed-by-hand.light.png) |
-| `prompt-per-call/radicle-unseed-by-hand-info` | The hand-seeded unseed with the Action’s (i) open: why it always asks | [page](../mocks/prompt-per-call/radicle-unseed-by-hand-info.html) | [dark](../mocks/prompt-per-call/radicle-unseed-by-hand-info.dark.png), [light](../mocks/prompt-per-call/radicle-unseed-by-hand-info.light.png) |
+| `prompt-per-call/radicle-unseed-by-hand` | Confirm unseeding a repository the dApp did not seed (here one the user seeded by hand): no Auto-approve row | [page](../mocks/prompt-per-call/radicle-unseed-by-hand.html) | [dark](../mocks/prompt-per-call/radicle-unseed-by-hand.dark.png), [light](../mocks/prompt-per-call/radicle-unseed-by-hand.light.png) |
+| `prompt-per-call/radicle-unseed-by-hand-info` | The unseed of a repository the dApp did not seed, with the Action’s (i) open: why it always asks | [page](../mocks/prompt-per-call/radicle-unseed-by-hand-info.html) | [dark](../mocks/prompt-per-call/radicle-unseed-by-hand-info.dark.png), [light](../mocks/prompt-per-call/radicle-unseed-by-hand-info.light.png) |
 | `prompt-per-call/radicle-issue-open` | Confirm issue: open an issue, its description as the content block | [page](../mocks/prompt-per-call/radicle-issue-open.html) | [dark](../mocks/prompt-per-call/radicle-issue-open.dark.png), [light](../mocks/prompt-per-call/radicle-issue-open.light.png) |
 | `prompt-per-call/radicle-issue-open-cut` | Confirm issue with a description longer than the prompt shows: cut, with its caption | [page](../mocks/prompt-per-call/radicle-issue-open-cut.html) | [dark](../mocks/prompt-per-call/radicle-issue-open-cut.dark.png), [light](../mocks/prompt-per-call/radicle-issue-open-cut.light.png) |
 | `prompt-per-call/radicle-issue-open-cut-whole` | Confirm issue with a description longer than the prompt shows: cut, with its caption (the whole sheet, on a window 900 px tall) | [page](../mocks/prompt-per-call/radicle-issue-open-cut-whole.html) | [dark](../mocks/prompt-per-call/radicle-issue-open-cut-whole.dark.png), [light](../mocks/prompt-per-call/radicle-issue-open-cut-whole.light.png) |
@@ -500,9 +500,8 @@ of the session log, "Held the tab, {count} prompts answered"
 - **Unseeding a repository the dApp did not seed**
   (`prompt-per-call/radicle-unseed-by-hand`). No Auto-approve row, and
   the second sentence in the Action's (i) line, the same whether the
-  user seeded the repository by hand or another dApp did. The reference
-  pages predate the sentence: theirs reads "You seeded this repository
-  yourself, so unseeding it always asks."
+  user seeded the repository by hand or another dApp did: the reference
+  page stands for both.
 - **A signed write the registry has no entry for.** The last row of
   §3.2. No method of the registry raises it (`providers/radicle.md`
   §9.5); the reference page was made by asking for the prompt directly.

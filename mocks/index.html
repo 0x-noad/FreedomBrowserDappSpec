@@ -21,8 +21,8 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </head>
 <body>
 <h1>The dApps surfaces: every state</h1>
-<p>251 states of 16 surfaces, each in dark (left) and light (right). A screenshot opens at full size; the name under it opens the surface’s saved page. The same list, for a program, is <a href="index.json">index.json</a>; the words on these surfaces are in <a href="strings.json">strings.json</a> and their controls in <a href="controls.json">controls.json</a>.</p>
-<nav><a href="#indicator">indicator (16)</a><a href="#pane">pane (34)</a><a href="#sheet-consent">sheet-consent (22)</a><a href="#sheet-update">sheet-update (19)</a><a href="#sheet-update-failed">sheet-update-failed (4)</a><a href="#sheet-key-change">sheet-key-change (5)</a><a href="#sheet-remove">sheet-remove (6)</a><a href="#prompt-per-call">prompt-per-call (27)</a><a href="#prompt-custody">prompt-custody (21)</a><a href="#prompt-storage">prompt-storage (5)</a><a href="#unlock">unlock (7)</a><a href="#launcher">launcher (6)</a><a href="#details">details (22)</a><a href="#files">files (29)</a><a href="#log">log (20)</a><a href="#other">other (8)</a></nav>
+<p>252 states of 16 surfaces, each in dark (left) and light (right). A screenshot opens at full size; the name under it opens the surface’s saved page. The same list, for a program, is <a href="index.json">index.json</a>; the words on these surfaces are in <a href="strings.json">strings.json</a> and their controls in <a href="controls.json">controls.json</a>.</p>
+<nav><a href="#indicator">indicator (16)</a><a href="#pane">pane (34)</a><a href="#sheet-consent">sheet-consent (22)</a><a href="#sheet-update">sheet-update (19)</a><a href="#sheet-update-failed">sheet-update-failed (4)</a><a href="#sheet-key-change">sheet-key-change (5)</a><a href="#sheet-remove">sheet-remove (6)</a><a href="#prompt-per-call">prompt-per-call (27)</a><a href="#prompt-custody">prompt-custody (21)</a><a href="#prompt-storage">prompt-storage (5)</a><a href="#unlock">unlock (7)</a><a href="#launcher">launcher (6)</a><a href="#details">details (22)</a><a href="#files">files (29)</a><a href="#log">log (21)</a><a href="#other">other (8)</a></nav>
 
 <section id="indicator">
 <h2>indicator/ <small>The dApp label in the address bar (SPEC §10.1) · 16 states</small></h2>
@@ -961,16 +961,16 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </article>
 <article class="state" id="prompt-per-call/radicle-unseed-by-hand">
   <div class="shots"><a href="prompt-per-call/radicle-unseed-by-hand.dark.png"><img loading="lazy" src="prompt-per-call/radicle-unseed-by-hand.dark.png" alt="prompt-per-call/radicle-unseed-by-hand, dark"></a><a href="prompt-per-call/radicle-unseed-by-hand.light.png"><img loading="lazy" src="prompt-per-call/radicle-unseed-by-hand.light.png" alt="prompt-per-call/radicle-unseed-by-hand, light"></a></div>
-  <h3>Confirm unseeding a repository the user seeded by hand: no Auto-approve row</h3>
+  <h3>Confirm unseeding a repository the dApp did not seed (here one the user seeded by hand): no Auto-approve row</h3>
   <p class="id"><a href="prompt-per-call/radicle-unseed-by-hand.html">prompt-per-call/radicle-unseed-by-hand.html</a></p>
-  <details><summary>How it is reached</summary><p>Field Notes, added with all nine permissions, open in the tab. The dApp calls radicle.unseed for a repository no dApp’s seed is recorded against.</p></details>
+  <details><summary>How it is reached</summary><p>Field Notes, added with all nine permissions, open in the tab. The dApp calls radicle.unseed for a repository with no seed record of this dApp’s (no dApp’s seed is recorded against it; one another dApp seeded reads the same).</p></details>
   <p class="refs">SPEC §6.2 · providers/radicle.md §3 · providers/radicle.md §9 · FEEDBACK 108, 118, 119</p>
 </article>
 <article class="state variant" id="prompt-per-call/radicle-unseed-by-hand-info">
   <div class="shots"><a href="prompt-per-call/radicle-unseed-by-hand-info.dark.png"><img loading="lazy" src="prompt-per-call/radicle-unseed-by-hand-info.dark.png" alt="prompt-per-call/radicle-unseed-by-hand-info, dark"></a><a href="prompt-per-call/radicle-unseed-by-hand-info.light.png"><img loading="lazy" src="prompt-per-call/radicle-unseed-by-hand-info.light.png" alt="prompt-per-call/radicle-unseed-by-hand-info, light"></a></div>
-  <h3>The hand-seeded unseed with the Action’s (i) open: why it always asks</h3>
+  <h3>The unseed of a repository the dApp did not seed, with the Action’s (i) open: why it always asks</h3>
   <p class="id"><a href="prompt-per-call/radicle-unseed-by-hand-info.html">prompt-per-call/radicle-unseed-by-hand-info.html</a> · a variant of <a href="#prompt-per-call/radicle-unseed-by-hand">prompt-per-call/radicle-unseed-by-hand</a></p>
-  <details><summary>How it is reached</summary><p>Field Notes, added with all nine permissions, open in the tab. The dApp calls radicle.unseed for a repository no dApp’s seed is recorded against; click the (i) of the Action.</p></details>
+  <details><summary>How it is reached</summary><p>Field Notes, added with all nine permissions, open in the tab. The dApp calls radicle.unseed for a repository with no seed record of this dApp’s; click the (i) of the Action.</p></details>
   <p class="refs">SPEC §6.2 · providers/radicle.md §3 · FEEDBACK 108, 118, 119</p>
 </article>
 <article class="state" id="prompt-per-call/radicle-issue-open">
@@ -1707,8 +1707,15 @@ details { font-size: 12px; } details p { margin: 4px 0; } .note { font-style: it
 </section>
 
 <section id="log">
-<h2>log/ <small>freedom://dapps/log (SPEC §10.9) · 20 states</small></h2>
+<h2>log/ <small>freedom://dapps/log (SPEC §10.9) · 21 states</small></h2>
 <div class="grid">
+<article class="state" id="log/previous-build-delete">
+  <div class="shots"><a href="log/previous-build-delete.dark.png"><img loading="lazy" src="log/previous-build-delete.dark.png" alt="log/previous-build-delete, dark"></a><a href="log/previous-build-delete.light.png"><img loading="lazy" src="log/previous-build-delete.light.png" alt="log/previous-build-delete, light"></a></div>
+  <h3>A previous build’s file deleted on freedom://files: its own line, “… (previous build)”, apart from the delete of the dApp’s own file</h3>
+  <p class="id"><a href="log/previous-build-delete.html">log/previous-build-delete.html</a></p>
+  <details><summary>How it is reached</summary><p>Field Notes, added at 1.4.0; it wrote journal.md (private) and march.md (shared). Its name then served 1.5.0, signed by another key; the dApp was opened, Review on the banner, Re-add… on Signing key changed and Add on the new build’s Add dApp. The new build wrote april.md (private). Open freedom://files; click the folder Field Notes, then the folder inside it. On freedom://files, Delete on journal.md of the previous build, then on april.md; open freedom://dapps/log.</p></details>
+  <p class="refs">SPEC §6.12 · SPEC §10.5 · SPEC §10.9</p>
+</article>
 <article class="state" id="log/empty">
   <div class="shots"><a href="log/empty.dark.png"><img loading="lazy" src="log/empty.dark.png" alt="log/empty, dark"></a><a href="log/empty.light.png"><img loading="lazy" src="log/empty.light.png" alt="log/empty, light"></a></div>
   <h3>A new profile: the session’s own line, and “nothing has happened yet” under it</h3>

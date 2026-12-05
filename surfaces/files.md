@@ -157,9 +157,10 @@ address, "bzz://{reference}/". For a repository: its RID.
 | Freedom Agent | Freedom Agent's mark | Agent | none | none |
 | the user | a person | User | none; "Added outside Freedom" (`files.author.outside`) on a Swarm entry the publish history does not know. A repository with no seed record has no tooltip (`providers/radicle.md` §9.3) | none |
 
-The two grey icons are `SPEC.md` §10.5's. Where several publishes or
-seed records made one node entry, a further line of the tooltip names the
-others: "Also: {names}" (`files.author.also`).
+The two grey icons are `SPEC.md` §10.5's. Where several publishes made
+one Swarm entry, a further line of the tooltip names the others: "Also:
+{names}" (`files.author.also`). A repository has one seed record at
+most (`providers/radicle.md` §8), so its tooltip has no such line.
 
 ### 3.4 The flat list
 
@@ -411,7 +412,7 @@ when the page's script runs outside Freedom.
 | `files.author.removed` | {name} (removed) | tooltip, text | the tooltip of the Author of an entry of a dApp the user removed: its last name, or its key where none is kept. Also that dApp’s line in the filter’s menu |
 | `files.author.unknown` | {address} (not added) | tooltip, text | the tooltip of the Author of a Swarm entry a site published that was never added as a dApp: the site’s address. Also that site’s line in the filter’s menu |
 | `files.author.outside` | Added outside Freedom | tooltip | the tooltip of the Author (User) of a Swarm entry the publish history does not know: a pin put on the node by other means. A repository with no seed record has no such tooltip |
-| `files.author.also` | Also: {names} | tooltip | a further line of the Author tooltip of a node entry several publishes or seed records made: the others, by name |
+| `files.author.also` | Also: {names} | tooltip | a further line of the Author tooltip of a Swarm entry several publishes made: the others, by name |
 | `files.tag.held` | previous build | text | after the name of a previous build’s file in the flat list, muted |
 | `files.kind.folder-of-files` | Folder | tooltip, accessible name | tooltip and accessible name of the icon at the start of a Swarm entry that is a folder of files |
 | `files.pin.address` | bzz://{reference}/ | tooltip | the tooltip of a Swarm entry’s name: its address |

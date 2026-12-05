@@ -12019,14 +12019,14 @@
       "when": "the accessible name of the box of lines",
       "source": "src/renderer/pages/dapps.html",
       "states": [
+        "log/previous-build-delete",
         "log/empty",
         "log/another-day",
         "log/sessions",
         "log/earlier-open",
-        "log/rows-open",
-        "log/type-open"
+        "log/rows-open"
       ],
-      "statesMore": 14
+      "statesMore": 15
     },
     {
       "id": "log.none.filter",
@@ -12069,7 +12069,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 12
+      "statesMore": 13
     },
     {
       "id": "log.line.dapp-added.none",
@@ -12183,9 +12183,7 @@
       "id": "log.line.dapp-readded",
       "text": "Re-added {dapp} after the signing-key warning; the previous build’s data was set aside",
       "surface": [
-        "pane",
-        "log",
-        "details"
+        "log"
       ],
       "where": [
         {
@@ -12195,7 +12193,9 @@
       ],
       "when": "a line of the log: a dApp was re-added from Signing key changed (dapp-readded)",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
-      "states": []
+      "states": [
+        "log/previous-build-delete"
+      ]
     },
     {
       "id": "log.line.capability-granted",
@@ -12469,7 +12469,8 @@
       "id": "log.line.notice-raised.key-change",
       "text": "Found the signing key of {dapp} changed",
       "surface": [
-        "pane"
+        "pane",
+        "log"
       ],
       "where": [
         {
@@ -12483,7 +12484,8 @@
         "pane/banner-key-change",
         "pane/banner-error-reading",
         "pane/banner-update-freedom",
-        "pane/everything"
+        "pane/everything",
+        "log/previous-build-delete"
       ]
     },
     {
@@ -12895,9 +12897,7 @@
       "id": "log.line.files-deleted",
       "text": "Deleted {count} files from {dapp}",
       "surface": [
-        "pane",
-        "log",
-        "details"
+        "log"
       ],
       "where": [
         {
@@ -12905,9 +12905,29 @@
           "as": "text"
         }
       ],
-      "when": "a line of the log: files were deleted on freedom://files: “Deleted 1 file”, with “ from {dapp}” when they were one dApp’s; several such lines in a row fold into “Deleted files (×{count})”",
+      "when": "a line of the log: files were deleted on freedom://files: “Deleted 1 file”, with “ from {dapp}” when they were one dApp’s; several such lines in a row fold into “Deleted files (×{count})”, with “ from {dapp}” before the count in the same case. A previous build’s file has a line of its own kind (`log.line.files-deleted.previous-build`)",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
-      "states": []
+      "states": [
+        "log/previous-build-delete"
+      ]
+    },
+    {
+      "id": "log.line.files-deleted.previous-build",
+      "text": "Deleted {count} files from {dapp} (previous build)",
+      "surface": [
+        "log"
+      ],
+      "where": [
+        {
+          "test": "dlog-row-head",
+          "as": "text"
+        }
+      ],
+      "when": "a line of the log: a file a previous build of a dApp left was deleted on freedom://files: “Deleted 1 file from {dapp} (previous build)”; several such lines in a row for one dApp fold into “Deleted files from {dapp} (previous build) (×{count})”, and never with the deletes of the dApp’s own files",
+      "source": "src/renderer/pages/scripts/dapp-log-view.js",
+      "states": [
+        "log/previous-build-delete"
+      ]
     },
     {
       "id": "log.line.files-added",
@@ -13472,7 +13492,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 28
+      "statesMore": 29
     },
     {
       "id": "log.session.rule",
@@ -13497,7 +13517,7 @@
         "pane/banner-connected",
         "pane/banner-paused"
       ],
-      "statesMore": 33
+      "statesMore": 34
     },
     {
       "id": "log.session.new",
@@ -13522,7 +13542,7 @@
         "pane/banner-connected",
         "pane/banner-paused"
       ],
-      "statesMore": 33
+      "statesMore": 34
     },
     {
       "id": "log.session.start",
@@ -13551,7 +13571,7 @@
         "pane/banner-connected",
         "pane/banner-paused"
       ],
-      "statesMore": 33
+      "statesMore": 34
     },
     {
       "id": "log.session.past",
@@ -13661,7 +13681,7 @@
         "pane/banner-connected",
         "pane/banner-paused"
       ],
-      "statesMore": 40
+      "statesMore": 41
     },
     {
       "id": "log.session.none",
@@ -13730,7 +13750,25 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 33
+      "statesMore": 34
+    },
+    {
+      "id": "log.row.time.other-day",
+      "text": "{day} {month}, {hours}:{minutes}",
+      "surface": [
+        "log"
+      ],
+      "where": [
+        {
+          "test": "dlog-row-head",
+          "as": "text"
+        }
+      ],
+      "when": "the first column of a line of another day than its session’s start: the day and the month’s first three letters before the time (“3 Nov, 00:33”)",
+      "source": "src/renderer/pages/scripts/dapp-log-view.js",
+      "states": [
+        "log/another-day"
+      ]
     },
     {
       "id": "log.row.user",
@@ -13756,7 +13794,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 31
+      "statesMore": 32
     },
     {
       "id": "log.row.agent",
@@ -13806,7 +13844,7 @@
         "pane/everything",
         "pane/log-rows"
       ],
-      "statesMore": 11
+      "statesMore": 12
     },
     {
       "id": "log.row.closed",
@@ -13836,7 +13874,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 22
+      "statesMore": 23
     },
     {
       "id": "log.row.open",
@@ -13916,7 +13954,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 19
+      "statesMore": 20
     },
     {
       "id": "log.label.files",
@@ -13937,11 +13975,11 @@
         "pane/log-rows",
         "pane/log-rows-open",
         "pane/log-rows-open-top",
+        "log/previous-build-delete",
         "log/sessions",
-        "log/earlier-open",
-        "log/rows-open"
+        "log/earlier-open"
       ],
-      "statesMore": 8
+      "statesMore": 9
     },
     {
       "id": "log.label.safe",
@@ -13991,7 +14029,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 33
+      "statesMore": 34
     },
     {
       "id": "log.mark.dev",
@@ -14072,7 +14110,7 @@
         "pane/banner-update-waiting",
         "pane/banner-key-change"
       ],
-      "statesMore": 28
+      "statesMore": 29
     },
     {
       "id": "log.entry.none",
@@ -19306,17 +19344,17 @@
     },
     {
       "id": "prompt.per-call.radicle.unseed.infoWhenSeededByHand",
-      "text": "You seeded this repository yourself, so unseeding it always asks.",
+      "text": "This dApp did not seed this repository, so unseeding it always asks.",
       "surface": [],
       "where": [],
-      "when": "added to the Action’s (i) when the user seeded the repository by hand, on the per-call prompt for radicle_unseed",
+      "when": "added to the Action’s (i) when the dApp did not seed the repository (the user seeded it by hand, or another dApp did), on the per-call prompt for radicle_unseed",
       "source": "src/main/dapps/registry.json",
       "registry": "prompts[22].infoWhenSeededByHand",
       "states": []
     },
     {
       "id": "prompt.per-call.radicle.unseed.info.seededByHand",
-      "text": "Your node stops sharing this repository and stops fetching its updates. You seeded this repository yourself, so unseeding it always asks.",
+      "text": "Your node stops sharing this repository and stops fetching its updates. This dApp did not seed this repository, so unseeding it always asks.",
       "surface": [
         "prompt-per-call"
       ],
@@ -19326,7 +19364,7 @@
           "as": "text"
         }
       ],
-      "when": "under the Action, once its (i) is clicked, when the user seeded the repository by hand: the two joined by a space, on the per-call prompt for radicle_unseed",
+      "when": "under the Action, once its (i) is clicked, when the dApp did not seed the repository (the user seeded it by hand, or another dApp did): the two joined by a space, on the per-call prompt for radicle_unseed",
       "source": "src/main/dapps/registry.json",
       "registry": "prompts[22].info + prompts[22].infoWhenSeededByHand",
       "states": [

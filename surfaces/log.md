@@ -49,6 +49,7 @@ what is recorded and why; this says what is on the page.
 <!-- generated:states log; do not edit, run tools/check-surfaces.py . --write -->
 | State | What it shows | Page | Pictures |
 |---|---|---|---|
+| `log/previous-build-delete` | A previous build’s file deleted on freedom://files: its own line, “… (previous build)”, apart from the delete of the dApp’s own file | [page](../mocks/log/previous-build-delete.html) | [dark](../mocks/log/previous-build-delete.dark.png), [light](../mocks/log/previous-build-delete.light.png) |
 | `log/empty` | A new profile: the session’s own line, and “nothing has happened yet” under it | [page](../mocks/log/empty.html) | [dark](../mocks/log/empty.dark.png), [light](../mocks/log/empty.light.png) |
 | `log/another-day` | A session that runs past midnight: a line of another day than the session’s has the day and month before its time | [page](../mocks/log/another-day.html) | [dark](../mocks/log/another-day.dark.png), [light](../mocks/log/another-day.light.png) |
 | `log/sessions` | Three sessions: each earlier one is a line that opens in place; the latest is open, with a row of every kind and of every actor | [page](../mocks/log/sessions.html) | [dark](../mocks/log/sessions.dark.png), [light](../mocks/log/sessions.light.png) |
@@ -470,7 +471,7 @@ that two surfaces write is under the first and names the other.
 |---|---|---|
 | `log.line.files-added` | Added {count} files | **Add**: how many files (“Added 1 file”). Folded: “Added files (×{count})” |
 | `log.line.files-deleted` | Deleted {count} files from {dapp} | **Delete** on a file: “Deleted 1 file”, with “ from {dapp}” when the file was an added dApp’s. Folded: “Deleted files from {dapp} (×{count})” |
-| `log.line.files-deleted.previous-build` | Deleted {count} files from {dapp} (previous build) | **Delete** on a file a previous build left (`files.md` §3.4): “Deleted 1 file from {dapp} (previous build)”. Folded with its own kind alone: “Deleted files from {dapp} (previous build) (×{count})”. The reference implementation predates the line and writes the one above |
+| `log.line.files-deleted.previous-build` | Deleted {count} files from {dapp} (previous build) | **Delete** on a file a previous build left (`files.md` §3.4): “Deleted 1 file from {dapp} (previous build)”. Folded with its own kind alone: “Deleted files from {dapp} (previous build) (×{count})” (`log/previous-build-delete`) |
 | `log.line.file-copied` | Copied {file} from {dapp} ({mark}, {size}) | **Copy** on a file: its name, “ from {dapp}” when it is an added dApp’s, then its mark and its size in brackets, each when known |
 | `log.line.file-copied-to-shared` | Copied {file} from {dapp} to Shared | **Copy to Shared** on a dApp’s private file. From a previous build’s file: “Copied {file} from {dapp} (previous build) to Shared” |
 | `log.line.file-copied-to-shared.swarm` | Copied {file} from Swarm to Shared | **Copy to Shared** on a Swarm entry |
@@ -602,7 +603,7 @@ its session.
 | a visit | `type: "visit"`, `session`, `id`, `time` (its start), `end` (`null` while it is open, and for one cut short), `dapp` (`key`, `name`, `version`); `folded: true` and `visits`, how many, on the line a day's further visits fold into; `agent: true` on a visit made while Freedom Agent held the tab |
 | a conversation, a held tab | `type: "group"`, `session`, `id`, `kind` (`conversation` or `custody`), `time`, `end` (the last thing in it); `dapp` on a held tab's |
 | a call | `session`, `id`, `type: "dapp"`, `time`, `dapp`, `visit`, `provider`, `action`, `outcome`, and where the entry has them `via`, `target`, `size`, `detail`, `code`, `reason`, `count`, `until` (`SPEC.md` §6.12); `group`, the id of the held tab's line, on a call answered on a tab Freedom Agent held |
-| a change | `session`, `id`, `time`, `type: "change"`, `event`, `by`, and where the entry has them `dapp`, `detail`, `visit`, `count`, `until` |
+| a change | `session`, `id`, `time`, `type: "change"`, `event`, `by`, and where the entry has them `dapp`, `detail`, `visit`, `count`, `until`. The `detail` of a copy to Shared has `from` (`private`, `previous-build` or `swarm`), and that of a delete has `from: "previous-build"` when the file was a previous build's |
 | an entry of Freedom Agent | `session`, `id`, `time`, `type: "agent"`, `event` (`switch`, `listed`, `read`, `added`, `safe-read`), and where the entry has them `group`, `detail`, `author`, `name`, `fileType`, `size`, `count`, `until`, `dapp`, `outcome` |
 | a lock, an unlock | `session`, `id`, `time`, `type: "session"`, `event` (`locked`, `unlocked`), `by` where the entry names who; `reason: "idle"` and `idleMs` on the idle timer's lock |
 

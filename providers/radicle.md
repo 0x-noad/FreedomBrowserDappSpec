@@ -211,10 +211,16 @@ exception: the limit is new and uses the core `-32005`.
 - **What is stored per dapp key.** In `radicle-permissions.json`: the
   connection, the signing grant and the `node` / `signing` auto-approve
   flags; **new in this specification:** the list of RIDs this dapp key's
-  `radicle_seed` was approved for (the **seed record**), written when the
-  seed is approved and removed when the repo is unseeded by anyone. A repo
-  the user seeded by hand, or that was seeded before this record existed,
-  has no dapp against it.
+  `radicle_seed` began the seeding of (the **seed record**). It is
+  written when an approved `radicle_seed` starts the seeding: the node
+  did not seed the repo before the call, and no dapp has a record of it.
+  It is removed when the repo is unseeded by anyone. A repo thus has one
+  seed record at most, its first seeder's. An approved `radicle_seed` of
+  a repo the node already seeds, by hand or for another dapp, succeeds
+  and leaves no record: otherwise a dapp with always-allow could seed a
+  repo it did not bring to the node and then unseed it unasked (§3). A
+  repo the user seeded by hand, or that was seeded before this record
+  existed, has no dapp against it.
 - **Quota.** None: seeding commits the user's disk and bandwidth per
   repository and is consented per repository or by always-allow.
 - **Accounting.** The details page lists the repos the dapp seeded; the
@@ -270,9 +276,8 @@ the user's own.
   Radicle's colour. The name is not a link (`SPEC.md` §10.5). The search
   reads the name and the RID. It has no date and no size: a seed record
   keeps neither.
-- **Author.** The dapp whose seed record names the repository (§8); where
-  several dapps seeded it, the first recorded, the others named in the
-  tooltip. A seed record can also be a site's that connected the shipped
+- **Author.** The dapp whose seed record names the repository (§8): one
+  at most. A seed record can also be a site's that connected the shipped
   way and was never added (`SPEC.md` §10.6): its repository reads **dApp**
   with the grey question mark and "{address} (not added)", as `SPEC.md`
   §10.5 says. A repository with no seed record is User's: the user's own,
@@ -286,8 +291,8 @@ the user's own.
 - **Copy to Shared** is not offered: a repository is not a file.
 - **Open** opens the host's repository page in a new tab. **Copy** puts
   the RID on the clipboard as text. **Delete** unseeds the repository, as
-  **Unseed** on a details page does (§9.2), and removes every seed record
-  of it (§8); for a repository seeded by hand it is the user's own unseed.
+  **Unseed** on a details page does (§9.2), and removes its seed record
+  (§8); for a repository seeded by hand it is the user's own unseed.
   Its confirm names the repository as its row does: "Delete {name}? This
   unseeds the repository on this node."
 
@@ -393,9 +398,9 @@ agent_custody`; elsewhere **Reject** is the shipped `4001`.
    the user sets that row's always-allow, so that
    `radicle_requestAccess` resolves without a prompt and the tier methods
    behave as after a shipped grant.
-3. The host MUST record the dapp key against each RID a dapp's
-   `radicle_seed` is approved for, remove the record on unseed, and never
-   attribute a user-seeded repo to a dapp.
+3. The host MUST record the dapp key against each RID whose seeding a
+   dapp's approved `radicle_seed` began (§8), remove the record on
+   unseed, and never attribute to a dapp a repo the node already seeded.
 4. The host MUST prompt every `radicle_unseed` of a repo that has no
    seed record of the calling dapp's, whatever the `node` always-allow
    state.

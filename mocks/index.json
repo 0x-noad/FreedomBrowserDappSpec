@@ -97,7 +97,7 @@
     {
       "surface": "log",
       "title": "freedom://dapps/log (SPEC §10.9)",
-      "states": 20,
+      "states": 21,
       "unreached": 1
     },
     {
@@ -3169,8 +3169,8 @@
       "id": "prompt-per-call/radicle-unseed-by-hand",
       "surface": "prompt-per-call",
       "state": "radicle-unseed-by-hand",
-      "title": "Confirm unseeding a repository the user seeded by hand: no Auto-approve row",
-      "reach": "Field Notes, added with all nine permissions, open in the tab. The dApp calls radicle.unseed for a repository no dApp’s seed is recorded against.",
+      "title": "Confirm unseeding a repository the dApp did not seed (here one the user seeded by hand): no Auto-approve row",
+      "reach": "Field Notes, added with all nine permissions, open in the tab. The dApp calls radicle.unseed for a repository with no seed record of this dApp’s (no dApp’s seed is recorded against it; one another dApp seeded reads the same).",
       "files": {
         "dark": "prompt-per-call/radicle-unseed-by-hand.dark.png",
         "light": "prompt-per-call/radicle-unseed-by-hand.light.png",
@@ -3198,8 +3198,8 @@
       "id": "prompt-per-call/radicle-unseed-by-hand-info",
       "surface": "prompt-per-call",
       "state": "radicle-unseed-by-hand-info",
-      "title": "The hand-seeded unseed with the Action’s (i) open: why it always asks",
-      "reach": "Field Notes, added with all nine permissions, open in the tab. The dApp calls radicle.unseed for a repository no dApp’s seed is recorded against; click the (i) of the Action.",
+      "title": "The unseed of a repository the dApp did not seed, with the Action’s (i) open: why it always asks",
+      "reach": "Field Notes, added with all nine permissions, open in the tab. The dApp calls radicle.unseed for a repository with no seed record of this dApp’s; click the (i) of the Action.",
       "files": {
         "dark": "prompt-per-call/radicle-unseed-by-hand-info.dark.png",
         "light": "prompt-per-call/radicle-unseed-by-hand-info.light.png",
@@ -5593,6 +5593,28 @@
       ],
       "rows": [],
       "tolerance": 0.005
+    },
+    {
+      "id": "log/previous-build-delete",
+      "surface": "log",
+      "state": "previous-build-delete",
+      "title": "A previous build’s file deleted on freedom://files: its own line, “… (previous build)”, apart from the delete of the dApp’s own file",
+      "reach": "Field Notes, added at 1.4.0; it wrote journal.md (private) and march.md (shared). Its name then served 1.5.0, signed by another key; the dApp was opened, Review on the banner, Re-add… on Signing key changed and Add on the new build’s Add dApp. The new build wrote april.md (private). Open freedom://files; click the folder Field Notes, then the folder inside it. On freedom://files, Delete on journal.md of the previous build, then on april.md; open freedom://dapps/log.",
+      "files": {
+        "dark": "log/previous-build-delete.dark.png",
+        "light": "log/previous-build-delete.light.png",
+        "html": "log/previous-build-delete.html"
+      },
+      "size": [
+        904,
+        560
+      ],
+      "spec": [
+        "SPEC §6.12",
+        "SPEC §10.5",
+        "SPEC §10.9"
+      ],
+      "rows": []
     },
     {
       "id": "log/empty",

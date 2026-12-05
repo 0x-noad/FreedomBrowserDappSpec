@@ -20,7 +20,7 @@ Open [index.html](index.html) to page through it.
 | `strings.json` | The message catalogue: every string these surfaces can show, with `{braces}` for what the code fills in, where it is drawn, when, and its source. `registry` marks a string that comes from the specification’s `registry.json`. |
 | `controls.json` | Every control by its `data-test`: what it does, whether it asks for the unlock, what it confirms, what it logs, when it is hidden or disabled. |
 
-251 states, of: `indicator/` (16), `pane/` (34), `sheet-consent/` (22), `sheet-update/` (19), `sheet-update-failed/` (4), `sheet-key-change/` (5), `sheet-remove/` (6), `prompt-per-call/` (27), `prompt-custody/` (21), `prompt-storage/` (5), `unlock/` (7), `launcher/` (6), `details/` (22), `files/` (29), `log/` (20), `other/` (8).
+252 states, of: `indicator/` (16), `pane/` (34), `sheet-consent/` (22), `sheet-update/` (19), `sheet-update-failed/` (4), `sheet-key-change/` (5), `sheet-remove/` (6), `prompt-per-call/` (27), `prompt-custody/` (21), `prompt-storage/` (5), `unlock/` (7), `launcher/` (6), `details/` (22), `files/` (29), `log/` (21), `other/` (8).
 The Activity log’s line formats are in strings.json as `log.line.*`, one
 entry per action phrase.
 
