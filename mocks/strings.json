@@ -10794,12 +10794,13 @@
           "as": "text"
         }
       ],
-      "when": "the tooltip of the Author of a Swarm entry a site published that was never added as a dApp: the site’s address. Also that site’s line in the filter’s menu",
+      "when": "the tooltip of the Author of a Swarm entry a site published, or of a repository a site asked to seed, where the site was never added as a dApp: the site’s address. Also that site’s line in the filter’s menu",
       "source": "src/renderer/pages/scripts/files-view.js",
       "states": [
         "files/folders-open",
         "files/sorted",
         "files/menu-swarm-folder",
+        "files/menu-repository",
         "files/filter-open"
       ]
     },
@@ -10838,7 +10839,7 @@
           "as": "tooltip"
         }
       ],
-      "when": "a further line of the Author tooltip of a node entry several publishes or seed records made: the others, by name",
+      "when": "a further line of the Author tooltip of a Swarm entry several publishes made: the others, by name",
       "source": "src/renderer/pages/scripts/files-view.js",
       "states": []
     },

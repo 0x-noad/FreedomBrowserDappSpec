@@ -83,10 +83,12 @@ How the unified sheet maps to the shipped grant model:
   §6.2), is that auto-approve: with it on, `radicle_seed` and
   `radicle_unseed` run without a per-repo prompt. `radicle_sync` never
   prompts and is limited to already-seeded repos.
-- **Never auto-approvable:** `radicle_unseed` of a repo this dapp did
-  **not** seed: one with no seed record of this dapp's (§8), whether the
-  user seeded it by hand or another dapp did. It prompts whatever
-  always-allow says, and its prompt offers no Auto-approve row.
+- **Never auto-approvable:** `radicle_unseed` of a repo the calling
+  origin did **not** seed: one with no seed record of its key's (§8),
+  whether the user seeded it by hand or another origin did. It prompts
+  whatever always-allow says, and its prompt offers no Auto-approve
+  row. The same holds for a site that was never added, on the host's
+  own unseed screen (§9.5).
 - `radicle:signing` ticked grants the shipped signing tier
   (`radicle_getIdentity` and every COB write) with the `signing`
   auto-approve off; the row's always-allow is that auto-approve, so with
@@ -208,19 +210,22 @@ exception: the limit is new and uses the core `-32005`.
 
 ## 8. Storage and quota
 
-- **What is stored per dapp key.** In `radicle-permissions.json`: the
-  connection, the signing grant and the `node` / `signing` auto-approve
-  flags; **new in this specification:** the list of RIDs this dapp key's
-  `radicle_seed` began the seeding of (the **seed record**). It is
+- **What is stored per key.** In `radicle-permissions.json`, under the
+  key of each connected origin: the connection, the signing grant and
+  the `node` / `signing` auto-approve flags; **new in this
+  specification:** the list of RIDs this key's `radicle_seed` began the
+  seeding of (the **seed record**). The key is a dapp's, or that of a
+  site that connected the shipped way and was never added (`SPEC.md`
+  §10.6): every connected origin's seed is recorded. A record is
   written when an approved `radicle_seed` starts the seeding: the node
-  did not seed the repo before the call, and no dapp has a record of it.
+  did not seed the repo before the call, and no key has a record of it.
   It is removed when the repo is unseeded by anyone. A repo thus has one
   seed record at most, its first seeder's. An approved `radicle_seed` of
-  a repo the node already seeds, by hand or for another dapp, succeeds
-  and leaves no record: otherwise a dapp with always-allow could seed a
-  repo it did not bring to the node and then unseed it unasked (§3). A
+  a repo the node already seeds, by hand or for another origin, succeeds
+  and leaves no record: otherwise an origin with always-allow could seed
+  a repo it did not bring to the node and then unseed it unasked (§3). A
   repo the user seeded by hand, or that was seeded before this record
-  existed, has no dapp against it.
+  existed, has no key against it.
 - **Quota.** None: seeding commits the user's disk and bandwidth per
   repository and is consented per repository or by always-allow.
 - **Accounting.** The details page lists the repos the dapp seeded; the
@@ -229,7 +234,13 @@ exception: the limit is new and uses the core `-32005`.
   disconnect for that tier: the grant and its auto-approve are removed,
   `disconnect` fires when the connection goes. Seeding policies are **not**
   changed: a revoked dapp's repos stay seeded until the user unseeds them.
-  The seed record is kept so the details page can still offer **Unseed**.
+  The seed record is kept so the details page can still offer **Unseed**:
+  it outlives the connection. It is kept through the last Radicle row's
+  revoke, through the origin's own `radicle_disconnect` and through a
+  never-added site's disconnect in the sidebar, as a list under the key
+  that nothing reads as a connection. A key connected again has its
+  records still, so the repos are its own again (§3); nothing else of
+  the old connection comes back.
 - **On remove** (`SPEC.md` §8.4): connection, grants and auto-approves are
   removed as above. The remove confirm counts the repos seeded for the dapp
   and offers to **unseed them all**, default **keep** (the user may have
@@ -249,7 +260,9 @@ Up to two rows, each tagged **Radicle**, with the consent strings and the
 The **Radicle** tile (`SPEC.md` §10.4) MUST show:
 
 - **Seeded repositories**: the repos this dapp seeded, each by its RID
-  with **Unseed**.
+  with **Unseed**. The tile is shown while the dapp has seed records,
+  whether or not it holds a Radicle row (§8, on revoke); **Unseed** is
+  the user's own act and needs no connection of the dapp's.
 
 The capability rows the dapp holds, each with its consent string and (i)
 line (§3), its switch and **Auto-approve** (the row's always-allow), are
@@ -347,7 +360,10 @@ A `radicle_unseed` of a repository the dapp did not seed always prompts
 sentence: "This dApp did not seed this repository, so unseeding it
 always asks." (`infoWhenSeededByHand` in `registry.json`, which keeps
 its name from when the rule covered hand-seeded repositories alone.)
-`radicle_sync` raises no prompt.
+A site that was never added keeps the host's own unseed screen
+(`SPEC.md` §6.14), which says in that case alone that the site did not
+seed the repository, and always asks then. `radicle_sync` raises no
+prompt.
 
 **`radicle:signing`**
 
@@ -398,11 +414,13 @@ agent_custody`; elsewhere **Reject** is the shipped `4001`.
    the user sets that row's always-allow, so that
    `radicle_requestAccess` resolves without a prompt and the tier methods
    behave as after a shipped grant.
-3. The host MUST record the dapp key against each RID whose seeding a
-   dapp's approved `radicle_seed` began (§8), remove the record on
-   unseed, and never attribute to a dapp a repo the node already seeded.
+3. The host MUST record the key of the connected origin, a dapp's or a
+   never-added site's, against each RID whose seeding its approved
+   `radicle_seed` began (§8), keep the record when the connection ends,
+   remove it on unseed, and never attribute to a key a repo the node
+   already seeded.
 4. The host MUST prompt every `radicle_unseed` of a repo that has no
-   seed record of the calling dapp's, whatever the `node` always-allow
+   seed record of the calling origin's, whatever the `node` always-allow
    state.
 5. The host MUST show the per-call prompts of an added dapp as sheets of
    the dApps pane (`SPEC.md` §10.2, §10.10), in the words of §9.5 and
