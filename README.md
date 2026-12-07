@@ -26,6 +26,22 @@ written against upstream Freedom v0.8.8.
 | [`tools/`](tools/) | `check-schemas.py` (schema compile, compose, accept/reject cases, example manifests, the files the registry names, and the registry's wording against the provider documents), `check-types.ts` with `tsconfig.json` (strict type-check fixture), `sign-manifest.js` (sign, verify or keygen for §4.6; no dependencies), `check-surfaces.py` (the catalogue, the surface descriptions and the reference pages against each other; no dependencies) and `copy-gallery.sh` (copies the reference implementation's gallery into `mocks/`) |
 | [`LICENSE`](LICENSE) | CC0 1.0: no rights reserved |
 
+**Cloning without the gallery.** `mocks/` is most of this repository's
+size (about 30 MB of pages and pictures). A plain clone has it. To leave
+it out (Git 2.25 or later):
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/0x-noad/FreedomBrowserDappSpec.git
+```
+
+```bash
+git sparse-checkout set providers surfaces schemas types tools examples
+```
+
+`git sparse-checkout disable` brings the gallery back. The descriptions
+under `surfaces/` link to its pages, and `tools/check-surfaces.py` needs
+it.
+
 Checks:
 
 ```bash
