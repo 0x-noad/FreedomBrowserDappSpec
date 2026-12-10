@@ -3,10 +3,19 @@
     "strict": true,
     "noEmit": true,
     "target": "es2022",
-    "lib": ["es2022", "dom"],
+    "lib": [
+      "es2022",
+      "dom"
+    ],
     "types": [],
     "moduleResolution": "bundler",
-    "module": "esnext"
+    "module": "esnext",
+    "allowJs": true,
+    "checkJs": true
   },
-  "files": ["check-types.ts", "../types/dapp.d.ts"]
+  "files": [
+    "check-types.ts",
+    "../types/dapp.d.ts",
+    "../examples/starter/app.js"
+  ]
 }

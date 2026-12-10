@@ -113,20 +113,20 @@ A `publication` is `{ ref: string, at: number, verified: boolean }` (§8.6);
 
 | method | params | returns | requires | user gesture | rate limit | timeout |
 |---|---|---|---|---|---|---|
-| `files_list` | `{ prefix?, suffix?, types?, author?, visibility?, limit?, cursor? }` | `{ items: entry[], nextCursor? }` | `author: "self"`: `files:own`; otherwise `files:read` | no | §4.1 | 60 s |
-| `files_read` | `{ author?, name }` | `{ bytes: Uint8Array, type, cid, size, mtime }` | own file: `files:own`, or `files:read` when it is shared; another author's: `files:read` | no | §4.1 | 60 s |
-| `files_stat` | `{ author?, name }` | `entry` | as `read` | no | §4.1 | 60 s |
-| `files_readJson` | `{ author?, name }` | `{ value, cid }` | as `read` | no | §4.1 | 60 s |
-| `files_write` | `{ name, data, type, visibility?, ifMatch?, ifNoneMatch? }` | `entry` | `files:own` | no | §4.1 | 300 s |
-| `files_writeJson` | `{ name, value, visibility?, ifMatch?, ifNoneMatch? }` | `entry` | `files:own` | no | §4.1 | 60 s |
-| `files_delete` | `{ name }` | `{}` | `files:own` | no | §4.1 | 60 s |
-| `files_rename` | `{ from, to }` | `entry` | `files:own` | no | §4.1 | 60 s |
-| `files_copy` | `{ from: { author?, name }, to: { name }, visibility?, ifNoneMatch? }` | `entry` | `files:own`, and `files:read` when `from` is another author's | no | §4.1 | 300 s |
-| `files_setVisibility` | `{ name, visibility }` | `entry` | `files:own` | no | §4.1 | 60 s |
-| `files_setPublication` | `{ name, provider, ref }` | `entry` | `files:own` | no | §4.1 | 60 s |
-| `files_subscribe` | `{ prefix?, suffix?, types?, author? }` | `{ subscriptionId }` | as `list` | no | 60 per document | 60 s |
-| `files_unsubscribe` | `{ subscriptionId }` | `{}` | either capability | no | §4.1 | 60 s |
-| `files_getQuota` | none | §8.2 | `public` | no | §4.1 | 60 s |
+| <a id="files_list"></a>`files_list` | `{ prefix?, suffix?, types?, author?, visibility?, limit?, cursor? }` | `{ items: entry[], nextCursor? }` | `author: "self"`: `files:own`; otherwise `files:read` | no | §4.1 | 60 s |
+| <a id="files_read"></a>`files_read` | `{ author?, name }` | `{ bytes: Uint8Array, type, cid, size, mtime }` | own file: `files:own`, or `files:read` when it is shared; another author's: `files:read` | no | §4.1 | 60 s |
+| <a id="files_stat"></a>`files_stat` | `{ author?, name }` | `entry` | as `read` | no | §4.1 | 60 s |
+| <a id="files_readJson"></a>`files_readJson` | `{ author?, name }` | `{ value, cid }` | as `read` | no | §4.1 | 60 s |
+| <a id="files_write"></a>`files_write` | `{ name, data, type, visibility?, ifMatch?, ifNoneMatch? }` | `entry` | `files:own` | no | §4.1 | 300 s |
+| <a id="files_writeJson"></a>`files_writeJson` | `{ name, value, visibility?, ifMatch?, ifNoneMatch? }` | `entry` | `files:own` | no | §4.1 | 60 s |
+| <a id="files_delete"></a>`files_delete` | `{ name }` | `{}` | `files:own` | no | §4.1 | 60 s |
+| <a id="files_rename"></a>`files_rename` | `{ from, to }` | `entry` | `files:own` | no | §4.1 | 60 s |
+| <a id="files_copy"></a>`files_copy` | `{ from: { author?, name }, to: { name }, visibility?, ifNoneMatch? }` | `entry` | `files:own`, and `files:read` when `from` is another author's | no | §4.1 | 300 s |
+| <a id="files_setVisibility"></a>`files_setVisibility` | `{ name, visibility }` | `entry` | `files:own` | no | §4.1 | 60 s |
+| <a id="files_setPublication"></a>`files_setPublication` | `{ name, provider, ref }` | `entry` | `files:own` | no | §4.1 | 60 s |
+| <a id="files_subscribe"></a>`files_subscribe` | `{ prefix?, suffix?, types?, author? }` | `{ subscriptionId }` | as `list` | no | 60 per document | 60 s |
+| <a id="files_unsubscribe"></a>`files_unsubscribe` | `{ subscriptionId }` | `{}` | either capability | no | §4.1 | 60 s |
+| <a id="files_getQuota"></a>`files_getQuota` | none | §8.2 | `public` | no | §4.1 | 60 s |
 
 Method rules:
 
@@ -207,7 +207,7 @@ Method rules:
 
 | event | payload | needs |
 |---|---|---|
-| `files:changed` | `{ author, name, kind, cid, visibility, from?, publication? }` | `files:own` for an `author: "self"` subscription; `files:read` for a type-named one |
+| <a id="event-files-changed"></a>`files:changed` | `{ author, name, kind, cid, visibility, from?, publication? }` | `files:own` for an `author: "self"` subscription; `files:read` for a type-named one |
 
 `kind` is one of `created`, `modified`, `deleted`, `renamed` (`from` is the
 old name; a subscription matches when either name passes its `prefix` and

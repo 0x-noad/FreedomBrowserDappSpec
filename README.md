@@ -21,9 +21,9 @@ written against upstream Freedom v0.8.8.
 | [`types/dapp.d.ts`](types/dapp.d.ts) | page-facing TypeScript types for `window.dapp` |
 | [`surfaces/`](surfaces/README.md) | what is on each surface: one description per surface and `strings.json`, every string the dApps surfaces show |
 | [`mocks/`](mocks/NOTICE.md) | the reference implementation's pages and pictures of every surface in every state, for reference. Not covered by this repository's CC0 dedication: see its notice |
-| [`examples/`](examples/README.md) | one runnable conformance fixture per provider, with `serve.js` (one `<folder>.localhost` origin per fixture) |
-| [`AUTHORING.md`](AUTHORING.md) | the guide for dapp authors |
-| [`tools/`](tools/) | `check-schemas.py` (schema compile, compose, accept/reject cases, example manifests, the files the registry names, and the registry's wording against the provider documents), `check-types.ts` with `tsconfig.json` (strict type-check fixture), `sign-manifest.js` (sign, verify or keygen for §4.6; no dependencies), `check-surfaces.py` (the catalogue, the surface descriptions and the reference pages against each other; no dependencies) and `copy-gallery.sh` (copies the reference implementation's gallery into `mocks/`) |
+| [`examples/`](examples/README.md) | `starter/`, a minimal complete dapp to copy, and one runnable conformance fixture per provider, with `serve.js` (one `<folder>.localhost` origin per folder) |
+| [`AUTHORING.md`](AUTHORING.md) | the guide for dapp authors, and the page to start from: it lists every call a dapp can make, each linked to the row that defines it |
+| [`tools/`](tools/) | `check-schemas.py` (schema compile, compose, accept/reject cases, example manifests, the files the registry names, and the registry's wording against the provider documents), `check-types.ts` with `tsconfig.json` (strict type-check fixture, and the starter example against the types), `sign-manifest.js` (sign, verify or keygen for §4.6; no dependencies), `check-dapp.js` (for authors: checks a dapp's folder, its manifest, icon, signature and what its code uses; no dependencies), `check-authoring.py` (every method a document defines is anchored and linked from the guide, and the guide's links resolve; no dependencies), `check-surfaces.py` (the catalogue, the surface descriptions and the reference pages against each other; no dependencies) and `copy-gallery.sh` (copies the reference implementation's gallery into `mocks/`) |
 | [`LICENSE`](LICENSE) | CC0 1.0: no rights reserved |
 
 **Cloning without the gallery.** `mocks/` is most of this repository's
@@ -50,6 +50,14 @@ python3 tools/check-schemas.py .     # needs: pip install jsonschema
 
 ```bash
 python3 tools/check-surfaces.py .
+```
+
+```bash
+python3 tools/check-authoring.py .
+```
+
+```bash
+node tools/check-dapp.js --selftest
 ```
 
 ```bash

@@ -2512,7 +2512,7 @@
   },
   {
    "id": "notice.build.was",
-   "text": "Was `{reference}`",
+   "text": "Prev. build: `{reference}`",
    "surface": [
     "sheet-update",
     "sheet-update-failed",
@@ -7153,11 +7153,15 @@
    ],
    "where": [
     {
+     "test": "files-folder-link",
+     "as": "text"
+    },
+    {
      "test": "files-folder",
      "as": "text"
     }
    ],
-   "when": "the name of the folder at the end of a dApp’s folder: the private files a build left when its dApp was re-added after a signing-key change"
+   "when": "the name of the folder at the end of a dApp’s folder: the private files a build left when its dApp was re-added after a signing-key change. While the dApp is added the name is a link to its details page"
   },
   {
    "id": "files.folder.held.icon",
@@ -7947,7 +7951,7 @@
      "as": "text"
     }
    ],
-   "when": "the Author column of a dApp’s file, Swarm entry or repository, and of a dApp’s folder; who it is, is its tooltip. With the dApp’s own icon it is a link to the details page. With a grey bin (a dApp the user removed) or a grey question mark (a site that published and was never added) it is no link"
+   "when": "the Author column of a dApp’s file, Swarm entry or repository (a dApp’s folder has no Author: its name is the link); who it is, is its tooltip. With the dApp’s own icon it is a link to the details page. With a grey bin (a dApp the user removed) or a grey question mark (a site that published and was never added) it is no link"
   },
   {
    "id": "files.author.dev",
@@ -7963,9 +7967,17 @@
     {
      "test": "files-author-link",
      "as": "accessible name"
+    },
+    {
+     "test": "files-folder-link",
+     "as": "tooltip"
+    },
+    {
+     "test": "files-folder-link",
+     "as": "accessible name"
     }
    ],
-   "when": "tooltip and accessible name of the Author of a `dev:` dApp’s entry and folder (the name alone for any other added dApp)"
+   "when": "tooltip and accessible name of the Author of a `dev:` dApp’s entry, and of the name of its folder and of its previous build’s folder (the name alone for any other added dApp)"
   },
   {
    "id": "files.author.removed",
@@ -8752,7 +8764,7 @@
      "as": "text"
     }
    ],
-   "when": "a line of the Type menu, and on its button while chosen: a setting, a permission or a dApp’s standing changed"
+   "when": "a line of the Type menu, and on its button while chosen: a setting or a permission changed, or a dApp’s standing other than its being added or removed"
   },
   {
    "id": "log.type.files",
@@ -8794,7 +8806,7 @@
      "as": "text"
     }
    ],
-   "when": "a line of the Type menu, and on its button while chosen: the lines labelled with a dApp’s name: its visits, a permission it gave up, a tab of its that Freedom Agent held"
+   "when": "a line of the Type menu, and on its button while chosen: the lines labelled with a dApp’s name: its visits, its being added, re-added or removed, a permission it gave up, a tab of its that Freedom Agent held"
   },
   {
    "id": "log.who.all",
@@ -8928,7 +8940,7 @@
   },
   {
    "id": "log.line.dapp-added",
-   "text": "Added {dapp} with {permissions}",
+   "text": "Added with {permissions}",
    "surface": [
     "pane",
     "log"
@@ -8939,11 +8951,11 @@
      "as": "text"
     }
    ],
-   "when": "a line of the log: a dApp was added (dapp-added); the permissions by their ids, with commas"
+   "when": "a line of the log: a dApp was added (dapp-added); the permissions by their ids, with commas. The line is labelled with the dApp’s name, so its words do not repeat it"
   },
   {
    "id": "log.line.dapp-added.none",
-   "text": "Added {dapp} with no capability",
+   "text": "Added with no capability",
    "surface": [
     "pane",
     "log"
@@ -8954,11 +8966,11 @@
      "as": "text"
     }
    ],
-   "when": "a line of the log: a dApp was added with no permission"
+   "when": "a line of the log: a dApp was added with no permission. The line is labelled with the dApp’s name, so its words do not repeat it"
   },
   {
    "id": "log.line.dapp-added.auto",
-   "text": "Added {dapp} with {permissions}; Auto-approve on for {list}",
+   "text": "Added with {permissions}; Auto-approve on for {list}",
    "surface": [
     "pane",
     "log"
@@ -8969,11 +8981,11 @@
      "as": "text"
     }
    ],
-   "when": "a line of the log: a dApp was added with Auto-approve ticked for some permissions. Nothing in the reference raises it now"
+   "when": "a line of the log: a dApp was added with Auto-approve ticked for some permissions. Nothing in the reference raises it now. The line is labelled with the dApp’s name, so its words do not repeat it"
   },
   {
    "id": "log.line.dapp-removed.kept",
-   "text": "Removed {dapp}; its shared files were kept",
+   "text": "Removed; its shared files were kept",
    "surface": [
     "pane",
     "log"
@@ -8984,11 +8996,11 @@
      "as": "text"
     }
    ],
-   "when": "a line of the log: a dApp was removed (dapp-removed) and its shared files kept"
+   "when": "a line of the log: a dApp was removed (dapp-removed) and its shared files kept. The line is labelled with the dApp’s name, so its words do not repeat it"
   },
   {
    "id": "log.line.dapp-removed.removed",
-   "text": "Removed {dapp}; its shared files were removed too",
+   "text": "Removed; its shared files were removed too",
    "surface": [
     "pane",
     "log"
@@ -8999,11 +9011,11 @@
      "as": "text"
     }
    ],
-   "when": "a line of the log: a dApp was removed with its shared files"
+   "when": "a line of the log: a dApp was removed with its shared files. The line is labelled with the dApp’s name, so its words do not repeat it"
   },
   {
    "id": "log.line.dapp-removed.key-change",
-   "text": "Removed {dapp} after the signing-key warning; its shared files were kept",
+   "text": "Removed after the signing-key warning; its shared files were kept",
    "surface": [
     "pane",
     "log"
@@ -9014,11 +9026,11 @@
      "as": "text"
     }
    ],
-   "when": "a line of the log: a dApp was removed by the Remove dApp sheet while its signing-key warning waited unanswered, its shared files kept"
+   "when": "a line of the log: a dApp was removed by the Remove dApp sheet while its signing-key warning waited unanswered, its shared files kept. The line is labelled with the dApp’s name, so its words do not repeat it"
   },
   {
    "id": "log.line.dapp-removed.key-change.removed",
-   "text": "Removed {dapp} after the signing-key warning; its shared files were removed too",
+   "text": "Removed after the signing-key warning; its shared files were removed too",
    "surface": [
     "pane",
     "log"
@@ -9029,11 +9041,11 @@
      "as": "text"
     }
    ],
-   "when": "the same, its shared files removed with it"
+   "when": "the same, its shared files removed with it. The line is labelled with the dApp’s name, so its words do not repeat it"
   },
   {
    "id": "log.line.dapp-readded",
-   "text": "Re-added {dapp} after the signing-key warning; the previous build’s data was set aside",
+   "text": "Re-added after the signing-key warning; the previous build’s data was set aside",
    "surface": [
     "pane",
     "log"
@@ -9044,7 +9056,7 @@
      "as": "text"
     }
    ],
-   "when": "a line of the log: a dApp was re-added from Signing key changed (dapp-readded)"
+   "when": "a line of the log: a dApp was re-added from Signing key changed (dapp-readded). The line is labelled with the dApp’s name, so its words do not repeat it"
   },
   {
    "id": "log.line.capability-granted",
@@ -9618,6 +9630,36 @@
   },
   {
    "id": "log.line.files-added",
+   "text": "Added {file}",
+   "surface": [
+    "pane",
+    "log"
+   ],
+   "where": [
+    {
+     "test": "dlog-row-head",
+     "as": "text"
+    }
+   ],
+   "when": "a line of the log: the user added one file on freedom://files (files-added): its name, cut when it is long (log.file.cut). Each pick is a line of its own: these lines do not fold"
+  },
+  {
+   "id": "log.line.files-added.more",
+   "text": "Added {file} and {count} more",
+   "surface": [
+    "pane",
+    "log"
+   ],
+   "where": [
+    {
+     "test": "dlog-row-head",
+     "as": "text"
+    }
+   ],
+   "when": "a line of the log: the user added several files in one pick on freedom://files (files-added): the name of the first, cut when it is long, then how many others (“and 1 more”)"
+  },
+  {
+   "id": "log.line.files-added.count",
    "text": "Added {count} files",
    "surface": [
     "pane",
@@ -9629,7 +9671,7 @@
      "as": "text"
     }
    ],
-   "when": "a line of the log: the user added files on freedom://files (files-added): “Added 1 file”; several such lines in a row fold into “Added files (×{count})”"
+   "when": "a line of the log, kept from an earlier log: files added, recorded with no name: how many (“Added 1 file”); such lines in a row read “Added files (×{count})”"
   },
   {
    "id": "log.line.file-remarked",
@@ -10325,7 +10367,7 @@
      "as": "text"
     }
    ],
-   "when": "the label of a line about a setting, a permission or a dApp’s standing"
+   "when": "the label of a line about a setting, a permission or a dApp’s standing other than its being added or removed"
   },
   {
    "id": "log.label.files",
@@ -10417,6 +10459,21 @@
     }
    ],
    "when": "the tooltip of the name of a dApp that is no longer added (the key alone otherwise)"
+  },
+  {
+   "id": "log.file.cut",
+   "text": "{start}…",
+   "surface": [
+    "pane",
+    "log"
+   ],
+   "where": [
+    {
+     "test": "dlog-row-head",
+     "as": "text"
+    }
+   ],
+   "when": "a file’s name in a line of the log, when it is longer than 32 characters: its first 31 and “…”, the whole name in the tooltip"
   },
   {
    "id": "log.visit.when",

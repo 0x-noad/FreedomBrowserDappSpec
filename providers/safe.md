@@ -80,13 +80,13 @@ rewriting an identical value keeps it, though `mtime` moves.
 
 | method | params | returns | requires | user gesture | rate limit | timeout |
 |---|---|---|---|---|---|---|
-| `safe_get` | `{ key }` | `item & { value }`, or `null` when the key is absent | `safe:store` | no | §4.1 | 60 s |
-| `safe_set` | `{ key, value, ifMatch?, ifNoneMatch? }` | `item` | `safe:store` | no | §4.1 | 60 s |
-| `safe_delete` | `{ key }` | `{}` | `safe:store` | no | §4.1 | 60 s |
-| `safe_keys` | `{ prefix?, limit?, cursor? }` | `{ items: item[], nextCursor? }` | `safe:store` | no | §4.1 | 60 s |
-| `safe_subscribe` | `{ prefix? }` | `{ subscriptionId }` | `safe:store` | no | 60 per document | 60 s |
-| `safe_unsubscribe` | `{ subscriptionId }` | `{}` | `safe:store` | no | §4.1 | 60 s |
-| `safe_getQuota` | none | §8.2 | `public` | no | §4.1 | 60 s |
+| <a id="safe_get"></a>`safe_get` | `{ key }` | `item & { value }`, or `null` when the key is absent | `safe:store` | no | §4.1 | 60 s |
+| <a id="safe_set"></a>`safe_set` | `{ key, value, ifMatch?, ifNoneMatch? }` | `item` | `safe:store` | no | §4.1 | 60 s |
+| <a id="safe_delete"></a>`safe_delete` | `{ key }` | `{}` | `safe:store` | no | §4.1 | 60 s |
+| <a id="safe_keys"></a>`safe_keys` | `{ prefix?, limit?, cursor? }` | `{ items: item[], nextCursor? }` | `safe:store` | no | §4.1 | 60 s |
+| <a id="safe_subscribe"></a>`safe_subscribe` | `{ prefix? }` | `{ subscriptionId }` | `safe:store` | no | 60 per document | 60 s |
+| <a id="safe_unsubscribe"></a>`safe_unsubscribe` | `{ subscriptionId }` | `{}` | `safe:store` | no | §4.1 | 60 s |
+| <a id="safe_getQuota"></a>`safe_getQuota` | none | §8.2 | `public` | no | §4.1 | 60 s |
 
 Method rules:
 
@@ -119,7 +119,7 @@ budget rejects `-32005` with `data.retryAfterMs`.
 
 | event | payload | needs |
 |---|---|---|
-| `safe:changed` | `{ key, change: "set" \| "deleted", etag? }` | `safe:store` |
+| <a id="event-safe-changed"></a>`safe:changed` | `{ key, change: "set" \| "deleted", etag? }` | `safe:store` |
 
 Raised for every change to the dapp's safe that a subscription matches: by any
 tab of the dapp, the calling document included, or by the user on the details

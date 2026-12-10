@@ -730,14 +730,14 @@ a letter in a ring and its note as a tinted box with a glyph; a key over
 | `format.key` | {start}…{end} | text | a key longer than 42 characters: its first 24 and its last 12, whole in the tooltip |
 | `format.monogram` | {letter} | text | in place of the icon of a dApp that has none: the first letter of its name in upper case, “?” for no name |
 | `format.count` | {count} | text | a count as digits (the first figure of Summary) |
-| `log.line.dapp-added` | Added {dapp} with {permissions} | text | a line of the log: a dApp was added (dapp-added); the permissions by their ids, with commas |
-| `log.line.dapp-added.none` | Added {dapp} with no capability | text | a line of the log: a dApp was added with no permission |
-| `log.line.dapp-added.auto` | Added {dapp} with {permissions}; Auto-approve on for {list} | text | a line of the log: a dApp was added with Auto-approve ticked for some permissions. Nothing in the reference raises it now |
-| `log.line.dapp-removed.kept` | Removed {dapp}; its shared files were kept | text | a line of the log: a dApp was removed (dapp-removed) and its shared files kept |
-| `log.line.dapp-removed.removed` | Removed {dapp}; its shared files were removed too | text | a line of the log: a dApp was removed with its shared files |
-| `log.line.dapp-removed.key-change` | Removed {dapp} after the signing-key warning; its shared files were kept | text | a line of the log: a dApp was removed by the Remove dApp sheet while its signing-key warning waited unanswered, its shared files kept |
-| `log.line.dapp-removed.key-change.removed` | Removed {dapp} after the signing-key warning; its shared files were removed too | text | the same, its shared files removed with it |
-| `log.line.dapp-readded` | Re-added {dapp} after the signing-key warning; the previous build’s data was set aside | text | a line of the log: a dApp was re-added from Signing key changed (dapp-readded) |
+| `log.line.dapp-added` | Added with {permissions} | text | a line of the log: a dApp was added (dapp-added); the permissions by their ids, with commas. The line is labelled with the dApp’s name, so its words do not repeat it |
+| `log.line.dapp-added.none` | Added with no capability | text | a line of the log: a dApp was added with no permission. The line is labelled with the dApp’s name, so its words do not repeat it |
+| `log.line.dapp-added.auto` | Added with {permissions}; Auto-approve on for {list} | text | a line of the log: a dApp was added with Auto-approve ticked for some permissions. Nothing in the reference raises it now. The line is labelled with the dApp’s name, so its words do not repeat it |
+| `log.line.dapp-removed.kept` | Removed; its shared files were kept | text | a line of the log: a dApp was removed (dapp-removed) and its shared files kept. The line is labelled with the dApp’s name, so its words do not repeat it |
+| `log.line.dapp-removed.removed` | Removed; its shared files were removed too | text | a line of the log: a dApp was removed with its shared files. The line is labelled with the dApp’s name, so its words do not repeat it |
+| `log.line.dapp-removed.key-change` | Removed after the signing-key warning; its shared files were kept | text | a line of the log: a dApp was removed by the Remove dApp sheet while its signing-key warning waited unanswered, its shared files kept. The line is labelled with the dApp’s name, so its words do not repeat it |
+| `log.line.dapp-removed.key-change.removed` | Removed after the signing-key warning; its shared files were removed too | text | the same, its shared files removed with it. The line is labelled with the dApp’s name, so its words do not repeat it |
+| `log.line.dapp-readded` | Re-added after the signing-key warning; the previous build’s data was set aside | text | a line of the log: a dApp was re-added from Signing key changed (dapp-readded). The line is labelled with the dApp’s name, so its words do not repeat it |
 | `log.line.capability-granted` | Granted {permissions} to {dapp} | text | a line of the log: permissions were granted: a later request’s sheet, or a switch on the details page (capability-granted) |
 | `log.line.capability-revoked` | Revoked {permissions} from {dapp} | text | a line of the log: a permission was switched off on the details page (capability-revoked); or a held row was switched off on a Permissions update |
 | `log.line.capability-relinquished` | Gave up {permissions} | text | a line of the log: the dApp gave a permission up; the line is labelled with the dApp’s name (capability-relinquished) |
@@ -776,7 +776,9 @@ a letter in a ring and its note as a tinted box with a glyph; a key over
 | `log.line.files-deleted.previous-identity` | Deleted the files left by a previous identity | text | a line of the log: kept from an earlier log: Delete on the note freedom://files had for the files of a previous identity (files-deleted). The page no longer has the note, so nothing writes the line now |
 | `log.line.files-deleted` | Deleted {count} files from {dapp} | text | a line of the log: files were deleted on freedom://files: “Deleted 1 file”, with “ from {dapp}” when they were one dApp’s; several such lines in a row fold into “Deleted files (×{count})”, with “ from {dapp}” before the count in the same case. A previous build’s file has a line of its own kind (`log.line.files-deleted.previous-build`) |
 | `log.line.files-deleted.previous-build` | Deleted {count} files from {dapp} (previous build) | text | a line of the log: a file a previous build of a dApp left was deleted on freedom://files: “Deleted 1 file from {dapp} (previous build)”; several such lines in a row for one dApp fold into “Deleted files from {dapp} (previous build) (×{count})”, and never with the deletes of the dApp’s own files |
-| `log.line.files-added` | Added {count} files | text | a line of the log: the user added files on freedom://files (files-added): “Added 1 file”; several such lines in a row fold into “Added files (×{count})” |
+| `log.line.files-added` | Added {file} | text | a line of the log: the user added one file on freedom://files (files-added): its name, cut when it is long (log.file.cut). Each pick is a line of its own: these lines do not fold |
+| `log.line.files-added.more` | Added {file} and {count} more | text | a line of the log: the user added several files in one pick on freedom://files (files-added): the name of the first, cut when it is long, then how many others (“and 1 more”) |
+| `log.line.files-added.count` | Added {count} files | text | a line of the log, kept from an earlier log: files added, recorded with no name: how many (“Added 1 file”); such lines in a row read “Added files (×{count})” |
 | `log.line.file-remarked` | Marked {file} from {dapp} {mark} | text | a line of the log: kept from an earlier log: a file’s mark was changed on freedom://files (file-remarked): the file, its dApp, then `shared` or `private`; several in a row fold into “Re-marked files from {dapp} (×{count})”. The page no longer changes a mark, so nothing writes the line now |
 | `log.line.file-published` | Published {file} from {dapp} to {provider} | text | a line of the log: a file was published from freedom://publish (file-published) |
 | `log.line.file-copied` | Copied {file} from {dapp} ({mark}, {size}) | text | a line of the log: a file was copied to the clipboard on freedom://files (file-copied); its mark and size in brackets, each when known |
@@ -818,13 +820,14 @@ a letter in a ring and its note as a tinted box with a glyph; a key over
 | `log.row.closed` | ▸ | text | before the label of a line that opens (a visit, a conversation of Freedom Agent, a tab it held), while closed |
 | `log.row.open` | ▾ | text | that mark while the line is open |
 | `log.label.session` | Session | text | the label of a line about the identity |
-| `log.label.settings` | Settings | text | the label of a line about a setting, a permission or a dApp’s standing |
+| `log.label.settings` | Settings | text | the label of a line about a setting, a permission or a dApp’s standing other than its being added or removed |
 | `log.label.files` | Files | text | the label of a line about files: what was done on Freedom’s own pages, and what Freedom Agent did with shared files |
 | `log.label.safe` | Safe | text | the label of a line about a Safe: a value copied or deleted, a Safe emptied or exported |
 | `log.row.colon` | : | text | after the label |
 | `log.mark.dev` | (DEV) | text | after the name of a `dev:` dApp, wherever a line names it |
 | `log.mark.removed` | (removed) | text | after the name of a dApp that is no longer added, muted (not on the line that says it was removed) |
 | `log.mark.removed.tooltip` | {key} (removed) | tooltip | the tooltip of the name of a dApp that is no longer added (the key alone otherwise) |
+| `log.file.cut` | {start}… | text | a file’s name in a line of the log, when it is longer than 32 characters: its first 31 and “…”, the whole name in the tooltip |
 | `log.visit.when` | {start} to {end} | text | after a visit’s calls, muted: its start, then “ to now” while it is open, “ to {time}” once it ended, nothing when the visit was cut short with no end of its own (one that ended in the minute it started reads “09:30 to 09:30”). On the details page the day comes first: “today, ”, “yesterday, ” or “2 Nov, ” |
 | `log.entry.none` | no actions | text | under an open line that has no entry |
 | `log.entry.tooltip` | {provider} · {time} | tooltip | the tooltip of a call’s line: its provider’s id and when it was made, written as `format.time` gives (“2 Nov 2026 09:30”); “ to {time}” after it when calls were folded into the line |

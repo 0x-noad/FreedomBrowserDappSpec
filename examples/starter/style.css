@@ -1,0 +1,7 @@
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.5rem; }
+body[data-size="small"] textarea { font-size: 14px; }
+body[data-size="large"] textarea { font-size: 20px; }
+.row { display: flex; gap: 1rem; align-items: center; margin-top: 0.5rem; }
+.muted { color: #666; margin-left: auto; }
+button { font: inherit; padding: 0.3rem 0.9rem; }

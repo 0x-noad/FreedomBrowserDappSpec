@@ -96,21 +96,23 @@ table are upstream's; the "requires" column names the capability in this
 specification's terms.
 
 Params and returns for every row are those of upstream
-`docs/swarm-provider-api.md` ("Methods"); the "prompts" column is this
-specification's view of the shipped tier.
+`docs/swarm-provider-api.md` ("Methods"), which this document was
+written against at v0.8.8:
+<https://github.com/solardev-xyz/freedom-browser/blob/v0.8.8/docs/swarm-provider-api.md#methods>.
+The "prompts" column is this specification's view of the shipped tier.
 
 | method | params / returns | requires | prompts | user gesture | rate limit | timeout |
 |---|---|---|---|---|---|---|
-| `swarm_getCapabilities` | upstream | none | never | no | none | 60 s |
-| `swarm_readChunk`, `swarm_readData`, `swarm_readSingleOwnerChunk`, `swarm_readFeedEntry`, `swarm_listFeeds` | upstream | none | never | no | public-read budget, §4.1 | 60 s (`readData` 300 s) |
-| `swarm_requestAccess` | upstream | — | none when the key is connected; the unified sheet with the manifest's rows for a dapp with a record; else the shipped connect prompt | no | none | 60 s; 300 s when it opens the sheet (`SPEC.md` §7.11) |
-| `swarm_getUploadStatus` | upstream | connected | never | no | none | 60 s |
-| `swarm_publishData`, `swarm_publishFiles`, `swarm_publishChunk` | upstream | `swarm:publish` | per call unless always-allow | no | size limits, §4.1 | 300 s |
-| `swarm_createFeed`, `swarm_updateFeed`, `swarm_writeFeedEntry` | upstream | `swarm:feeds` | per call unless always-allow; unlock prompt if the vault is locked | no | none | 300 s |
-| `swarm_getSigningIdentity`, `swarm_writeSingleOwnerChunk` | upstream | `swarm:signing` | as feeds | no | none | 300 s |
-| `swarm_getMessagingIdentity`, `swarm_subscribe` | upstream | `swarm:messaging` | never for an added dapp (`4100 messaging_not_granted` without the row, §7); for a site without a record, as shipped, the first call grants the tier | no | 32 subscriptions per key | 300 s |
-| `swarm_sendPss`, `swarm_sendGsoc` | upstream | `swarm:messaging` | per send unless always-allow | no | 16 new GSOC topics per key per minute | 300 s |
-| `swarm_unsubscribe` | upstream | connected | never | no | none | 60 s |
+| <a id="swarm_getCapabilities"></a>`swarm_getCapabilities` | upstream | none | never | no | none | 60 s |
+| <a id="swarm_readChunk"></a>`swarm_readChunk`, <a id="swarm_readData"></a>`swarm_readData`, <a id="swarm_readSingleOwnerChunk"></a>`swarm_readSingleOwnerChunk`, <a id="swarm_readFeedEntry"></a>`swarm_readFeedEntry`, <a id="swarm_listFeeds"></a>`swarm_listFeeds` | upstream | none | never | no | public-read budget, §4.1 | 60 s (`readData` 300 s) |
+| <a id="swarm_requestAccess"></a>`swarm_requestAccess` | upstream | — | none when the key is connected; the unified sheet with the manifest's rows for a dapp with a record; else the shipped connect prompt | no | none | 60 s; 300 s when it opens the sheet (`SPEC.md` §7.11) |
+| <a id="swarm_getUploadStatus"></a>`swarm_getUploadStatus` | upstream | connected | never | no | none | 60 s |
+| <a id="swarm_publishData"></a>`swarm_publishData`, <a id="swarm_publishFiles"></a>`swarm_publishFiles`, <a id="swarm_publishChunk"></a>`swarm_publishChunk` | upstream | `swarm:publish` | per call unless always-allow | no | size limits, §4.1 | 300 s |
+| <a id="swarm_createFeed"></a>`swarm_createFeed`, <a id="swarm_updateFeed"></a>`swarm_updateFeed`, <a id="swarm_writeFeedEntry"></a>`swarm_writeFeedEntry` | upstream | `swarm:feeds` | per call unless always-allow; unlock prompt if the vault is locked | no | none | 300 s |
+| <a id="swarm_getSigningIdentity"></a>`swarm_getSigningIdentity`, <a id="swarm_writeSingleOwnerChunk"></a>`swarm_writeSingleOwnerChunk` | upstream | `swarm:signing` | as feeds | no | none | 300 s |
+| <a id="swarm_getMessagingIdentity"></a>`swarm_getMessagingIdentity`, <a id="swarm_subscribe"></a>`swarm_subscribe` | upstream | `swarm:messaging` | never for an added dapp (`4100 messaging_not_granted` without the row, §7); for a site without a record, as shipped, the first call grants the tier | no | 32 subscriptions per key | 300 s |
+| <a id="swarm_sendPss"></a>`swarm_sendPss`, <a id="swarm_sendGsoc"></a>`swarm_sendGsoc` | upstream | `swarm:messaging` | per send unless always-allow | no | 16 new GSOC topics per key per minute | 300 s |
+| <a id="swarm_unsubscribe"></a>`swarm_unsubscribe` | upstream | connected | never | no | none | 60 s |
 
 For an added dapp, every method that requires the connection or a
 capability, `swarm_requestAccess` included, shows the unlock prompt while

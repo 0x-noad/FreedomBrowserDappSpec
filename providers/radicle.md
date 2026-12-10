@@ -102,23 +102,25 @@ How the unified sheet maps to the shipped grant model:
 As shipped; see upstream for parameters, returns and errors.
 
 Params and returns for every row are those of upstream
-`docs/radicle-provider-api.md` ("Methods"); the "prompts" column is this
-specification's view of the shipped tier. Timeouts are the shipped shim's,
+`docs/radicle-provider-api.md` ("Methods"), which this document was
+written against at v0.8.8:
+<https://github.com/solardev-xyz/freedom-browser/blob/v0.8.8/docs/radicle-provider-api.md#methods>.
+The "prompts" column is this specification's view of the shipped tier. Timeouts are the shipped shim's,
 which follows the Swarm table (`SPEC.md` §7.11).
 
 | method | params / returns | requires | prompts | user gesture | rate limit | timeout |
 |---|---|---|---|---|---|---|
-| `radicle_getCapabilities` | upstream (`{ specVersion, canUseNode, reason, writes }`) | none | never | no | none | 60 s |
-| `radicle_requestAccess` | upstream | — | none when the key is connected; the unified sheet with the manifest's rows for a dapp with a record; else the shipped connect prompt | no | none | 60 s; 300 s when it opens the sheet (`SPEC.md` §7.11) |
-| `radicle_disconnect` | upstream | connected | never | no | none | 60 s |
-| `radicle_getNodeStatus` | upstream (`nid` only once signing is granted) | connected | never | no | none | 60 s |
-| `radicle_listSeededRepos` | upstream (node-global list) | connected | never | no | none | 60 s |
-| `radicle_getSeedStatus` | upstream (replication snapshot) | connected | never | no | none | 60 s |
-| `radicle_seed` | upstream (resolves at once; progress via `seedStatus`) | `radicle:node` | per repo unless always-allow | no | host-set write budget, §4.1 | 300 s |
-| `radicle_unseed` | upstream (cancels a fetch in flight) | `radicle:node` | per repo unless always-allow; **always** for a repo this dapp did not seed | no | host-set write budget, §4.1 | 300 s |
-| `radicle_sync` | upstream | `radicle:node` | never; seeded repos only (`not_seeded`) | no | host-set write budget, §4.1 | 60 s |
-| `radicle_getIdentity` | upstream (`{ did, nid, alias }`) | `radicle:signing` | never for an added dapp (`4100` without the row, §7); for a site without a record, as shipped, the first call may prompt | no | none | 300 s |
-| `radicle_createIssue`, `radicle_commentIssue`, `radicle_editIssueState`, `radicle_commentPatch` | upstream (announce before returning; irrevocable once gossiped) | `radicle:signing` | per write unless always-allow | no | host-set write budget, §4.1 | 300 s |
+| <a id="radicle_getCapabilities"></a>`radicle_getCapabilities` | upstream (`{ specVersion, canUseNode, reason, writes }`) | none | never | no | none | 60 s |
+| <a id="radicle_requestAccess"></a>`radicle_requestAccess` | upstream | — | none when the key is connected; the unified sheet with the manifest's rows for a dapp with a record; else the shipped connect prompt | no | none | 60 s; 300 s when it opens the sheet (`SPEC.md` §7.11) |
+| <a id="radicle_disconnect"></a>`radicle_disconnect` | upstream | connected | never | no | none | 60 s |
+| <a id="radicle_getNodeStatus"></a>`radicle_getNodeStatus` | upstream (`nid` only once signing is granted) | connected | never | no | none | 60 s |
+| <a id="radicle_listSeededRepos"></a>`radicle_listSeededRepos` | upstream (node-global list) | connected | never | no | none | 60 s |
+| <a id="radicle_getSeedStatus"></a>`radicle_getSeedStatus` | upstream (replication snapshot) | connected | never | no | none | 60 s |
+| <a id="radicle_seed"></a>`radicle_seed` | upstream (resolves at once; progress via `seedStatus`) | `radicle:node` | per repo unless always-allow | no | host-set write budget, §4.1 | 300 s |
+| <a id="radicle_unseed"></a>`radicle_unseed` | upstream (cancels a fetch in flight) | `radicle:node` | per repo unless always-allow; **always** for a repo this dapp did not seed | no | host-set write budget, §4.1 | 300 s |
+| <a id="radicle_sync"></a>`radicle_sync` | upstream | `radicle:node` | never; seeded repos only (`not_seeded`) | no | host-set write budget, §4.1 | 60 s |
+| <a id="radicle_getIdentity"></a>`radicle_getIdentity` | upstream (`{ did, nid, alias }`) | `radicle:signing` | never for an added dapp (`4100` without the row, §7); for a site without a record, as shipped, the first call may prompt | no | none | 300 s |
+| <a id="radicle_createIssue"></a>`radicle_createIssue`, <a id="radicle_commentIssue"></a>`radicle_commentIssue`, <a id="radicle_editIssueState"></a>`radicle_editIssueState`, <a id="radicle_commentPatch"></a>`radicle_commentPatch` | upstream (announce before returning; irrevocable once gossiped) | `radicle:signing` | per write unless always-allow | no | host-set write budget, §4.1 | 300 s |
 
 For an added dapp, every method but `radicle_getCapabilities` shows the
 unlock prompt while the identity vault is sealed (§2) and rejects `4100

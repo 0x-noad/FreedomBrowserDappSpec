@@ -990,7 +990,7 @@ in. The host MUST record at least:
 | pausing | a dapp or a capability paused or resumed |
 | updates | an update notice raised; approved, with the old and new version, any capability added and the release note shown on the notice (§5.3), kept as author text; declined; a manifest found missing or invalid (§5.6) |
 | signing | a signing-key warning raised, with its kind; the dapp re-added or removed after it; a rotation accepted (§5.7) |
-| storage | an allowance changed, and whether through the storage prompt; the pool cap changed; safe values, a held store or files deleted or exported by the user, and a safe value copied to the clipboard from the details page (never naming a safe key); files added, copied to Shared, copied out or published (where a provider offers the verb, §10.5 slot 2) by the user in `freedom://files`, and a node entry deleted there (§10.5 slot 1; also one a dapp put on the node: it is this change and not a provider control). Files added and files deleted fold by action; a copy to Shared and a node entry's delete are each an entry of their own, naming the folder the copy came from ("from {dapp}", "from {dapp} (previous build)", "from Swarm") or the node; the delete of a file held from a previous build names it the same way and folds with its own kind alone |
+| storage | an allowance changed, and whether through the storage prompt; the pool cap changed; safe values, a held store or files deleted or exported by the user, and a safe value copied to the clipboard from the details page (never naming a safe key); files added, copied to Shared, copied out or published (where a provider offers the verb, §10.5 slot 2) by the user in `freedom://files`, and a node entry deleted there (§10.5 slot 1; also one a dapp put on the node: it is this change and not a provider control). Files deleted fold by action; the files added in one pick are one entry of their own, which names the first of them and says how many they were; a copy to Shared and a node entry's delete are each an entry of their own, naming the folder the copy came from ("from {dapp}", "from {dapp} (previous build)", "from Swarm") or the node; the delete of a file held from a previous build names it the same way and folds with its own kind alone |
 | provider controls | a control the user used in a provider's section of a details page (a Radicle unseed), and a wallet disconnect there |
 | development | the developer setting turned on or off; development data wiped |
 | the log | the whole log cleared (the first entry of the store that follows) |
@@ -1088,18 +1088,20 @@ provider's service. An unknown method rejects `4200`.
 
 ### 7.4 Core methods
 
-All core methods are `public` tier.
+All core methods are `public` tier: none needs a grant (§6.2).
+`dapp_requestCapabilities` is the one a dapp's state can refuse, as §5.7,
+§6.4, §6.6 and §6.11 say.
 
 | Method | Params | Returns |
 |---|---|---|
-| `dapp_requestCapabilities` | `{ capabilities: [{ id, scope? }] }` | the grant, as `dapp_getCapabilities` (§6.4) |
-| `dapp_getCapabilities` | none | `{ enabled, capabilities: [{ id, scope?, tier, alwaysAllow, enabled }] }` for this dapp |
-| `dapp_getProviders` | none | `{ specVersion, host, providers: [{ id, experimental, version, methods, limits?, status?, reason? }] }`. `id`, `experimental` (§12.3), `version`, `methods` and `limits` are facts of the host build and always present; `status` (`"available"` or `"unavailable"`) and `reason` are present only for an added dapp, since whether a provider is enabled or its node is up is the user's state (§6.2); a site without a record gets neither |
-| `dapp_relinquish` | `{ capabilities?: string[] }` | `{}` after dropping the named (or all) grants (§6.10) |
-| `dapp_getManifest` | none | `{ version, reference, signed, pending?, updatePending, pendingVersion? }`: for an added dapp, the record the host holds, even while the new build's manifest is missing or invalid (§5.6); `pending` is `"update"` (§5.3), `"missing"` or `"invalid"` (§5.6) or `"key-change"` (§5.7) while that notice is unanswered and absent otherwise, so a blocked dapp can say why; `updatePending` is `pending === "update"`, kept from the first shape. For a site that is not added, the fetched manifest's `version`, the `reference` resolved for this load (`""` when unknown, §5.1), `signed`, no `pending` and `updatePending: false`; `4100 no_manifest` for a site without a record and without a valid manifest |
-| `dapp_cancelJob` | `{ jobId }` | `{}`; cancels a job this dapp started (§7.10) |
-| `dapp_getIdentityState` | none | `{ exists, locked, sealed }` (§6.11) for an added dapp; `sealed` implies `locked`. For a site that is not added, `{ exists: true, locked: false, sealed: false }`: whether the user has an identity, and whether it is open, is the user's state (§6.2) |
-| `dapp_fetch` | `{ url }` | `{ status, headers, bytes }`; `web3://` origins only (§7.14) |
+| <a id="dapp_requestCapabilities"></a>`dapp_requestCapabilities` | `{ capabilities: [{ id, scope? }] }` | the grant, as `dapp_getCapabilities` (§6.4) |
+| <a id="dapp_getCapabilities"></a>`dapp_getCapabilities` | none | `{ enabled, capabilities: [{ id, scope?, tier, alwaysAllow, enabled }] }` for this dapp; `{ enabled: true, capabilities: [] }` for a site that is not added |
+| <a id="dapp_getProviders"></a>`dapp_getProviders` | none | `{ specVersion, host, providers: [{ id, experimental, version, methods, limits?, status?, reason? }] }`. `id`, `experimental` (§12.3), `version`, `methods` and `limits` are facts of the host build and always present; `status` (`"available"` or `"unavailable"`) and `reason` are present only for an added dapp, since whether a provider is enabled or its node is up is the user's state (§6.2); a site without a record gets neither |
+| <a id="dapp_relinquish"></a>`dapp_relinquish` | `{ capabilities?: string[] }` | `{}` after dropping the named (or all) grants (§6.10) |
+| <a id="dapp_getManifest"></a>`dapp_getManifest` | none | `{ version, reference, signed, pending?, updatePending, pendingVersion? }`: for an added dapp, the record the host holds, even while the new build's manifest is missing or invalid (§5.6); `pending` is `"update"` (§5.3), `"missing"` or `"invalid"` (§5.6) or `"key-change"` (§5.7) while that notice is unanswered and absent otherwise, so a blocked dapp can say why; `updatePending` is `pending === "update"`, kept from the first shape. For a site that is not added, the fetched manifest's `version`, the `reference` resolved for this load (`""` when unknown, §5.1), `signed`, no `pending` and `updatePending: false`; `4100 no_manifest` for a site without a record and without a valid manifest |
+| <a id="dapp_cancelJob"></a>`dapp_cancelJob` | `{ jobId }` | `{}`; cancels a job this dapp started (§7.10) |
+| <a id="dapp_getIdentityState"></a>`dapp_getIdentityState` | none | `{ exists, locked, sealed }` (§6.11) for an added dapp; `sealed` implies `locked`. For a site that is not added, `{ exists: true, locked: false, sealed: false }`: whether the user has an identity, and whether it is open, is the user's state (§6.2) |
+| <a id="dapp_fetch"></a>`dapp_fetch` | `{ url }` | `{ status, headers, bytes }`; `web3://` origins only (§7.14) |
 
 There is no connect, disconnect or session method (§7.6).
 
@@ -1110,12 +1112,12 @@ EIP-1193 and `window.swarm`. Core events:
 
 | Event | Payload | When |
 |---|---|---|
-| `capabilitiesChanged` | the new `dapp_getCapabilities` result | grant, revoke, pause, resume, relinquish |
-| `updatePending` | `{ fromVersion, toVersion }` | an update notice was raised (§5.4) |
-| `updateApplied` | `{ version }` | the user approved an update |
-| `providersChanged` | the new `dapp_getProviders` result | a provider became available or unavailable; sent to added dapps only (§7.4) |
-| `identityChanged` | `{ exists, locked, sealed }` | the identity vault was created, deleted, unsealed, locked or unlocked (§6.11); sent to added dapps only |
-| `job:progress`, `job:done`, `job:failed` | `{ jobId, provider, … }` | §7.10 (no v1 provider emits them) |
+| <a id="event-capabilitiesChanged"></a>`capabilitiesChanged` | the new `dapp_getCapabilities` result | grant, revoke, pause, resume, relinquish |
+| <a id="event-updatePending"></a>`updatePending` | `{ fromVersion, toVersion }` | an update notice was raised (§5.4) |
+| <a id="event-updateApplied"></a>`updateApplied` | `{ version }` | the user approved an update |
+| <a id="event-providersChanged"></a>`providersChanged` | the new `dapp_getProviders` result | a provider became available or unavailable; sent to added dapps only (§7.4) |
+| <a id="event-identityChanged"></a>`identityChanged` | `{ exists, locked, sealed }` | the identity vault was created, deleted, unsealed, locked or unlocked (§6.11); sent to added dapps only |
+| <a id="event-job-progress"></a>`job:progress`, <a id="event-job-done"></a>`job:done`, <a id="event-job-failed"></a>`job:failed` | `{ jobId, provider, … }` | §7.10 (no v1 provider emits them) |
 
 Provider events are namespaced `<provider>:<event>` (for example
 `files:changed`) and defined in the provider documents. There are no `connect`
@@ -1554,13 +1556,15 @@ collapsed one.
      colour (§10.1): one row per visit, with the visit's start and end
      and its number of calls, which expands to that visit's entries (the
      same rows as on the dapp's details page, §10.4, here oldest first as
-     the log is); a capability the dapp gave up; and one expandable row
+     the log is); the dapp added, re-added after a key change, or
+     removed; a capability the dapp gave up; and one expandable row
      per stretch Freedom Agent held a tab of it, holding each prompt
      answered there;
-   - **changes**, one row per change entry: labelled **Settings**, in
-     beige, for a setting, a permission or a dapp's standing, the Agent's
-     two switches among them; and labelled **Files** or **Safe** for
-     what the user did to stored data from the host's own pages;
+   - **changes**, one row per other change entry: labelled
+     **Settings**, in beige, for a setting, a permission or any other
+     change to a dapp's standing, the Agent's two switches among them;
+     and labelled **Files** or **Safe** for what the user did to stored
+     data from the host's own pages;
    - **Freedom Agent's use of shared files**, labelled **Files**: one
      expandable row per conversation, holding the shared files it
      listed, read and added;
@@ -1706,9 +1710,10 @@ second step in. Every folder is closed each time the page opens, and the
 host keeps no record of which were open. An open folder with nothing in
 it shows one line ("No files yet" under Shared, "Empty" under a node that
 runs). A folder's row shows its icon
-and name, for a dapp's folder and a previous-build folder the dapp in the
-Author column, and for Shared, a dapp's folder and a previous-build folder
-the total size of what is in it; it has no Location, no date and no menu.
+and name and, for Shared, a dapp's folder and a previous-build folder,
+the total size of what is in it; it has no Author, no Location, no date
+and no menu. The name of a dapp's folder, and of its previous-build
+folder, is a link to that dapp's details page while the dapp is added.
 The icons: Shared is a plain filled folder; a provider's folder is a
 filled folder in the provider's colour with the provider's icon (§12.2)
 over its lower right corner; a dapp's folder is a filled folder with a

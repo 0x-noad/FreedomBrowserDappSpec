@@ -97,7 +97,7 @@ for name, doc in cases_bad.items():
 print("FAILURES:", fails)
 
 # Example manifests must validate too.
-for ex in ["safe", "files", "swarm", "radicle"]:
+for ex in ["starter", "safe", "files", "swarm", "radicle"]:
     doc = json.loads((root / "examples" / ex / "freedom-manifest.json").read_text())
     errs = list(v.iter_errors(doc))
     print(("OK  " if not errs else "FAIL") + f" example manifest: {ex}" + ("" if not errs else "  -> " + "; ".join(e.message[:90] for e in errs)))
@@ -174,4 +174,18 @@ for w in wording: print("FAIL wording: " + w)
 if not wording:
     print(f"OK   registry wording matches the provider documents ({len(registry['prompts'])} prompts, {len(caps)} capabilities)")
 fails += len(wording)
+# tools/check-dapp.js has a validator of its own, so that an author needs
+# nothing but Node: it must give the verdict of the schema on every case.
+import shutil, subprocess, tempfile
+if shutil.which("node"):
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump({"ok": cases_ok, "bad": cases_bad}, f)
+    r = subprocess.run(["node", str(root / "tools" / "check-dapp.js"), "--cases", f.name], capture_output=True, text=True)
+    Path(f.name).unlink()
+    diff = [l for l in (r.stdout + r.stderr).splitlines() if l.strip()]
+    for l in diff: print("FAIL tools/check-dapp.js " + l)
+    if not diff: print(f"OK   tools/check-dapp.js agrees with the schema on {len(cases_ok) + len(cases_bad)} cases")
+    fails += len(diff)
+else:
+    print("SKIP tools/check-dapp.js against the cases: node is not installed")
 print("FAILURES (incl. examples, registry files, wording):", fails)

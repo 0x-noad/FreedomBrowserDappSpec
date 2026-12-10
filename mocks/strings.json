@@ -3322,7 +3322,7 @@
     },
     {
       "id": "notice.build.was",
-      "text": "Was `{reference}`",
+      "text": "Prev. build: `{reference}`",
       "surface": [
         "sheet-update"
       ],
@@ -4095,6 +4095,7 @@
       "states": [
         "sheet-remove/choices",
         "sheet-remove/choices-ticked",
+        "sheet-remove/previous-build",
         "sheet-remove/previous-identity"
       ]
     },
@@ -9631,11 +9632,11 @@
       ],
       "where": [
         {
-          "test": "files-folder",
+          "test": "files-folder-link",
           "as": "text"
         }
       ],
-      "when": "the name of the folder at the end of a dApp’s folder: the private files a build left when its dApp was re-added after a signing-key change",
+      "when": "the name of the folder at the end of a dApp’s folder: the private files a build left when its dApp was re-added after a signing-key change. While the dApp is added the name is a link to its details page",
       "source": "src/renderer/pages/scripts/files-view.js",
       "states": [
         "files/held-folder",
@@ -10708,25 +10709,25 @@
       ],
       "where": [
         {
-          "test": "files-author-link",
+          "test": "files-author-cell",
           "as": "text"
         },
         {
-          "test": "files-author-cell",
+          "test": "files-author-link",
           "as": "text"
         }
       ],
-      "when": "the Author column of a dApp’s file, Swarm entry or repository, and of a dApp’s folder; who it is, is its tooltip. With the dApp’s own icon it is a link to the details page. With a grey bin (a dApp the user removed) or a grey question mark (a site that published and was never added) it is no link",
+      "when": "the Author column of a dApp’s file, Swarm entry or repository (a dApp’s folder has no Author: its name is the link); who it is, is its tooltip. With the dApp’s own icon it is a link to the details page. With a grey bin (a dApp the user removed) or a grey question mark (a site that published and was never added) it is no link",
       "source": "src/renderer/pages/scripts/files-view.js",
       "states": [
-        "files/folders",
         "files/folders-open",
-        "files/filter-open",
-        "files/filtered",
         "files/search-results",
-        "files/sorted"
+        "files/sorted",
+        "files/menu-shared-file",
+        "files/menu-shared-published",
+        "files/menu-swarm-folder"
       ],
-      "statesMore": 12
+      "statesMore": 10
     },
     {
       "id": "files.author.dev",
@@ -10742,9 +10743,17 @@
         {
           "test": "files-author-link",
           "as": "accessible name"
+        },
+        {
+          "test": "files-folder-link",
+          "as": "tooltip"
+        },
+        {
+          "test": "files-folder-link",
+          "as": "accessible name"
         }
       ],
-      "when": "tooltip and accessible name of the Author of a `dev:` dApp’s entry and folder (the name alone for any other added dApp)",
+      "when": "tooltip and accessible name of the Author of a `dev:` dApp’s entry, and of the name of its folder and of its previous build’s folder (the name alone for any other added dApp)",
       "source": "src/renderer/pages/scripts/files-view.js",
       "states": [
         "files/dev-pool"
@@ -11798,7 +11807,7 @@
           "as": "text"
         }
       ],
-      "when": "a line of the Type menu, and on its button while chosen: a setting, a permission or a dApp’s standing changed",
+      "when": "a line of the Type menu, and on its button while chosen: a setting or a permission changed, or a dApp’s standing other than its being added or removed",
       "source": "src/renderer/pages/scripts/dapps.js",
       "states": [
         "log/type-open",
@@ -11853,7 +11862,7 @@
           "as": "text"
         }
       ],
-      "when": "a line of the Type menu, and on its button while chosen: the lines labelled with a dApp’s name: its visits, a permission it gave up, a tab of its that Freedom Agent held",
+      "when": "a line of the Type menu, and on its button while chosen: the lines labelled with a dApp’s name: its visits, its being added, re-added or removed, a permission it gave up, a tab of its that Freedom Agent held",
       "source": "src/renderer/pages/scripts/dapps.js",
       "states": [
         "log/type-open"
@@ -12049,7 +12058,7 @@
     },
     {
       "id": "log.line.dapp-added",
-      "text": "Added {dapp} with {permissions}",
+      "text": "Added with {permissions}",
       "surface": [
         "pane",
         "log"
@@ -12060,7 +12069,7 @@
           "as": "text"
         }
       ],
-      "when": "a line of the log: a dApp was added (dapp-added); the permissions by their ids, with commas",
+      "when": "a line of the log: a dApp was added (dapp-added); the permissions by their ids, with commas. The line is labelled with the dApp’s name, so its words do not repeat it",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": [
         "pane/banner-connected",
@@ -12074,7 +12083,7 @@
     },
     {
       "id": "log.line.dapp-added.none",
-      "text": "Added {dapp} with no capability",
+      "text": "Added with no capability",
       "surface": [
         "pane",
         "log",
@@ -12086,13 +12095,13 @@
           "as": "text"
         }
       ],
-      "when": "a line of the log: a dApp was added with no permission",
+      "when": "a line of the log: a dApp was added with no permission. The line is labelled with the dApp’s name, so its words do not repeat it",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": []
     },
     {
       "id": "log.line.dapp-added.auto",
-      "text": "Added {dapp} with {permissions}; Auto-approve on for {list}",
+      "text": "Added with {permissions}; Auto-approve on for {list}",
       "surface": [
         "pane",
         "log",
@@ -12104,13 +12113,13 @@
           "as": "text"
         }
       ],
-      "when": "a line of the log: a dApp was added with Auto-approve ticked for some permissions",
+      "when": "a line of the log: a dApp was added with Auto-approve ticked for some permissions. The line is labelled with the dApp’s name, so its words do not repeat it",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": []
     },
     {
       "id": "log.line.dapp-removed.kept",
-      "text": "Removed {dapp}; its shared files were kept",
+      "text": "Removed; its shared files were kept",
       "surface": [
         "log"
       ],
@@ -12120,7 +12129,7 @@
           "as": "text"
         }
       ],
-      "when": "a line of the log: a dApp was removed (dapp-removed) and its shared files kept",
+      "when": "a line of the log: a dApp was removed (dapp-removed) and its shared files kept. The line is labelled with the dApp’s name, so its words do not repeat it",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": [
         "log/changes"
@@ -12128,7 +12137,7 @@
     },
     {
       "id": "log.line.dapp-removed.removed",
-      "text": "Removed {dapp}; its shared files were removed too",
+      "text": "Removed; its shared files were removed too",
       "surface": [
         "pane",
         "log",
@@ -12140,13 +12149,13 @@
           "as": "text"
         }
       ],
-      "when": "a line of the log: a dApp was removed with its shared files",
+      "when": "a line of the log: a dApp was removed with its shared files. The line is labelled with the dApp’s name, so its words do not repeat it",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": []
     },
     {
       "id": "log.line.dapp-removed.key-change",
-      "text": "Removed {dapp} after the signing-key warning; its shared files were kept",
+      "text": "Removed after the signing-key warning; its shared files were kept",
       "surface": [
         "pane",
         "log",
@@ -12158,13 +12167,13 @@
           "as": "text"
         }
       ],
-      "when": "a line of the log: a dApp was removed while its signing-key warning waited (the Remove dApp sheet that Remove… on Signing key changed raises), its shared files kept",
+      "when": "a line of the log: a dApp was removed while its signing-key warning waited (the Remove dApp sheet that Remove… on Signing key changed raises), its shared files kept. The line is labelled with the dApp’s name, so its words do not repeat it",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": []
     },
     {
       "id": "log.line.dapp-removed.key-change.removed",
-      "text": "Removed {dapp} after the signing-key warning; its shared files were removed too",
+      "text": "Removed after the signing-key warning; its shared files were removed too",
       "surface": [
         "pane",
         "log",
@@ -12176,13 +12185,13 @@
           "as": "text"
         }
       ],
-      "when": "a line of the log: the same, its shared files removed with it",
+      "when": "a line of the log: the same, its shared files removed with it. The line is labelled with the dApp’s name, so its words do not repeat it",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": []
     },
     {
       "id": "log.line.dapp-readded",
-      "text": "Re-added {dapp} after the signing-key warning; the previous build’s data was set aside",
+      "text": "Re-added after the signing-key warning; the previous build’s data was set aside",
       "surface": [
         "log"
       ],
@@ -12192,7 +12201,7 @@
           "as": "text"
         }
       ],
-      "when": "a line of the log: a dApp was re-added from Signing key changed (dapp-readded)",
+      "when": "a line of the log: a dApp was re-added from Signing key changed (dapp-readded). The line is labelled with the dApp’s name, so its words do not repeat it",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": [
         "log/previous-build-delete"
@@ -12932,7 +12941,25 @@
     },
     {
       "id": "log.line.files-added",
-      "text": "Added {count} files",
+      "text": "Added {file}",
+      "surface": [
+        "pane",
+        "log",
+        "details"
+      ],
+      "where": [
+        {
+          "test": "dlog-row-head",
+          "as": "text"
+        }
+      ],
+      "when": "a line of the log: the user added one file on freedom://files (files-added): its name, cut when it is long (log.file.cut). Each pick is a line of its own: these lines do not fold",
+      "source": "src/renderer/pages/scripts/dapp-log-view.js",
+      "states": []
+    },
+    {
+      "id": "log.line.files-added.more",
+      "text": "Added {file} and {count} more",
       "surface": [
         "log"
       ],
@@ -12942,7 +12969,7 @@
           "as": "text"
         }
       ],
-      "when": "a line of the log: the user added files on freedom://files (files-added): “Added 1 file”; several such lines in a row fold into “Added files (×{count})”",
+      "when": "a line of the log: the user added several files in one pick on freedom://files (files-added): the name of the first, cut when it is long, then how many others (“and 1 more”)",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": [
         "log/sessions",
@@ -12953,6 +12980,24 @@
         "log/who-open"
       ],
       "statesMore": 1
+    },
+    {
+      "id": "log.line.files-added.count",
+      "text": "Added {count} files",
+      "surface": [
+        "pane",
+        "log",
+        "details"
+      ],
+      "where": [
+        {
+          "test": "dlog-row-head",
+          "as": "text"
+        }
+      ],
+      "when": "a line of the log: kept from an earlier log: files added, recorded with no name: how many (“Added 1 file”); such lines in a row read “Added files (×{count})”",
+      "source": "src/renderer/pages/scripts/dapp-log-view.js",
+      "states": []
     },
     {
       "id": "log.line.file-remarked",
@@ -13945,17 +13990,17 @@
           "as": "text"
         }
       ],
-      "when": "the label of a line about a setting, a permission or a dApp’s standing",
+      "when": "the label of a line about a setting, a permission or a dApp’s standing other than its being added or removed",
       "source": "src/renderer/pages/scripts/dapp-log-view.js",
       "states": [
-        "pane/banner-connected",
         "pane/banner-paused",
         "pane/banner-agent",
         "pane/banner-provider-unavailable",
         "pane/banner-update-waiting",
-        "pane/banner-key-change"
+        "pane/banner-key-change",
+        "pane/banner-error-reading"
       ],
-      "statesMore": 20
+      "statesMore": 17
     },
     {
       "id": "log.label.files",
@@ -14086,6 +14131,24 @@
       "states": [
         "log/changes"
       ]
+    },
+    {
+      "id": "log.file.cut",
+      "text": "{start}…",
+      "surface": [
+        "pane",
+        "log",
+        "details"
+      ],
+      "where": [
+        {
+          "test": "dlog-row-head",
+          "as": "text"
+        }
+      ],
+      "when": "a file’s name in a line of the log, when it is longer than 32 characters: its first 31 and “…”, the whole name in the tooltip",
+      "source": "src/renderer/pages/scripts/dapp-log-view.js",
+      "states": []
     },
     {
       "id": "log.visit.when",
@@ -15249,7 +15312,7 @@
         "sheet-consent/first-note-dismissed",
         "sheet-consent/first-note-dismissed-whole"
       ],
-      "statesMore": 27
+      "statesMore": 28
     },
     {
       "id": "capability.safe:store.consent",

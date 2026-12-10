@@ -1,0 +1,15 @@
+{
+  "schema": "freedom-manifest/2",
+  "name": "Starter notes",
+  "description": "A minimal complete dapp to copy: one note in a file, one setting in the safe.",
+  "icon": "./icon.png",
+  "version": "1.0.0",
+  "capabilities": {
+    "safe": {
+      "store": { "why": "Remembers your text size on this device." }
+    },
+    "files": {
+      "own": { "why": "Stores your note as a file you can see in Freedom." }
+    }
+  }
+}

@@ -34,6 +34,6 @@
 {"session":"1793783929000-000000","id":"ei","time":1793785004000,"type":"session","event":"locked","by":"host","reason":"idle","idleMs":900000}
 {"session":"1793783929000-000000","id":"ej","time":1793785049000,"type":"session","event":"unlocked","by":"user"}
 {"session":"1793783929000-000000","id":"ek","time":1793785109000,"type":"change","event":"safe-copied","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"detail":{"kind":"json","size":1904}}
-{"session":"1793783929000-000000","id":"el","time":1793785149000,"type":"change","event":"files-added","by":"user","detail":{"files":1,"bytes":1480}}
+{"session":"1793783929000-000000","id":"el","time":1793785149000,"type":"change","event":"files-added","by":"user","detail":{"files":3,"bytes":3698,"name":"allotment-rota-for-the-spring-season.txt"}}
 {"session":"1793783929000-000000","id":"em","time":1793785169000,"type":"change","event":"file-copied-to-shared","by":"user","dapp":{"key":"fieldnotes.eth","name":"Field Notes","version":"1.5.0"},"detail":{"name":"may.md","size":900,"from":"private"}}
 {"session":"1793783929000-000000","id":"en","time":1793785189000,"type":"change","event":"node-entry-deleted","by":"user","detail":{"provider":"swarm","name":"allotment-poster.pdf"}}

@@ -1,13 +1,21 @@
 # Example dapps
 
-One minimal static dapp per provider. Each is a conformance fixture for its
-provider document's §11 checklist: open it in Freedom, press **Add** on the
+`starter/` is the one to copy: a minimal complete dapp, some 270 lines,
+with one note in a private file, one setting in the safe, and a line for
+every state a dapp can be in (`AUTHORING.md` §1.2 walks through it). It
+passes `node tools/check-dapp.js examples/starter`, and `tools/tsconfig.json`
+type-checks it against `types/dapp.d.ts`.
+
+The other four are one minimal static dapp per provider. Each is a
+conformance fixture for its provider document's §11 checklist: open it in
+Freedom, press **Add** on the
 consent sheet, press **Run**, and read the table. Rows marked *manual* need
 the user to look at the dApps pane, the details page or `freedom://files`;
 the page cannot see those.
 
 | Folder | Exercises | Needs |
 |---|---|---|
+| `starter/` | what a dapp does first and most: discovery, the consent sheet, a file, a safe value, events, errors as states | nothing beyond Freedom |
 | `safe/` | every `safe_*` method: JSON and byte values, conditional writes, key rules, the three quota errors, listing and paging | nothing beyond Freedom |
 | `files/` | every `files_*` method: the shared and private marks, type-named queries, conditional writes, quota and type errors, change events, relinquish | nothing beyond Freedom |
 | `swarm/` | the four Swarm rows on the unified sheet, publish, feeds, the publication record written on a stored file | a running Bee node with a usable postage batch |
@@ -18,7 +26,8 @@ served from any dapp scheme unchanged:
 
 - **Development realm** (fastest): turn on the developer setting in the
   dApps pane's Developer settings section, run `node examples/serve.js`
-  (port 8767 by default) and open `http://safe.localhost:8767/`,
+  (port 8767 by default) and open `http://starter.localhost:8767/`,
+  `http://safe.localhost:8767/`,
   `http://files.localhost:8767/`, `http://swarm.localhost:8767/` or
   `http://radicle.localhost:8767/`. The
   server maps each `<folder>.localhost` host to `examples/<folder>/`, so
@@ -38,7 +47,10 @@ served from any dapp scheme unchanged:
   `ipfs://<cid>/`.
 
 Each manifest validates against `schemas/freedom-manifest-2.schema.json`
-(`python3 tools/check-schemas.py .` also checks these four files). The
+(`python3 tools/check-schemas.py .` also checks these five files). The
+fixtures ask, on purpose, for a capability their manifest does not
+declare, to see it refused: `tools/check-dapp.js` reports that as the
+failure it would be in a dapp of your own. The
 icons are 32 × 32 PNGs well under the 16 KiB cap.
 
 The pages use `window.dapp` as `types/dapp.d.ts` declares it. Until a host
