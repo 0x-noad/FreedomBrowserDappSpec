@@ -31,6 +31,8 @@ const quotaLine = /** @type {HTMLElement} */ (document.getElementById('quota'));
 let noteCid = '';
 /** The note's text as last read or written here: the box differs while the user has unsaved typing. */
 let noteText = '';
+/** The note was deleted in Freedom while its text was on this page. */
+let noteGone = false;
 /** Whether this page listens for changes to its own files. */
 let subscribed = false;
 /** A save is on its way: its own change event is not news. */
@@ -68,6 +70,19 @@ function explain(err) {
   if (code === 4900) return 'Storage is not available right now.';
   if (code === -32005) return 'Too many calls just now. Wait a moment.';
   return `Something went wrong${message ? `: ${message}` : ''}.`;
+}
+
+/** A number of bytes as Freedom writes one: "0 B", "3.4 KB", "1 GB". @param {number} bytes */
+function size(bytes) {
+  const units = ['B', 'KB', 'MB', 'GB'];
+  let n = bytes;
+  let unit = 0;
+  while (n >= 1024 && unit < units.length - 1) {
+    n /= 1024;
+    unit += 1;
+  }
+  const shown = unit && n < 10 ? Math.round(n * 10) / 10 : Math.round(n);
+  return `${shown} ${units[unit]}`;
 }
 
 let deciding = false;
@@ -156,6 +171,7 @@ async function load(hasSafe) {
   // After a browser launch the first call here shows Freedom's unlock prompt.
   try {
     const { cid } = await dapp.files.stat({ name: NOTE });
+    noteGone = false;
     if (cid !== noteCid) {
       if (noteBox.value !== noteText) {
         // Unsaved typing is never replaced. The old CID stays, so Save answers 4409.
@@ -168,8 +184,12 @@ async function load(hasSafe) {
     }
   } catch (err) {
     if (reasonOf(err) !== 'not_found') throw err;
-    noteCid = ''; // no note yet, or the user deleted it: the next save creates it
+    // No note yet, or the user deleted it in Freedom: the next save creates it.
+    if (noteCid) noteGone = true;
+    noteCid = '';
     noteText = '';
+    // What is in the box is no longer stored anywhere: say so, and keep it.
+    if (noteGone && noteBox.value) line = 'The note was deleted in Freedom. Your text is still here: Save to keep it.';
   }
   if (!subscribed) {
     // Changes by another tab of this dapp, or by the user in freedom://files.
@@ -194,7 +214,7 @@ async function load(hasSafe) {
       sizeSelect.disabled = false;
     }
     const quota = await dapp.files.getQuota(); // public: never prompts
-    quotaLine.textContent = `${Math.round(quota.used / 1024)} KB of ${Math.round(quota.limit / 1048576)} MB used`;
+    quotaLine.textContent = `${size(quota.used)} of ${size(quota.limit)} used`;
   } catch {
     // The text size stays as it is.
   }
@@ -219,6 +239,7 @@ async function save() {
     });
     noteCid = entry.cid;
     noteText = text;
+    noteGone = false;
     setState('Saved.', { ready: true });
   } catch (err) {
     setState(explain(err), { ready: true });

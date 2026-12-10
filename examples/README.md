@@ -1,6 +1,6 @@
 # Example dapps
 
-`starter/` is the one to copy: a minimal complete dapp, some 270 lines,
+`starter/` is the one to copy: a minimal complete dapp, some 290 lines,
 with one note in a private file, one setting in the safe, and a line for
 every state a dapp can be in (`AUTHORING.md` §1.2 walks through it). It
 passes `node tools/check-dapp.js examples/starter`, and `tools/tsconfig.json`

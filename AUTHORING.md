@@ -91,7 +91,7 @@ and a line for every state a dapp can be in. Its manifest:
 
 And the whole shape of its code
 ([`examples/starter/app.js`](examples/starter/app.js) is the full file,
-some 270 lines with every state and error handled):
+some 290 lines with every state and error handled):
 
 ```js
 const dapp = window.dapp;
@@ -498,7 +498,8 @@ The events can arrive close together, and a start that is still running
 when the next one comes should not run twice at once:
 [`examples/starter/app.js`](examples/starter/app.js) folds them into one
 more pass (`refresh`). It also keeps text the user has typed and not
-saved when the file changes elsewhere, and disables a button while its
+saved when the file changes elsewhere, keeps the text and says so when
+the user deletes the file in Freedom, and disables a button while its
 call is on its way, so that a second click cannot reject with `4409` or
 `sheet_busy` and be read as something the user did.
 
