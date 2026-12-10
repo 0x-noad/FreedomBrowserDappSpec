@@ -26,6 +26,14 @@ written against upstream Freedom v0.8.8.
 | [`tools/`](tools/) | `check-schemas.py` (schema compile, compose, accept/reject cases, example manifests, the files the registry names, and the registry's wording against the provider documents), `check-types.ts` with `tsconfig.json` (strict type-check fixture, and the starter example against the types), `sign-manifest.js` (sign, verify or keygen for §4.6; no dependencies), `check-dapp.js` (for authors: checks a dapp's folder, its manifest, icon, signature and what its code uses; no dependencies), `check-authoring.py` (every method a document defines is anchored and linked from the guide, and the guide's links resolve; no dependencies), `check-surfaces.py` (the catalogue, the surface descriptions and the reference pages against each other; no dependencies) and `copy-gallery.sh` (copies the reference implementation's gallery into `mocks/`) |
 | [`LICENSE`](LICENSE) | CC0 1.0: no rights reserved |
 
+**Snapshots.** `specVersion` changes only with a breaking change, and
+the text is revised between those. Each published state of this
+repository is tagged `draft-<date>`, as `draft-2026-12-10`; a second
+one on the same day ends `.2`. An implementation should say which tag
+or commit it follows, keep that in one file of its own, and take what
+it copies from here (the fixtures, the schemas, the registry, the
+catalogue of strings) at that commit.
+
 **Cloning without the gallery.** `mocks/` is most of this repository's
 size (about 30 MB of pages and pictures). A plain clone has it. To leave
 it out (Git 2.25 or later):
