@@ -12,11 +12,15 @@
     detect.innerHTML = '<b>window.radicle is absent.</b> This host has no Radicle provider.';
   } else {
     detect.textContent = 'window.dapp and window.radicle present.';
-    for (const id of ['connect', 'run', 'write']) $('#' + id).disabled = false;
+    for (const id of ['connect', 'run', 'access', 'write']) $('#' + id).disabled = false;
   }
 
   const WANT = [{ id: 'radicle:node' }, { id: 'radicle:signing' }];
   const rid = () => $('#rid').value.trim();
+  // A fixture-rid.json beside this page, { "rid": "rad:…" }, fills in the RID. It is optional.
+  fetch('./fixture-rid.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((f) => {
+    if (f && f.rid && !$('#rid').value) $('#rid').value = f.rid;
+  }).catch(() => {});
 
   $('#connect').onclick = async () => {
     clear();
@@ -27,11 +31,35 @@
   };
 
   $('#run').onclick = async () => { clear(); await run(); };
+  $('#access').onclick = async () => {
+    await test('radicle_requestAccess on its own: at once with a Radicle row held; the unified sheet (never the connect prompt) without one', async () => {
+      const t0 = performance.now();
+      try {
+        const r = await radicle.requestAccess();
+        return `connected=${r.connected} in ${Math.round(performance.now() - t0)} ms`;
+      } catch (e) {
+        return `rejected ${e.code} ${e.data && e.data.reason ? e.data.reason : ''} after ${Math.round(performance.now() - t0)} ms (${e.message})`;
+      }
+    });
+  };
   $('#write').onclick = async () => {
+    let issueId = null;
     await test('radicle_createIssue writes as the user (irrevocable once announced)', async () => {
       if (!rid()) throw skip('enter a RID');
       const r = await radicle.createIssue({ rid: rid(), title: 'FreedomBrowserDappSpec conformance check', description: `Written by examples/radicle at ${new Date().toISOString()}. Safe to close.` });
+      issueId = r.id;
       return `issue id=${r.id}`;
+    });
+    await test('radicle_commentIssue posts a comment on it as you (per-call prompt)', async () => {
+      if (!issueId) throw skip('no issue to comment on');
+      const c = await radicle.commentIssue({ rid: rid(), issueId, body: `Comment from examples/radicle at ${new Date().toISOString()}.` });
+      return `comment ${c && c.id ? `id=${c.id}` : JSON.stringify(c).slice(0, 60)}`;
+    });
+    await test('radicle_editIssueState closes it as you (per-call prompt)', async () => {
+      if (!issueId) throw skip('no issue to close');
+      const s = await radicle.editIssueState({ rid: rid(), issueId, state: 'closed' });
+      eq(s.state, 'closed', 'state');
+      return `state=${s.state}`;
     });
   };
 
@@ -69,6 +97,13 @@
       const l = await radicle.listSeededRepos();
       return `${l.length} seeded repo(s)`;
     });
+    await test('radicle_getNodeStatus works under the connection grant; the nid shows only once signing is held', async () => {
+      const s = await radicle.getNodeStatus();
+      const hasNid = typeof s.nid === 'string' && s.nid.length > 0;
+      if (has('radicle:signing')) assert(hasNid, 'nid expected with radicle:signing');
+      else assert(!hasNid, 'nid must stay behind radicle:signing');
+      return `running=${s.running ?? s.status ?? '?'} peers=${s.peers ?? '?'}${hasNid ? ` nid=${s.nid.slice(0, 12)}…` : ''}`;
+    });
 
     if (has('radicle:signing')) {
       await test('radicle_getIdentity returns did, nid, alias', async () => {
@@ -89,7 +124,7 @@
         const wasSeeded = before.some((r) => r.rid === rid());
         const r = await radicle.seed({ rid: rid() });
         assert(r.seeded === true, 'seeded'); assert(r.status && r.status.state, 'status');
-        return `state=${r.status.state}${wasSeeded ? ' (was already seeded: the unseed below should prompt as user-seeded)' : ''}`;
+        return `state=${r.status.state}${wasSeeded ? ' (was already seeded: the unseed below should prompt as not this dApp’s seed)' : ''}`;
       });
 
       await test('radicle_getSeedStatus returns the snapshot shape', async () => {

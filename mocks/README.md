@@ -7,6 +7,9 @@ two runs differ only where the UI changed. Nothing here is loaded by the app.
 
 Open [index.html](index.html) to page through it.
 
+Captured against the specification at `95c9157c06df01fe4eee04ab9cc0de9051b2edad` (`draft-2026-12-10`), the commit
+`dappspec.ref` pins; `index.json` says the same as `specification`.
+
 ## What is here
 
 | | |

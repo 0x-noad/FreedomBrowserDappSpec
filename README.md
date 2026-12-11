@@ -16,7 +16,7 @@ written against upstream Freedom v0.8.8.
 | [`providers/swarm.md`](providers/swarm.md) | `window.swarm` as shipped, plus its integration points |
 | [`providers/radicle.md`](providers/radicle.md) | `window.radicle` as shipped, plus its integration points and seed records |
 | [`providers/icons/`](providers/icons/) | the icons hosts must use for Swarm and Radicle (`SPEC.md` §12.2). They are those projects' own marks and are not covered by this repository's CC0 dedication |
-| [`schemas/`](schemas/) | `freedom-manifest-2.schema.json`, composed from one schema per provider |
+| [`schemas/`](schemas/) | `freedom-manifest-2.schema.json`, composed from one schema per provider, and `manifest-cases.json`, the manifests it must accept and must reject, for any validator to be run on |
 | [`registry.json`](registry.json) | every capability: id, tier, scope, methods, and the words shown for it; every prompt a call can raise, with its wording |
 | [`types/dapp.d.ts`](types/dapp.d.ts) | page-facing TypeScript types for `window.dapp` |
 | [`surfaces/`](surfaces/README.md) | what is on each surface: one description per surface and `strings.json`, every string the dApps surfaces show |

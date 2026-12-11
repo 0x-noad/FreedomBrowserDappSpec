@@ -213,12 +213,23 @@ async function load(hasSafe) {
       }
       sizeSelect.disabled = false;
     }
-    const quota = await dapp.files.getQuota(); // public: never prompts
-    quotaLine.textContent = `${size(quota.used)} of ${size(quota.limit)} used`;
   } catch {
     // The text size stays as it is.
   }
+  await showQuota();
   setState(line, { ready: true });
+}
+
+/** How much of the allowance is used. Public: it never prompts, and a failure says nothing. */
+async function showQuota() {
+  const dapp = window.dapp;
+  if (!dapp) return;
+  try {
+    const quota = await dapp.files.getQuota();
+    quotaLine.textContent = `${size(quota.used)} of ${size(quota.limit)} used`;
+  } catch {
+    // The line stays as it is.
+  }
 }
 
 /** Saves the note. Called from a click, so that a prompt for more room can be shown. */
@@ -240,6 +251,7 @@ async function save() {
     noteCid = entry.cid;
     noteText = text;
     noteGone = false;
+    await showQuota();
     setState('Saved.', { ready: true });
   } catch (err) {
     setState(explain(err), { ready: true });

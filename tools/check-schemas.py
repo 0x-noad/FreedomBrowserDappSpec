@@ -27,64 +27,9 @@ registry = json.loads((root/"registry.json").read_text())
 missing = [f"{pid}.{k}: {p[k]}" for pid, p in registry["providers"].items()
            for k in ("document", "schema", "icon") if k in p and not (root/p[k]).is_file()]
 
-good = {
-  "schema": "freedom-manifest/2", "name": "Notebook",
-  "description": "Encrypted notes you can share with other dapps.",
-  "icon": "./icon.png", "version": "1.4.0",
-  "capabilities": {
-    "safe": {"store": {"why": "Keeps your settings and sign-in on this device."}},
-    "files": {"own": {"why": "Stores your notes and shares the ones you export."},
-              "read": {"why": "Imports images other dapps shared."}},
-    "swarm": {"publish": {"why": "Publishes a note as a page when you ask."}},
-    "radicle": {"node": {"why": "Seeds repos."}, "signing": {"why": "Files issues."}}
-  }
-}
-minimal = {"schema": "freedom-manifest/2", "name": "Hello", "description": "A static page.",
-           "icon": "./icon.png", "version": "0.1.0", "capabilities": {}}
-web3 = dict(minimal, icon="data:image/png;base64,iVBORw0KGgo=")
-signed = dict(minimal, publicKey="z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK", signature="z"+"3"*88)
-unknown_provider = dict(minimal, capabilities={"messaging": {"inbox": {"why": "Receives mail."}}})
-optional = dict(minimal, homepage="https://example.org", source="rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5", author={"name": "Ada", "url": "https://ada.example"}, minSpecVersion="1",
-                releaseNote={"text": "Notes now sync between devices.\nExport moved to the File menu.", "url": "https://example.org/changelog"})
-
-cases_ok = {"full": good, "minimal": minimal, "web3 inline icon": web3, "signed": signed,
-            "editor $schema": dict(minimal, **{"$schema": "https://freedom.example/schemas/freedom-manifest-2.schema.json"}),
-            "unknown provider": unknown_provider, "optional fields": optional,
-            "reserved-but-unknown provider ipfs": dict(minimal, capabilities={"ipfs": {"pin": {"why": "Pins your files."}}}),
-            "reserved-but-unknown provider ethereum": dict(minimal, capabilities={"ethereum": {"accounts": {"why": "x"}}})}
-def bad(**kw):
-    d = copy.deepcopy(minimal); d.update(kw); return d
-cases_bad = {
-  "unknown field": bad(quota=1),
-  "name 33 chars": bad(name="x"*33),
-  "author.name 65 chars": bad(author={"name": "a"*65}),
-  "wrong schema id": bad(schema="freedom-manifest/1"),
-  "publicKey without signature": bad(publicKey="z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK"),
-  "rotation without publicKey": bad(rotation={"from": "z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK", "signature": "z" + "2" * 88}),
-  "rotation missing signature": bad(rotation={"from": "z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK"}, publicKey="z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK", signature="z" + "2" * 88),
-  "reserved key dapp": bad(capabilities={"dapp": {"x": {"why": "x"}}}),
-  "swarm unknown row": bad(capabilities={"swarm": {"pin": {"why": "x"}}}),
-  "swarm empty block": bad(capabilities={"swarm": {}}),
-    "files empty block": bad(capabilities={"files": {}}),
-  "files row without why": bad(capabilities={"files": {"own": {}}}),
-  "files:read takes no scope": bad(capabilities={"files": {"read": {"why": "x", "scope": {"types": ["image/*"]}}}}),
-  "files old row private": bad(capabilities={"files": {"private": {"why": "x"}}}),
-  "files old row read-shared": bad(capabilities={"files": {"read-shared": {"why": "x"}}}),
-  "safe empty block": bad(capabilities={"safe": {}}),
-  "safe unknown row": bad(capabilities={"safe": {"read": {"why": "x"}}}),
-  "why too long": bad(capabilities={"safe": {"store": {"why": "w"*141}}}),
-  "icon absolute path": bad(icon="/icon.png"),
-  "icon dotdot": bad(icon="../icon.png"),
-  "icon svg data uri": bad(icon="data:image/svg+xml;base64,PHN2Zz4="),
-  "icon http url": bad(icon="https://x.example/i.png"),
-  "source not rad or uri": bad(source="not a url"),
-  "minSpecVersion zero": bad(minSpecVersion="0"),
-  "releaseNote as a string": bad(releaseNote="Fixed things."),
-  "releaseNote without text": bad(releaseNote={"url": "https://example.org/changelog"}),
-  "releaseNote text 501 chars": bad(releaseNote={"text": "n"*501}),
-  "releaseNote unknown key": bad(releaseNote={"text": "x", "severity": "critical"}),
-  "releaseNote text only white space": bad(releaseNote={"text": " \n\n "}),
-}
+# The cases are a file of their own, so that an implementation can run them too.
+cases = json.loads((root/"schemas"/"manifest-cases.json").read_text(encoding="utf-8"))
+cases_ok, cases_bad = cases["accept"], cases["reject"]
 fails = 0
 for name, doc in cases_ok.items():
     errs = sorted(v.iter_errors(doc), key=str)
@@ -176,12 +121,9 @@ if not wording:
 fails += len(wording)
 # tools/check-dapp.js has a validator of its own, so that an author needs
 # nothing but Node: it must give the verdict of the schema on every case.
-import shutil, subprocess, tempfile
+import shutil, subprocess
 if shutil.which("node"):
-    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump({"ok": cases_ok, "bad": cases_bad}, f)
-    r = subprocess.run(["node", str(root / "tools" / "check-dapp.js"), "--cases", f.name], capture_output=True, text=True)
-    Path(f.name).unlink()
+    r = subprocess.run(["node", str(root / "tools" / "check-dapp.js"), "--cases", str(root / "schemas" / "manifest-cases.json")], capture_output=True, text=True)
     diff = [l for l in (r.stdout + r.stderr).splitlines() if l.strip()]
     for l in diff: print("FAIL tools/check-dapp.js " + l)
     if not diff: print(f"OK   tools/check-dapp.js agrees with the schema on {len(cases_ok) + len(cases_bad)} cases")

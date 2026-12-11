@@ -91,7 +91,7 @@ and a line for every state a dapp can be in. Its manifest:
 
 And the whole shape of its code
 ([`examples/starter/app.js`](examples/starter/app.js) is the full file,
-some 290 lines with every state and error handled):
+some 300 lines with every state and error handled):
 
 ```js
 const dapp = window.dapp;

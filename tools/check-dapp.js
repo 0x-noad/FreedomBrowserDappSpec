@@ -5,8 +5,8 @@
 //   node tools/check-dapp.js <folder>            the whole project
 //   node tools/check-dapp.js --manifest <file>   the manifest's shape alone
 //   node tools/check-dapp.js --selftest
-//   node tools/check-dapp.js --cases <file>      (tools/check-schemas.py: the same
-//                                               verdict as the schema on its cases)
+//   node tools/check-dapp.js --cases [file]      (the same verdict as the schema on
+//                                               schemas/manifest-cases.json)
 //
 // FAIL is what Freedom would refuse or not show as you meant; WARN is what
 // is allowed and probably not meant. Exit code 1 when anything failed.
@@ -591,7 +591,16 @@ function selftest() {
   run('a swarm method through the global', (f) => { f['app.js'] += " window.swarm.publishData({ data: 'x', contentType: 'text/plain' });"; }, ['calls swarm_publishData, which needs swarm:publish'], { failures: true });
 
   fs.rmSync(tmp, { recursive: true, force: true });
-  console.log(wrong ? `selftest: ${wrong} of ${n} cases wrong` : `selftest ok: ${n} cases`);
+  // And the schema's own cases, where this copy of the tool has them beside it.
+  let shared = 0;
+  if (fs.existsSync(CASES)) {
+    const judged = judgeCases(CASES);
+    for (const w of judged) console.log(`selftest FAILED: schemas/manifest-cases.json: ${w}`);
+    wrong += judged.length;
+    const all = JSON.parse(fs.readFileSync(CASES, 'utf8'));
+    shared = Object.keys(all.accept).length + Object.keys(all.reject).length;
+  }
+  console.log(wrong ? `selftest: ${wrong} of ${n + shared} cases wrong` : `selftest ok: ${n} cases${shared ? `, and the schema's ${shared}` : ''}`);
   return wrong ? 1 : 0;
 }
 
@@ -602,18 +611,26 @@ function usage(code) {
   process.exit(code);
 }
 
-module.exports = { checkProject, validateManifest, readImage, scanCode, stripComments, loadSchemas };
+/** schemas/manifest-cases.json: the manifests the schema must accept and must reject. */
+const CASES = path.join(PACKAGE, 'schemas', 'manifest-cases.json');
+
+/** The cases of `file`, { accept, reject }, this validator judges otherwise than the schema does. */
+function judgeCases(file) {
+  const cases = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const wrong = [];
+  for (const [name, m] of Object.entries(cases.accept)) if (validateManifest(m).length) wrong.push(`refuses "${name}"`);
+  for (const [name, m] of Object.entries(cases.reject)) if (!validateManifest(m).length) wrong.push(`accepts "${name}"`);
+  return wrong;
+}
+
+module.exports = { checkProject, validateManifest, judgeCases, readImage, scanCode, stripComments, loadSchemas };
 
 if (require.main === module) {
   const argv = process.argv.slice(2);
   if (!argv.length || argv[0] === '--help' || argv[0] === '-h') usage(argv.length ? 0 : 2);
   if (argv[0] === '--selftest') process.exit(selftest());
   if (argv[0] === '--cases') {
-    // { ok: { name: manifest }, bad: { name: manifest } }: prints the names it judges otherwise.
-    const cases = JSON.parse(fs.readFileSync(argv[1], 'utf8'));
-    const wrong = [];
-    for (const [name, m] of Object.entries(cases.ok)) if (validateManifest(m).length) wrong.push(`refuses "${name}"`);
-    for (const [name, m] of Object.entries(cases.bad)) if (!validateManifest(m).length) wrong.push(`accepts "${name}"`);
+    const wrong = judgeCases(argv[1] || CASES);
     for (const w of wrong) console.log(w);
     process.exit(wrong.length ? 1 : 0);
   }

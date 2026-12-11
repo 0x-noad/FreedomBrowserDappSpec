@@ -1,0 +1,457 @@
+{
+ "about": "Manifests the schema freedom-manifest-2.schema.json must accept and must reject, by name. tools/check-schemas.py runs them against the schema, and tools/check-dapp.js against its own validator; an implementation's manifest validator should give the same verdict on each (SPEC.md §4.2). A case under reject is refused by the schema alone: what a host refuses for another reason (an icon that is not an image, a signature that does not verify) is not here.",
+ "accept": {
+  "full": {
+   "schema": "freedom-manifest/2",
+   "name": "Notebook",
+   "description": "Encrypted notes you can share with other dapps.",
+   "icon": "./icon.png",
+   "version": "1.4.0",
+   "capabilities": {
+    "safe": {
+     "store": {
+      "why": "Keeps your settings and sign-in on this device."
+     }
+    },
+    "files": {
+     "own": {
+      "why": "Stores your notes and shares the ones you export."
+     },
+     "read": {
+      "why": "Imports images other dapps shared."
+     }
+    },
+    "swarm": {
+     "publish": {
+      "why": "Publishes a note as a page when you ask."
+     }
+    },
+    "radicle": {
+     "node": {
+      "why": "Seeds repos."
+     },
+     "signing": {
+      "why": "Files issues."
+     }
+    }
+   }
+  },
+  "minimal": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {}
+  },
+  "web3 inline icon": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "data:image/png;base64,iVBORw0KGgo=",
+   "version": "0.1.0",
+   "capabilities": {}
+  },
+  "signed": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "publicKey": "z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+   "signature": "z3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "editor $schema": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "$schema": "https://freedom.example/schemas/freedom-manifest-2.schema.json"
+  },
+  "unknown provider": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "messaging": {
+     "inbox": {
+      "why": "Receives mail."
+     }
+    }
+   }
+  },
+  "optional fields": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "homepage": "https://example.org",
+   "source": "rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5",
+   "author": {
+    "name": "Ada",
+    "url": "https://ada.example"
+   },
+   "minSpecVersion": "1",
+   "releaseNote": {
+    "text": "Notes now sync between devices.\nExport moved to the File menu.",
+    "url": "https://example.org/changelog"
+   }
+  },
+  "reserved-but-unknown provider ipfs": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "ipfs": {
+     "pin": {
+      "why": "Pins your files."
+     }
+    }
+   }
+  },
+  "reserved-but-unknown provider ethereum": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "ethereum": {
+     "accounts": {
+      "why": "x"
+     }
+    }
+   }
+  }
+ },
+ "reject": {
+  "unknown field": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "quota": 1
+  },
+  "name 33 chars": {
+   "schema": "freedom-manifest/2",
+   "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {}
+  },
+  "author.name 65 chars": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "author": {
+    "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  "wrong schema id": {
+   "schema": "freedom-manifest/1",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {}
+  },
+  "publicKey without signature": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "publicKey": "z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK"
+  },
+  "rotation without publicKey": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "rotation": {
+    "from": "z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+    "signature": "z2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+   }
+  },
+  "rotation missing signature": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "rotation": {
+    "from": "z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK"
+   },
+   "publicKey": "z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+   "signature": "z2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "reserved key dapp": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "dapp": {
+     "x": {
+      "why": "x"
+     }
+    }
+   }
+  },
+  "swarm unknown row": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "swarm": {
+     "pin": {
+      "why": "x"
+     }
+    }
+   }
+  },
+  "swarm empty block": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "swarm": {}
+   }
+  },
+  "files empty block": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "files": {}
+   }
+  },
+  "files row without why": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "files": {
+     "own": {}
+    }
+   }
+  },
+  "files:read takes no scope": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "files": {
+     "read": {
+      "why": "x",
+      "scope": {
+       "types": [
+        "image/*"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "files old row private": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "files": {
+     "private": {
+      "why": "x"
+     }
+    }
+   }
+  },
+  "files old row read-shared": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "files": {
+     "read-shared": {
+      "why": "x"
+     }
+    }
+   }
+  },
+  "safe empty block": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "safe": {}
+   }
+  },
+  "safe unknown row": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "safe": {
+     "read": {
+      "why": "x"
+     }
+    }
+   }
+  },
+  "why too long": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {
+    "safe": {
+     "store": {
+      "why": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+     }
+    }
+   }
+  },
+  "icon absolute path": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "/icon.png",
+   "version": "0.1.0",
+   "capabilities": {}
+  },
+  "icon dotdot": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "../icon.png",
+   "version": "0.1.0",
+   "capabilities": {}
+  },
+  "icon svg data uri": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "data:image/svg+xml;base64,PHN2Zz4=",
+   "version": "0.1.0",
+   "capabilities": {}
+  },
+  "icon http url": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "https://x.example/i.png",
+   "version": "0.1.0",
+   "capabilities": {}
+  },
+  "source not rad or uri": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "source": "not a url"
+  },
+  "minSpecVersion zero": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "minSpecVersion": "0"
+  },
+  "releaseNote as a string": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "releaseNote": "Fixed things."
+  },
+  "releaseNote without text": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "releaseNote": {
+    "url": "https://example.org/changelog"
+   }
+  },
+  "releaseNote text 501 chars": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "releaseNote": {
+    "text": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  },
+  "releaseNote unknown key": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "releaseNote": {
+    "text": "x",
+    "severity": "critical"
+   }
+  },
+  "releaseNote text only white space": {
+   "schema": "freedom-manifest/2",
+   "name": "Hello",
+   "description": "A static page.",
+   "icon": "./icon.png",
+   "version": "0.1.0",
+   "capabilities": {},
+   "releaseNote": {
+    "text": " \n\n "
+   }
+  }
+ }
+}

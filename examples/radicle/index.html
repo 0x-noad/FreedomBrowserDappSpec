@@ -24,6 +24,7 @@
     <div class="row">
       <button id="connect" disabled>Request capabilities</button>
       <button id="run" disabled>Run</button>
+      <button id="access" disabled title="Calls radicle_requestAccess on its own: with a Radicle row held it resolves at once; after you revoke both rows it opens the unified sheet again">radicle_requestAccess</button>
       <button id="write" disabled title="Creates one issue in the repository above, as you">Write one issue</button>
     </div>
     <p id="summary" class="muted"></p>
@@ -41,11 +42,13 @@
     <ol class="manual">
       <li>The consent sheet showed two rows tagged Radicle, with the strings and (i) lines of <code>providers/radicle.md</code> §3 and no Auto-approve control.</li>
       <li>Seed and unseed each prompted in the dApps pane as <code>providers/radicle.md</code> §9.5 gives it, naming the RID; each signed write’s prompt showed every parameter, its text, and that it cannot be recalled. After <b>Allow</b> with <b>Auto-approve</b> on for <code>node</code>, the next run’s seed showed no prompt.</li>
-      <li>Seed a repository yourself (outside this dapp), enter its RID above and run: the unseed step prompts even with Auto-approve on, its prompt has no Auto-approve row, and its (i) says “You seeded this repository yourself, so unseeding it always asks.”</li>
-      <li>While the run holds the seed, the details page lists the repository under this dapp with an <b>Unseed</b> action; a repository you seeded yourself is not listed there.</li>
-      <li>The header of the details page links <code>source</code> to the internal repo page.</li>
+      <li>Seed a repository yourself (outside this dapp), enter its RID above and run: the unseed step prompts even with Auto-approve on, its prompt has no Auto-approve row, and its (i) says “This dApp did not seed this repository, so unseeding it always asks.” The same holds for a repository another dApp seeded.</li>
+      <li>While the run holds the seed, the details page’s Radicle tile lists the repository under this dapp as a bullet in a terminal box, its id cut short and ending <code>[copy | unseed]</code>; a repository you seeded yourself is not listed there.</li>
+      <li>While the run holds the seed, the <b>Radicle</b> folder of <code>freedom://files</code> lists the repository: its name (its RID until the node knows it, the RID as the row’s tooltip), this dapp’s icon and the word “dApp” as its author, the Radicle icon as its Location; its “⋯” menu has <b>Open</b>, <b>Copy</b> (the RID, as text) and <b>Delete</b>, which stops seeding it after a confirm, as <b>unseed</b> on the details page does. The folder lists everything the node seeds: a repository you seeded yourself is there too, with <b>User</b> as its author. While the Radicle node does not run the folder holds the one line “Radicle node is not running”.</li>
+      <li>The About tile of the details page links <code>source</code> to the internal repo page.</li>
       <li>Revoking <code>radicle:node</code> leaves the repository seeded; removing the dapp offers to unseed it with <i>keep</i> selected.</li>
       <li>On a tab Freedom Agent holds, <b>Write one issue</b> prompts with the issue’s content, and refusing it shows <code>4100 agent_custody</code>.</li>
+      <li>Switch both Radicle rows off on the details page, then press <b>radicle_requestAccess</b>: the unified sheet opens with the two Radicle rows, never the shipped connect prompt. Reject gives <code>4001</code>; tick and Add, and the button reports connected.</li>
       <li>After restarting Freedom and before unlocking: the <b>dApp</b> label was orange, the run’s first step showed the unlock overlay over the dApps pane, and after unlocking the label turned purple and the run completed, Auto-approve on or not.</li>
     </ol>
   </section>

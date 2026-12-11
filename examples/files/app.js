@@ -274,6 +274,26 @@
   }
 
   async function slow() {
+    await test('a 48 MiB write seals off the main thread and reads back byte for byte', async () => {
+      const n = 48 * 1024 * 1024;
+      const big = new Uint8Array(n);
+      for (let i = 0; i < n; i += 4093) big[i] = (i >> 12) & 255;
+      const t0 = performance.now();
+      const w = await dapp.files.write({ name: 'big-ok.bin', data: big, type: 'application/octet-stream', visibility: 'private' });
+      const tw = Math.round(performance.now() - t0);
+      try {
+        const t1 = performance.now();
+        // dapp.files.read() wraps the bytes in a Blob; the raw method returns { bytes, cid, ... }.
+        const r = await dapp.request({ method: 'files_read', params: { name: 'big-ok.bin' } });
+        const tr = Math.round(performance.now() - t1);
+        eq(r.bytes.byteLength, n, 'length'); eq(r.cid, w.cid, 'cid');
+        for (let i = 0; i < n; i += 4093) if (r.bytes[i] !== big[i]) throw new Error(`byte ${i} differs`);
+        return `write ${tw} ms, read ${tr} ms, cid=${w.cid.slice(0, 16)}…`;
+      } finally {
+        await dapp.files.delete({ name: 'big-ok.bin' }).catch(() => {});
+      }
+    });
+
     await test('a 513 MB write is 4300 file_too_large with data.limit/actual', async () => {
       const big = new Uint8Array(513 * 1024 * 1024);
       let err;

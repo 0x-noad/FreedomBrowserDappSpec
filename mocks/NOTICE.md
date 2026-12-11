@@ -6,9 +6,12 @@ implements this specification. It is here so that a reader can see every
 dApps surface in every state without building anything. It is
 informative: `SPEC.md` and `surfaces/` rule (`surfaces/README.md`).
 
-Copied from the fork's `docs/dapps-gallery/` at commit `51173322`
-(2026-12-10) with `tools/copy-gallery.sh`. Nothing here is edited by
-hand; this notice is the one file that is the specification's own.
+Copied from the fork's `docs/dapps-gallery/` at commit `74eb03dc8`
+(2026-12-10) with `tools/copy-gallery.sh`. The fork pins the commit
+of this specification it implements; the gallery was made against
+`95c9157` (`draft-2026-12-10`), as its `index.json` says under
+`specification`. Nothing here is edited by hand; this notice is the
+one file that is the specification's own.
 [`README.md`](README.md) is the gallery's own account of what each file
 is and how it is made, and [`index.html`](index.html) pages through it.
 Where the gallery's files speak of "FEEDBACK rows" they mean the working
